@@ -1,0 +1,13 @@
+{
+  "enabledPlugins": {
+    "emil@emilkowalski": true
+  },
+  "extraKnownMarketplaces": {
+    "emilkowalski": {
+      "source": {
+        "source": "github",
+        "repo": "emilkowalski/skills"
+      }
+    }
+  }
+}
