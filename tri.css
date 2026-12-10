@@ -1,0 +1,56 @@
+/* ===== 홈 섹션 2: 3각 매칭 (tri.js가 원형 모션을 움직임) ===== */
+.tri{display:flex;align-items:center;min-height:430px;padding:40px 0;background:#fff;border-top:1px solid var(--line)}
+.tri-grid{display:grid;width:100%;grid-template-columns:minmax(0,540px) clamp(240px,30vw,340px);
+  gap:clamp(28px,5vw,72px);align-items:center;justify-content:center}
+
+.tri h1{font-size:clamp(1.6rem,3.4vw,2.75rem);font-weight:800;line-height:1.25;letter-spacing:-.035em;color:var(--ink)}
+.tri h1 .accent{color:var(--brand)}
+.tri .sub{margin-top:18px;max-width:500px;font-size:clamp(.98rem,1.3vw,1.12rem);color:var(--ink-2)}
+.tri-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.tri .btn-primary,.tri .btn-primary:hover{box-shadow:none}
+
+/* 원형 모션 */
+.tri-visual{position:relative}
+.tri-stage{position:relative}
+.tri-svg{display:block;width:100%;height:auto;overflow:visible}
+.tri-ring{fill:none;stroke:var(--line);stroke-width:3}
+.tri-arc{fill:none;stroke:var(--brand);stroke-width:4;stroke-linecap:round}
+.tri-head{fill:var(--brand)}
+.tri-node circle{fill:#fff;stroke:var(--line);stroke-width:2;transition:fill .35s ease,stroke .35s ease}
+.tri-node text{fill:var(--ink-2);font-family:inherit;font-size:14px;font-weight:700;letter-spacing:-.02em;
+  text-anchor:middle;dominant-baseline:central;transition:fill .35s ease}
+.tri-node.on circle{fill:var(--brand);stroke:var(--brand)}
+.tri-node.on text{fill:#fff}
+
+/* 가운데 글 (원 중심 = viewBox 160/270 지점) */
+.tri-center{position:absolute;left:50%;top:59.26%;transform:translate(-50%,-50%);width:58%;
+  text-align:center;line-height:1.35;transition:opacity .2s ease}
+.tri-center.swap{opacity:0}
+.tri-k{display:block;font-size:clamp(1.05rem,1.6vw,1.3rem);font-weight:800;color:var(--brand);letter-spacing:-.03em}
+.tri-s{display:block;margin-top:4px;font-size:clamp(.8rem,1.05vw,.9rem);color:var(--muted)}
+
+/* 일시정지 버튼 */
+.tri-pause{position:absolute;right:0;bottom:0;display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;
+  color:var(--muted);cursor:pointer;transition:color .2s,border-color .2s}
+.tri-pause:hover{color:var(--brand);border-color:var(--brand)}
+.tri-pause:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.tri-pause svg{width:12px;height:12px;fill:currentColor}
+.tri-pause .i-play{display:none}
+.tri-pause[aria-pressed="true"] .i-play{display:block}
+.tri-pause[aria-pressed="true"] .i-pause{display:none}
+.tri.is-static .tri-pause{display:none}
+
+/* 화면 읽기 프로그램용 설명 */
+.tri-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* 폭 600px 이하에서만 위아래로 */
+@media(max-width:600px){
+  .tri{padding:48px 0 52px}
+  .tri-grid{grid-template-columns:1fr;gap:36px}
+  .tri-visual{width:min(300px,86vw);margin:0 auto}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .tri-node circle,.tri-node text,.tri-center{transition:none}
+}

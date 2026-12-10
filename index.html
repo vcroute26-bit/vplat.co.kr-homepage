@@ -18,19 +18,26 @@
 <meta property="og:title" content="주식회사 벤처플랫폼 · 공공데이터로 투자와 마케팅 자동화">
 <meta property="og:description" content="공공데이터로 투자와 마케팅을 자동화합니다. 회사명을 검색하면 지금 투자 가능한 벤처펀드가 나오고, 글 하나로 여러 채널에 자동 발행됩니다.">
 <meta property="og:url" content="https://www.vplat.co.kr/">
-<meta property="og:image" content="https://www.vplat.co.kr/image/logo1.png">
+<meta property="og:image" content="https://www.vplat.co.kr/image/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="image/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="image/favicon.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="image/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="image/apple-touch-icon.png">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pro.css">
+<link rel="stylesheet" href="intro.css">
+<link rel="stylesheet" href="tri.css">
+<link rel="stylesheet" href="deck.css">
 </head>
 <body>
 
 <header>
   <div class="container nav">
-    <div class="logo"><a href="#/home">VENTURE&nbsp;PLATFORM</a></div>
+    <div class="logo"><a href="#/home"><img src="image/vplat-logo.svg" alt="주식회사 벤처플랫폼" width="198" height="38"></a></div>
     <ul class="nav-links">
       <li><a href="#/home" class="active">Home</a></li>
       <li><a href="#/about">About</a></li>
@@ -48,38 +55,79 @@
 
 <!-- ==================================================== HOME ==================================================== -->
 <div class="page" id="home">
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow"><span class="dot"></span>주식회사 벤처플랫폼</span>
-        <h1>공공데이터로<br><span class="accent">투자와 마케팅을 자동화합니다</span></h1>
-        <p class="sub">흩어진 공공데이터를 모아 스타트업이 바로 쓸 수 있는 형태로 바꿉니다. 회사 이름만 검색하면 지금 투자할 수 있는 벤처펀드가 나옵니다.</p>
-        <div class="hero-btns">
-          <a href="https://www.vcroute.com" target="_blank" rel="noopener" class="btn btn-primary">시작하기 →</a>
+  <nav class="deck-nav" aria-label="홈 화면 이동" hidden>
+    <button type="button" aria-label="VCroute 소개"></button>
+    <button type="button" aria-label="데모데이와 인맥"></button>
+    <button type="button" aria-label="콜드메일"></button>
+    <button type="button" aria-label="VCroute 앱"></button>
+    <button type="button" aria-label="3각 매칭과 숫자"></button>
+    <button type="button" aria-label="펀드 찾기 시작"></button>
+  </nav>
+  <section class="intro" id="intro" aria-label="VCroute 소개">
+    <canvas class="intro-canvas" aria-hidden="true"></canvas>
+    <p class="intro-word">VCroute</p>
+    <h2 class="intro-copy"><span>우리 회사에 맞는 펀드를</span><span class="accent">투자할 수 있는 타이밍에</span></h2>
+  </section>
+
+  <section class="pro" id="pro" aria-label="투자 유치의 어려움과 VCroute">
+    <div class="pro-stage">
+      <h2 class="pro-line pro-l1"><span class="dim">투자 유치,</span><span>아직도 데모데이와 인맥에<br class="pro-mbr"> 기대고 계신가요?</span></h2>
+
+      <p class="pro-line pro-l2"><span class="dim">콜드메일을 보내도</span><span>오늘도 답장은 없습니다.</span></p>
+      <ul class="pro-mails" aria-hidden="true">
+        <li><svg class="m-ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="m-t">[IR] 시드 투자 검토 요청드립니다</span><span class="m-s">답장 없음</span></li>
+        <li><svg class="m-ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="m-t">IR 자료 공유드립니다</span><span class="m-s">답장 없음</span></li>
+        <li><svg class="m-ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="m-t">[재전송] 시드 투자 검토 요청드립니다</span><span class="m-s">답장 없음</span></li>
+      </ul>
+
+      <p class="pro-cap"><span><span class="accent">VCroute</span>는 초개인화 분석으로</span><span><span class="accent">핏 × 타이밍</span>이 맞는 펀드를 찾아줍니다.</span></p>
+      <div class="pro-phone" aria-hidden="true">
+        <div class="pro-screen">
+          <div class="pro-status"><span>9:41</span><i></i><span>5G</span></div>
+          <div class="pro-app"><img src="image/vcroute-icon.svg" alt="">VCroute</div>
+          <p class="pro-h">우리 회사에 맞는 펀드</p>
+          <p class="pro-hs">지금 투자할 수 있는 펀드 3개를 찾았어요</p>
+          <div class="pro-card" style="--m:94%"><div class="c-top"><b>AI·SaaS 초기 전문 펀드</b><span class="c-m">94%</span></div>
+            <div class="c-tags"><span>시드·프리A</span><span class="ok">투자 여력 있음</span></div><div class="c-bar"><i></i></div></div>
+          <div class="pro-card" style="--m:89%"><div class="c-top"><b>딥테크 시드 펀드</b><span class="c-m">89%</span></div>
+            <div class="c-tags"><span>시드</span><span class="ok">투자 기간 중</span></div><div class="c-bar"><i></i></div></div>
+          <div class="pro-card" style="--m:83%"><div class="c-top"><b>B2B 그로스 펀드</b><span class="c-m">83%</span></div>
+            <div class="c-tags"><span>프리A·시리즈A</span><span class="ok">투자 여력 있음</span></div><div class="c-bar"><i></i></div></div>
+          <div class="pro-btn">투자자에게 연결하기</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="home-s3" id="home-s3">
+  <section class="tri" id="tri" aria-label="3각 매칭">
+    <div class="container tri-grid">
+      <div class="tri-copy">
+        <h1>펀드와 투자자, 스타트업을<br><span class="accent">함께 맞춰봅니다</span></h1>
+        <p class="sub">회사와 투자자만 이어서는 지금 투자할 돈이 남아 있는지 알 수 없습니다. VCroute는 펀드까지 함께 봅니다.</p>
+        <div class="tri-btns">
+          <a href="https://www.vcroute.com" target="_blank" rel="noopener" class="btn btn-primary">우리 회사 펀드 찾기 →</a>
           <a href="#/service" class="btn btn-ghost">기능 둘러보기</a>
         </div>
       </div>
-      <div class="hero-visual">
-        <div class="mockup">
-          <div class="mockup-top">
-            <span class="title">AI 펀드 매칭 결과</span>
-            <span class="live">실시간</span>
-          </div>
-          <div class="match top">
-            <div><div class="name">AI 혁신 성장 펀드 1호</div><div class="meta">Series A · AI/딥테크 · 500억</div></div>
-            <div class="pct">94%</div>
-          </div>
-          <div class="match">
-            <div><div class="name">테크스타트업 투자조합</div><div class="meta">Seed · SaaS · 200억</div></div>
-            <div class="pct">88%</div>
-          </div>
-          <div class="match">
-            <div><div class="name">초기기업 성장 모태펀드</div><div class="meta">Pre-A · 플랫폼 · 300억</div></div>
-            <div class="pct">81%</div>
-          </div>
+      <div class="tri-visual">
+        <div class="tri-stage" aria-hidden="true">
+          <svg class="tri-svg" viewBox="0 0 320 270" focusable="false">
+            <circle class="tri-ring" cx="160" cy="160" r="118"/>
+            <path class="tri-arc" d=""/>
+            <polygon class="tri-head" points="0,0 -12,-7 -12,7" style="opacity:0"/>
+            <g class="tri-node" transform="translate(160 42)"><circle r="34"/><text>펀드</text></g>
+            <g class="tri-node" transform="translate(262.19 219)"><circle r="34"/><text>투자자</text></g>
+            <g class="tri-node" transform="translate(57.81 219)"><circle r="34"/><text>스타트업</text></g>
+          </svg>
+          <div class="tri-center"><strong class="tri-k">타이밍</strong><span class="tri-s">투자 여력이 남았는지</span></div>
         </div>
-        <div class="float-badge fb-1"><div class="ic">📊</div><div><div class="k">8,630</div><div class="l">벤처펀드</div></div></div>
-        <div class="float-badge fb-2"><div class="ic">🏢</div><div><div class="k">83,713</div><div class="l">등록 기업</div></div></div>
+        <p class="tri-sr">펀드에서 투자자로는 타이밍(투자 여력이 남았는지), 투자자에서 스타트업으로는 투자 이력(어떤 회사에 투자했는지), 스타트업에서 펀드로는 핏(우리 회사와 맞는지)을 함께 봅니다.</p>
+        <button class="tri-pause" type="button" aria-label="움직임 일시정지" aria-pressed="false">
+          <svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="1"/><rect x="7" y="1.5" width="3" height="9" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>
+        </button>
       </div>
     </div>
   </section>
@@ -96,29 +144,44 @@
       <p class="foot">공시 데이터 기반 · 매일 자동 갱신</p>
     </div>
   </section>
+  </div>
 
-  <section class="section">
+  <section class="s4" id="home-s4" aria-labelledby="s4-title">
     <div class="container">
-      <div class="sec-head">
-        <span class="sec-eyebrow">Core Services</span>
-        <h2>공공데이터로 시작해,<br>투자 이후까지</h2>
-        <p>흩어진 공시·투자 데이터를 <b>매일</b> 갱신합니다. 세 개의 ROUTE로 펀드 탐색, 투자유치, 콘텐츠 마케팅을 실행하세요.</p>
+      <div class="s4-head">
+        <h2 id="s4-title">우리 회사에 맞는 펀드를 찾아보세요</h2>
+        <a href="https://www.vcroute.com" target="_blank" rel="noopener" class="btn btn-primary">시작하기</a>
       </div>
-      <div class="cards cols-3">
-        <div class="card"><div class="ic">🎯</div><h3>VC-ROUTE</h3><p>회사 이름을 검색하면 지금 그 회사에 투자할 수 있는 벤처펀드가 나옵니다. 단계·분야가 맞고 여력이 남은 펀드만.</p><div class="chips"><span>무료</span><span>핏+타이밍 매칭(특허)</span><span>지역 펀드 매칭</span></div></div>
-        <div class="card"><div class="ic">🤝</div><h3>VC-ROUTE RAISE</h3><p>AI 심사역 루트가 함께하는 투자유치 SaaS. 맞는 펀드를 찾은 다음, 투자자를 만나고 계약하고 투자 이후를 관리하는 길까지 함께 걷습니다.</p><div class="chips"><span>AI 심사역 루트</span><span>투자 준비 진단</span><span>투자 이후 관리</span></div></div>
-        <div class="card"><div class="ic">📣</div><h3>MARKETING-ROUTE <span class="badge beta">Beta</span></h3><p>글 하나를 채널별 형태로 바꿔 네이버 블로그·SNS 등 6개 채널에 자동 발행합니다.</p><div class="chips"><span>AI 글쓰기</span><span>채널 형식 변환</span><span>6개 채널 발행</span></div></div>
-      </div>
-      <div style="text-align:center;margin-top:44px">
-        <a href="#/service" class="btn btn-ghost">전체 기능 자세히 보기 →</a>
-      </div>
-    </div>
-  </section>
 
-  <section class="cta">
-    <div class="container">
-      <div class="cta-inner">
-        <h2>지금 투자 파트너를 만나보세요</h2>        <a href="https://www.vcroute.com" target="_blank" rel="noopener" class="btn">VCroute 시작하기 →</a>
+      <div class="s4-parts">
+        <!-- 1. VCroute 무료 검색 : 이미지 카드 + 글 카드 -->
+        <article class="s4-part s4-p1">
+          <div class="s4-img s4-img-search"><img src="image/home-vcroute-search.png" alt="VCroute에서 회사 이름을 입력하자 회사 목록과 추천 펀드 수가 나온 화면" loading="lazy" width="330" height="500"></div>
+          <div class="s4-card">
+            <span class="s4-label">VCroute · 무료</span>
+            <h3>회사 이름 검색<br>한 번으로<br>맞는 펀드를 찾아요</h3>
+            <ul class="s4-chips"><li>가입 없이 바로 검색</li><li>투자 여력이 남은 펀드만</li><li>먼저 연락할 곳 순서까지</li></ul>
+          </div>
+        </article>
+
+        <!-- 2. VCroute RAISE : 이미지 + 아래 글 상자 -->
+        <article class="s4-part s4-p2">
+          <div class="s4-img s4-img-raise"><img src="image/home-raise.png" alt="VCroute RAISE에서 우리에게 맞는 펀드 TOP 5와 새로 결성된 펀드를 보여주는 화면" loading="lazy" width="460" height="590"></div>
+          <div class="s4-box">
+            <span class="s4-label">VCroute RAISE</span>
+            <h3>초개인화 투자유치,<br>준비부터 투자 이후까지</h3>
+          </div>
+        </article>
+
+        <!-- 3. AI 심사역 루트 : 회색 글 카드 + 이미지 -->
+        <article class="s4-part s4-p3">
+          <div class="s4-card s4-card-gray">
+            <span class="s4-label">AI 심사역 루트</span>
+            <h3>나에게 맞는<br>투자 비서</h3>
+            <p>투자자의 눈으로 회사를 보고, 투자 이후에도 곁에서 챙깁니다.</p>
+          </div>
+          <div class="s4-img s4-img-route"><img src="image/home-route.png" alt="AI 심사역 루트에게 다음 라운드 시점을 묻자 런웨이와 신규 펀드 현황으로 답한 화면" loading="lazy" width="360" height="414"></div>
+        </article>
       </div>
     </div>
   </section>
@@ -148,7 +211,7 @@
   <section class="section">
     <div class="container">
       <div class="sec-head">
-        <img src="image/vc-logo1.png" alt="VC-ROUTE" class="route-logo">
+        <img src="image/vcroute-icon.svg" alt="VC-ROUTE" class="route-logo">
         <span class="sec-eyebrow">How it works</span>
         <h2>회사 이름을 검색하면,<br>지금 투자할 수 있는 펀드가 나옵니다</h2>
       </div>
@@ -395,7 +458,7 @@
     <section class="section">
       <div class="container">
         <div class="sec-head">
-          <img src="image/m-logo1.png" alt="MARKETING-ROUTE" class="route-logo">
+          <img src="image/mroute-icon.png" alt="MARKETING-ROUTE" class="route-logo">
           <span class="sec-eyebrow">MARKETING-ROUTE</span>
           <h2>글 하나로,<br>채널마다의 형태로 한 번에</h2>
           <p>AI와 대화하며 긴 글을 쓰면, 채널마다의 형태로 바꿔 6개 채널에 한 번에 올립니다.</p>
@@ -478,9 +541,9 @@
     <div class="container">
       <div class="sec-head"><span class="sec-eyebrow">Corporate Identity</span><h2>브랜드 아이덴티티</h2></div>
       <div class="ci-box">
-        <div class="ci-item"><div class="ci-logo"><img src="image/logo1.png" alt="벤처플랫폼 메인 로고"></div><span class="tag">Main Logo</span></div>
+        <div class="ci-item"><div class="ci-logo"><img src="image/vplat-logo-stacked.svg" alt="벤처플랫폼 메인 로고"></div><span class="tag">Main Logo</span></div>
         <div class="ci-divider"></div>
-        <div class="ci-item"><div class="ci-logo"><img src="image/logo2.jpeg" alt="벤처플랫폼 심볼 로고"></div><span class="tag">Symbol Logo</span></div>
+        <div class="ci-item"><div class="ci-logo"><img src="image/vplat-symbol.svg" alt="벤처플랫폼 심볼 로고"></div><span class="tag">Symbol Logo</span></div>
       </div>
       <p class="ci-desc">벤처플랫폼은 단순한 컨설팅을 넘어, 기업의 성장과 직결된 투자 파트너 발굴을 돕는 전략적 동반자입니다. 차별화된 데이터와 광범위한 투자자 네트워크로 기업과 투자자의 만남을 현실로 만듭니다.</p>
     </div>
@@ -628,7 +691,7 @@
       <div class="news-list tab-panel" data-panel="press">
 
         <a class="news-item" href="https://wowtale.net/2026/12/10/269349/" target="_blank" rel="noopener">
-          <div class="news-image"><img src="image/logo2.jpeg" alt="벤처플랫폼 중진공 AX 스프린트Ⅱ 선정" style="object-fit:contain;padding:24px"></div>
+          <div class="news-image"><img src="image/vplat-logo.svg" alt="벤처플랫폼 중진공 AX 스프린트Ⅱ 선정" style="object-fit:contain;padding:24px"></div>
           <div class="news-content">
             <div class="news-date">2026-12-10 · 와우테일</div>
             <h3 class="news-title">AI 투자매칭 '브이씨루트' 운영사 벤처플랫폼, 중진공 'AX 스프린트Ⅱ' 선정</h3>
@@ -638,7 +701,7 @@
         </a>
 
         <a class="news-item" href="https://www.sanhaknews.kr/news/articleView.html?idxno=21863" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://cdn.sanhaknews.kr/news/thumbnail/202610/21863_22732_3323_v150.jpg" alt="브이씨루트 지역 펀드 매칭 159개" onerror="this.src='image/logo2.jpeg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="https://cdn.sanhaknews.kr/news/thumbnail/202610/21863_22732_3323_v150.jpg" alt="브이씨루트 지역 펀드 매칭 159개" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2026-10-07 · 산학뉴스</div>
             <h3 class="news-title">회사 주소가 투자 조건이었다…지역 스타트업 노리는 펀드 159개</h3>
@@ -648,7 +711,7 @@
         </a>
 
         <a class="news-item" href="https://www.kmnanews.com/news/articleView.html?idxno=10922" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://www.kmnanews.com/news/thumbnail/202610/10922_12358_543_v150.jpg" alt="벤처플랫폼 브이씨루트 지역 펀드 매칭" onerror="this.src='image/logo2.jpeg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="https://www.kmnanews.com/news/thumbnail/202610/10922_12358_543_v150.jpg" alt="벤처플랫폼 브이씨루트 지역 펀드 매칭" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2026-10-06 · 한국M&amp;A경제신문</div>
             <h3 class="news-title">벤처플랫폼, '브이씨루트'에 소재지 기반 '지역 펀드 매칭' 적용</h3>
@@ -658,7 +721,7 @@
         </a>
 
         <a class="news-item" href="https://platum.kr/archives/295724" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://cdn.platum.kr/wp-content/uploads/2026/10/ji.png" alt="브이씨루트 지역 펀드 매칭" onerror="this.src='image/logo2.jpeg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="https://cdn.platum.kr/wp-content/uploads/2026/10/ji.png" alt="브이씨루트 지역 펀드 매칭" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2026-10-06 · 플래텀</div>
             <h3 class="news-title">지방 창업자에 지역 펀드부터 추천…브이씨루트 '지역 펀드 매칭' 시작</h3>
@@ -678,7 +741,7 @@
         </a>
 
         <a class="news-item" href="https://wowtale.net/2026/10/06/265821/" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://cdn.wowtale.net/wp-content/uploads/2026/10/unnamed-file-2.png" alt="브이씨루트 지역 펀드 매칭 159개 펀드 2.3조원" onerror="this.src='image/logo2.jpeg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="https://cdn.wowtale.net/wp-content/uploads/2026/10/unnamed-file-2.png" alt="브이씨루트 지역 펀드 매칭 159개 펀드 2.3조원" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2026-10-06 · 와우테일</div>
             <h3 class="news-title">브이씨루트, 13개 시도 159개 펀드·2.3조원 소재지 반영 '지역 펀드 매칭'</h3>
@@ -688,7 +751,7 @@
         </a>
 
         <a class="news-item" href="https://www.venturesquare.net/1117858/" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://www.venturesquare.net/wp-content/uploads/2026/10/vc.png" alt="브이씨루트 지역 의무투자 펀드 매칭" onerror="this.src='image/logo2.jpeg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="https://www.venturesquare.net/wp-content/uploads/2026/10/vc.png" alt="브이씨루트 지역 의무투자 펀드 매칭" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2026-10-05 · 벤처스퀘어</div>
             <h3 class="news-title">브이씨루트, 지방 스타트업에 '지역 의무투자 펀드' 먼저 찾는다…159개·2.3조원 매칭</h3>
@@ -698,7 +761,7 @@
         </a>
 
         <a class="news-item" href="https://www.startupdaily.kr/news/articleView.html?idxno=10823" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://cdn.startupdaily.kr/news/photo/202609/10823_7366_2633.png" alt="브이씨루트 홈페이지 리뉴얼 회사명 검색" onerror="this.src='image/logo2.jpeg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="https://cdn.startupdaily.kr/news/photo/202609/10823_7366_2633.png" alt="브이씨루트 홈페이지 리뉴얼 회사명 검색" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2026-09-16 · 스타트업데일리</div>
             <h3 class="news-title">브이씨루트, '회사명 검색' 한 번으로 투자유치 가능한 벤처펀드 찾는다</h3>
@@ -708,7 +771,7 @@
         </a>
 
         <a class="news-item" href="https://wowtale.net/2026/09/11/264350/" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://cdn.wowtale.net/wp-content/uploads/2026/09/Venture-Platform-thumbnail.jpg" alt="브이씨루트 벤처펀드 매칭" onerror="this.src='image/logo2.jpeg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="https://cdn.wowtale.net/wp-content/uploads/2026/09/Venture-Platform-thumbnail.jpg" alt="브이씨루트 벤처펀드 매칭" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2026-09-11 · 와우테일</div>
             <h3 class="news-title">韓 벤처펀드 8,000개 중 '지금 답할 투자자'만 매칭 '브이씨루트'</h3>
@@ -718,7 +781,7 @@
         </a>
 
         <a class="news-item" href="https://www.e-news25.co.kr/news/view.php?idx=14426&amp;mcode=m247tk9" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://www.e-news25.co.kr/data/cheditor4/2609/3d7c7bd54aa059c106c795762bfbe0e804c3a35e.jpg" alt="브이씨루트 출자예정 펀드 410개" onerror="this.src='image/logo2.jpeg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="https://www.e-news25.co.kr/data/cheditor4/2609/3d7c7bd54aa059c106c795762bfbe0e804c3a35e.jpg" alt="브이씨루트 출자예정 펀드 410개" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2026-09-01 · e-뉴스25</div>
             <h3 class="news-title">브이씨루트 집계, 출자 앞둔 벤처펀드 410개…하반기 출자 시즌 본격화</h3>
@@ -728,7 +791,7 @@
         </a>
 
         <a class="news-item" href="https://www.venturesquare.net/1107230/" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://www.venturesquare.net/wp-content/uploads/2026/08/VC-789x311.jpg" alt="VC-ROUTE 시계열 매칭 특허 등록" onerror="this.src='image/logo2.jpeg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="https://www.venturesquare.net/wp-content/uploads/2026/08/VC-789x311.jpg" alt="VC-ROUTE 시계열 매칭 특허 등록" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2026-08-20 · 벤처스퀘어</div>
             <h3 class="news-title">투자 여력 있는 펀드를 찾는다…VC-ROUTE, 시계열 매칭 특허 등록</h3>
@@ -738,7 +801,7 @@
         </a>
 
         <a class="news-item" href="https://startuprecipe.co.kr/archives/5830204" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://i0.wp.com/startuprecipe.co.kr/wp-content/uploads/2026/08/260819_vplat.co_.kr-_50205025025235_slimpic.webp" alt="벤처플랫폼 VC-ROUTE 특허·경기 AI 멤버십" onerror="this.src='image/logo2.jpeg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="https://i0.wp.com/startuprecipe.co.kr/wp-content/uploads/2026/08/260819_vplat.co_.kr-_50205025025235_slimpic.webp" alt="벤처플랫폼 VC-ROUTE 특허·경기 AI 멤버십" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2026-08-20 · 스타트업레시피</div>
             <h3 class="news-title">벤처플랫폼, VC-ROUTE 펀드 타이밍 매칭 특허 등록·경기 AI 멤버십 선정</h3>
@@ -748,7 +811,7 @@
         </a>
 
         <a class="news-item" href="https://www.startupdaily.kr/news/articleView.html?idxno=10591" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://cdn.startupdaily.kr/news/photo/202608/10591_7209_4524.jpg" alt="브이씨루트 AI 매칭 특허 등록" onerror="this.src='image/logo2.jpeg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="https://cdn.startupdaily.kr/news/photo/202608/10591_7209_4524.jpg" alt="브이씨루트 AI 매칭 특허 등록" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2026-08-13 · 스타트업데일리</div>
             <h3 class="news-title">브이씨루트, 투자자–스타트업 AI 매칭 기술 특허 등록…펀드 매칭 서비스 정식 운영</h3>
@@ -758,7 +821,7 @@
         </a>
 
         <a class="news-item" href="https://www.businesskorea.co.kr/news/articleView.html?idxno=274794" target="_blank" rel="noopener">
-          <div class="news-image"><img src="image/news_sillok.png" alt="대한민국 경제실록 2026년 2분기" style="object-position:center 12%" onerror="this.src='image/logo2.jpeg';this.style.objectFit='contain';this.style.objectPosition='center';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="image/news_sillok.png" alt="대한민국 경제실록 2026년 2분기" style="object-position:center 12%" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.objectPosition='center';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2026년 2분기 · 실록출판사</div>
             <h3 class="news-title">「대한민국 경제실록」 박준호 대표 인터뷰 수록</h3>
@@ -768,7 +831,7 @@
         </a>
 
         <a class="news-item" href="https://www.startupdaily.kr/news/articleView.html?idxno=9720" target="_blank" rel="noopener">
-          <div class="news-image"><img src="image/news_startupdaily2.jpg" alt="벤처플랫폼 vc루트 AI 투자 매칭" onerror="this.src='image/logo2.jpeg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="image/news_startupdaily2.jpg" alt="벤처플랫폼 vc루트 AI 투자 매칭" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2026-04-02 · 스타트업데일리</div>
             <h3 class="news-title">벤처플랫폼, AI 투자 매칭 'vc루트'로 초기투자 약세 극복 나서</h3>
@@ -778,7 +841,7 @@
         </a>
 
         <a class="news-item" href="https://www.issuemaker.kr/news/articleView.html?idxno=51305" target="_blank" rel="noopener">
-          <div class="news-image"><img src="image/news_ceo.jpg" alt="스타트업 투자의 문법을 바꾸겠습니다" style="object-position:center 10%" onerror="this.src='image/logo2.jpeg';this.style.objectFit='contain';this.style.objectPosition='center';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="image/news_ceo.jpg" alt="스타트업 투자의 문법을 바꾸겠습니다" style="object-position:center 10%" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.objectPosition='center';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2026-02-02 · 이슈메이커</div>
             <h3 class="news-title">"스타트업 투자의 문법을 바꾸겠습니다"</h3>
@@ -788,7 +851,7 @@
         </a>
 
         <a class="news-item" href="https://www.e-news25.co.kr/m/view.php?idx=7149" target="_blank" rel="noopener">
-          <div class="news-image"><img src="image/news_enews25.png" alt="AI 알고리즘으로 스타트업과 투자자를 연결하는 벤처플랫폼" onerror="this.src='image/logo2.jpeg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="image/news_enews25.png" alt="AI 알고리즘으로 스타트업과 투자자를 연결하는 벤처플랫폼" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2025-07-21 · e-뉴스25</div>
             <h3 class="news-title">AI 알고리즘으로 스타트업과 투자자를 연결하는 '벤처플랫폼'</h3>
@@ -798,7 +861,7 @@
         </a>
 
         <a class="news-item" href="http://fintley.com/news/view.php?idx=50050" target="_blank" rel="noopener">
-          <div class="news-image"><img src="image/news_fintley.jpg" alt="벤처플랫폼 AI 투자지원 플랫폼" onerror="this.src='image/logo2.jpeg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="image/news_fintley.jpg" alt="벤처플랫폼 AI 투자지원 플랫폼" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2025-07-19 · 파이낸셜 와이드</div>
             <h3 class="news-title">벤처플랫폼, AI 기반 투자지원 플랫폼으로 스타트업 투자 새 지평</h3>
@@ -808,7 +871,7 @@
         </a>
 
         <a class="news-item" href="https://www.startupdaily.kr/news/articleView.html?idxno=7265" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://cdn.startupdaily.kr/news/photo/202507/7265_5364_2413.png" alt="벤처플랫폼 AI 기반 투자 매칭 플랫폼" onerror="this.src='image/logo2.jpeg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="https://cdn.startupdaily.kr/news/photo/202507/7265_5364_2413.png" alt="벤처플랫폼 AI 기반 투자 매칭 플랫폼" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2025-07-18 · 스타트업데일리</div>
             <h3 class="news-title">주식회사 벤처플랫폼, AI 기반 투자 매칭 플랫폼으로 벤처투자 시장 혁신 선도</h3>
@@ -823,7 +886,7 @@
       <div class="news-list tab-panel" data-panel="cert" hidden>
 
         <div class="news-item">
-          <div class="news-image"><img src="image/news_copyright.png" alt="VCroute 저작권 등록증" style="object-fit:contain;padding:14px" onerror="this.src='image/logo2.jpeg';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="image/news_copyright.png" alt="VCroute 저작권 등록증" style="object-fit:contain;padding:14px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2026-08-06 · 한국저작권위원회</div>
             <h3 class="news-title">「vcroute」 프로그램 저작권 등록 (C-2026-038486)</h3>
@@ -833,7 +896,7 @@
         </div>
 
         <div class="news-item">
-          <div class="news-image"><img src="image/patent_apply.png" alt="특허 출원 통지서" style="object-fit:contain;padding:14px" onerror="this.src='image/logo2.jpeg';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="image/patent_apply.png" alt="특허 출원 통지서" style="object-fit:contain;padding:14px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2026-07-27 · 특허청 출원</div>
             <h3 class="news-title">특허 출원 — 「펀드 활성도 기반 투자 매칭 방법, 장치 및 컴퓨터 프로그램」</h3>
@@ -843,7 +906,7 @@
         </div>
 
         <div class="news-item">
-          <div class="news-image"><img src="image/news_patent_reg.png" alt="특허증 제10-2985658호" style="object-fit:contain;padding:14px" onerror="this.src='image/logo2.jpeg';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="image/news_patent_reg.png" alt="특허증 제10-2985658호" style="object-fit:contain;padding:14px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2026-06-29 · 특허청 등록</div>
             <h3 class="news-title">특허 등록 — 「플랫폼 활동 로그 기반 시계열 성향 정보 반영 투자자-스타트업 매칭」 (제10-2985658호)</h3>
@@ -853,7 +916,7 @@
         </div>
 
         <div class="news-item">
-          <div class="news-image"><img src="image/gaix_logo.png" alt="경기 AI 멤버십 기업" style="object-fit:contain;padding:14px" onerror="this.src='image/logo2.jpeg';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="image/gaix_logo.png" alt="경기 AI 멤버십 기업" style="object-fit:contain;padding:14px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2026-05-15 · 경기도경제과학진흥원</div>
             <h3 class="news-title">경기도 AI 멤버십(G-AIX) 기업 선정 (2026-AI-074호)</h3>
@@ -863,7 +926,7 @@
         </div>
 
         <div class="news-item">
-          <div class="news-image"><img src="image/NEWS_4.png" alt="연구개발전담부서 인정서" style="object-fit:contain;padding:14px" onerror="this.src='image/logo2.jpeg';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="image/NEWS_4.png" alt="연구개발전담부서 인정서" style="object-fit:contain;padding:14px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2025-12-23 · 한국산업기술진흥협회(KOITA)</div>
             <h3 class="news-title">기업부설 연구개발전담부서 인정 (제2025157373호)</h3>
@@ -873,7 +936,7 @@
         </div>
 
         <div class="news-item">
-          <div class="news-image"><img src="image/patent_apply.png" alt="특허 출원사실증명원" style="object-fit:contain;padding:14px" onerror="this.src='image/logo2.jpeg';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="image/patent_apply.png" alt="특허 출원사실증명원" style="object-fit:contain;padding:14px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2025-07-31 · 특허청 출원</div>
             <h3 class="news-title">특허 출원 — 「인공지능 및 데이터 분석 기반의 스타트업 기업을 위한 투자 유치 시스템」</h3>
@@ -888,7 +951,7 @@
       <div class="news-list tab-panel" data-panel="agreement" hidden>
 
         <div class="news-item">
-          <div class="news-image"><img src="image/mou_skku.png" alt="성균관대학교" style="object-fit:contain;padding:22px" onerror="this.src='image/logo2.jpeg';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="image/mou_skku.png" alt="성균관대학교" style="object-fit:contain;padding:22px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2026-09-29 · 가족기업</div>
             <h3 class="news-title">성균관대학교 가족기업 협약 체결</h3>
@@ -898,7 +961,7 @@
         </div>
 
         <div class="news-item">
-          <div class="news-image"><img src="image/mou_seoultech.png" alt="서울과학기술대학교" style="object-fit:contain;padding:22px" onerror="this.src='image/logo2.jpeg';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="image/mou_seoultech.png" alt="서울과학기술대학교" style="object-fit:contain;padding:22px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2025-07-15 · 산학협력</div>
             <h3 class="news-title">서울과학기술대학교 산학협력 협약 체결</h3>
@@ -908,7 +971,7 @@
         </div>
 
         <div class="news-item">
-          <div class="news-image"><img src="image/mou_yonsei.png" alt="연세대학교 미래캠퍼스" style="object-fit:contain;padding:22px" onerror="this.src='image/logo2.jpeg';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="image/mou_yonsei.png" alt="연세대학교 미래캠퍼스" style="object-fit:contain;padding:22px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2025-07-11 · 산학협력</div>
             <h3 class="news-title">연세대학교 미래캠퍼스 산학협력 협약 체결</h3>
@@ -918,7 +981,7 @@
         </div>
 
         <div class="news-item">
-          <div class="news-image"><img src="image/mou_myongji.png" alt="명지대학교" style="object-fit:contain;padding:22px" onerror="this.src='image/logo2.jpeg';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="image/mou_myongji.png" alt="명지대학교" style="object-fit:contain;padding:22px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2025-07-03 · 가족회사</div>
             <h3 class="news-title">명지대학교 가족회사 협약 체결</h3>
@@ -928,7 +991,7 @@
         </div>
 
         <div class="news-item">
-          <div class="news-image"><img src="image/mou_sangji.png" alt="상지대학교" style="object-fit:contain;padding:22px" onerror="this.src='image/logo2.jpeg';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="image/mou_sangji.png" alt="상지대학교" style="object-fit:contain;padding:22px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2025-07-03 · 가족회사</div>
             <h3 class="news-title">상지대학교 가족회사 협약 체결</h3>
@@ -938,7 +1001,7 @@
         </div>
 
         <div class="news-item">
-          <div class="news-image"><img src="image/mou_gachon.png" alt="가천대학교" style="object-fit:contain;padding:22px" onerror="this.src='image/logo2.jpeg';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="image/mou_gachon.png" alt="가천대학교" style="object-fit:contain;padding:22px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2025-06-23 · 가족회사</div>
             <h3 class="news-title">가천대학교 가족회사 협약 체결</h3>
@@ -948,7 +1011,7 @@
         </div>
 
         <div class="news-item">
-          <div class="news-image"><img src="image/mou_incheon.png" alt="인천대학교" style="object-fit:contain;padding:22px" onerror="this.src='image/logo2.jpeg';this.style.padding='24px'"></div>
+          <div class="news-image"><img src="image/mou_incheon.png" alt="인천대학교" style="object-fit:contain;padding:22px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
           <div class="news-content">
             <div class="news-date">2025-06-21 · 가족회사</div>
             <h3 class="news-title">인천대학교 가족회사 협약 체결</h3>
@@ -1035,6 +1098,10 @@
   </div>
 </footer>
 
+<script src="pro.js"></script>
+<script src="intro.js"></script>
+<script src="tri.js"></script>
+<script src="deck.js"></script>
 <script>
 /* ===== 페이지 라우팅 (단일 파일, 페이지 분리) ===== */
 var PAGES = ['home','service','about','news','contact'];
@@ -1044,6 +1111,7 @@ function fmtNum(n,d){ return n.toLocaleString('en-US',{minimumFractionDigits:d,m
 function countUp(id,target,decimals){
   decimals = decimals||0;
   var el=document.getElementById(id); if(!el) return;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent=fmtNum(target,decimals); return; }
   var cur=0, step=Math.max(decimals?Math.pow(10,-decimals):1, target/60);
   var t=setInterval(function(){
     cur+=step;
@@ -1055,6 +1123,21 @@ function runStats(){
   if(statsDone) return; statsDone=true;
   countUp('s1',8630); countUp('s2',4857); countUp('s3',83713); countUp('s4',37); countUp('s5',69);
 }
+/* 통계 밴드가 화면에 들어올 때마다 0부터 다시 카운트 */
+var statsAt=0;
+function replayStats(){
+  if(Date.now()-statsAt<1800) return;          // 카운트 도중에는 다시 시작하지 않음
+  statsAt=Date.now(); statsDone=false;
+  ['s1','s2','s3','s4','s5'].forEach(function(id){ var e=document.getElementById(id); if(e) e.textContent='0'; });
+  runStats();
+}
+var statsObs = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting) replayStats(); });
+},{threshold:0.6}) : null;
+function watchStats(){
+  var el=document.querySelector('#home .stats');
+  if(statsObs && el) statsObs.observe(el); else runStats();
+}
 function showPage(id){
   if(PAGES.indexOf(id)===-1) id='home';
   PAGES.forEach(function(p){
@@ -1065,7 +1148,7 @@ function showPage(id){
     a.classList.toggle('active', a.getAttribute('href')==='#/'+id);
   });
   window.scrollTo(0,0);
-  if(id==='home') runStats();
+  if(id==='home') watchStats();
 }
 function route(){
   var id=(location.hash||'').replace('#/','');

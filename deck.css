@@ -1,0 +1,62 @@
+/* ===== 홈 장면 넘기기 (deck.js) — 휠 한 번에 한 장면 + 왼쪽 장면 표시 ===== */
+
+/* 3번째 화면: 3각 매칭 + 숫자를 한 화면에 */
+.home-s3{display:flex;flex-direction:column;min-height:calc(100vh - 73px);min-height:calc(100svh - 73px)}
+.home-s3 .tri{flex:1}
+
+/* 왼쪽 장면 표시 */
+.deck-nav{position:fixed;left:26px;top:50%;z-index:900;display:flex;flex-direction:column;gap:2px;
+  transform:translateY(-50%);transition:opacity .3s ease}
+.deck-nav[hidden]{display:none}
+.deck-nav.off{opacity:0;pointer-events:none}
+.deck-nav button{display:block;width:30px;height:12px;padding:0;border:0;background:none;cursor:pointer}
+.deck-nav button::before{content:"";display:block;width:12px;height:1.5px;border-radius:1px;background:#cbd5e1;
+  transition:width .3s ease,background-color .3s ease}
+.deck-nav button:hover::before{width:18px;background:var(--muted)}
+.deck-nav button[aria-current="true"]::before{width:20px;background:var(--ink)}
+.deck-nav button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* 검정 장면 위에서는 밝은 색 */
+.deck-nav.dark button::before{background:#52525b}
+.deck-nav.dark button:hover::before{background:#a1a1aa}
+.deck-nav.dark button[aria-current="true"]::before{background:#fff}
+
+@media(max-width:760px){ .deck-nav{display:none!important} }
+
+/* ===== 홈 6번째 화면: 펀드 찾기 시작 (VCroute · RAISE · 루트) ===== */
+.s4{overflow:hidden;word-break:keep-all;display:flex;align-items:center;min-height:calc(100vh - 73px);min-height:calc(100svh - 73px);padding:56px 0 64px;background:#fff}
+.s4>.container{width:100%}
+.s4-head{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px 28px;text-align:center}
+.s4-head h2{font-size:clamp(1.6rem,2.7vw,2.5rem);font-weight:800;letter-spacing:-.04em;line-height:1.3;color:var(--ink)}
+.s4-head .btn{box-shadow:none}
+.s4-parts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px);margin-top:clamp(36px,5vh,60px)}
+.s4-part{position:relative;height:clamp(380px,52vh,460px)}
+.s4-part h3{font-size:clamp(1.15rem,1.5vw,1.4rem);font-weight:800;line-height:1.4;letter-spacing:-.035em;color:var(--ink)}
+.s4-label{display:block;margin-bottom:12px;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.s4-img{position:absolute;overflow:hidden;border-radius:24px;border:1px solid var(--line);background:#fff}
+.s4-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.s4-card{position:absolute;display:flex;flex-direction:column;padding:28px 26px;border-radius:24px;background:#f5f6f8}
+.s4-card p{margin-top:12px;font-size:14.5px;line-height:1.6;color:var(--muted)}
+
+/* 1. 검색 이미지(왼쪽 위, 살짝 기울임) + 글 카드(오른쪽 아래) */
+.s4-p1 .s4-img{left:0;top:0;width:60%;height:84%;transform:rotate(-2deg)}
+.s4-p1 .s4-card{right:0;bottom:0;width:62%;height:78%;justify-content:flex-start}
+.s4-chips{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.s4-chips li{padding:9px 14px;border-radius:12px;background:#fff;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+  border:1.5px solid var(--brand);font-size:14px;font-weight:700;color:var(--ink)}
+
+/* 2. RAISE 이미지(가득) + 아래 흰 글 상자 */
+.s4-p2 .s4-img{inset:0;border-color:#1f2937;background:#0f1218}
+.s4-box{position:absolute;left:24px;right:24px;bottom:24px;padding:22px 20px;border-radius:20px;background:#fff;text-align:center}
+.s4-box .s4-label{margin-bottom:8px}
+
+/* 3. 회색 글 카드(왼쪽) + 루트 대화 이미지(오른쪽, 살짝 기울임) */
+.s4-p3 .s4-card{left:0;top:0;width:64%;height:88%}
+.s4-p3 .s4-card p{max-width:60%}
+.s4-p3 .s4-img{right:-4%;bottom:0;width:64%;height:74%;transform:rotate(2deg);border:0}
+.s4-p3 .s4-img img{object-fit:contain;object-position:center}
+
+@media(max-width:900px){
+  .s4{min-height:0;padding:72px 0}
+  .s4-parts{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto;gap:28px}
+  .s4-part{height:420px}
+}

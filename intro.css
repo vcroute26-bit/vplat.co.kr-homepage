@@ -1,0 +1,35 @@
+/* ===== 홈 섹션 1: 로고 모션 (intro.js가 canvas에 그림) ===== */
+/* 홈 첫 화면: 헤더 아래를 꽉 채움 */
+.intro{position:relative;height:calc(100vh - 73px);height:calc(100svh - 73px);min-height:440px;max-height:960px;
+  background:#fff;overflow:hidden}
+.intro-canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+
+/* 로고 아래 워드마크 — 위치·크기는 intro.js가 로고에 맞춰 지정 */
+.intro-word{position:absolute;left:24px;top:70%;margin:0;font-weight:800;line-height:1;
+  letter-spacing:-.02em;color:var(--brand-dark);white-space:nowrap}
+
+/* 오른쪽 문구 — 데스크톱 위치는 intro.js가 지정 */
+.intro-copy{position:absolute;left:55%;top:38%;margin:0;font-size:clamp(22px,2.6vw,40px);
+  font-weight:800;line-height:1.32;letter-spacing:-.035em;color:var(--ink)}
+.intro-copy span{display:block;white-space:nowrap}
+.intro-copy .accent{color:var(--brand)}
+
+/* JS가 모션을 맡을 때만 글자를 숨겼다가 나타나게 함 */
+.intro.is-anim .intro-word,
+.intro.is-anim .intro-copy{opacity:0;transform:translateY(10px);
+  transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.intro.is-anim .intro-word.show,
+.intro.is-anim .intro-copy.show{opacity:1;transform:none}
+
+/* 휴대폰: 로고·화살표 위, 문구 아래 */
+@media(max-width:760px){
+  .intro{height:auto;min-height:0}
+  .intro-canvas{position:relative;height:300px}
+  .intro-copy{position:static;padding:4px 24px 44px;font-size:clamp(22px,6.4vw,30px)}
+  .intro-copy span{white-space:normal}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .intro.is-anim .intro-word,
+  .intro.is-anim .intro-copy{transition:none}
+}
