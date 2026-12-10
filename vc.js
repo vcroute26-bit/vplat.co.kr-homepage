@@ -1,5 +1,7 @@
 /* ===== Service · VCroute 1섹션 =====
-   섹션(320vh) 안에서 화면이 고정되고 스크롤 진행률 p(0~1)로 장면을 그림
+   섹션(430vh) 안에서 화면이 고정되고 스크롤 진행률로 장면을 그림
+   처음 24%  도입: "VCroute ◆" 글자 로고 → 아이콘이 커지며 파란 빛으로 녹음 (카카오뱅크 AI 첫 화면 방식)
+   나머지 76%를 다시 0~1(p)로 나눠 아래 시간표대로 진행
    0.00~0.24  수집: 공공데이터·크롤링 항목이 하나씩 나타남           (문구 01)
    0.22~0.36  수집 → 파생지표 연결선이 그려짐
    0.32~0.50  파생지표 항목이 하나씩 나타남                           (문구 02)
@@ -130,12 +132,46 @@
     var total = root.offsetHeight - stage.offsetHeight;
     return total > 0 ? clamp01((top - r.top) / total) : 1;
   }
+  // 도입: "VCroute ◆" → 글자가 빠지고 아이콘이 가운데로 와서 커지며 파란 빛으로 녹음 → 데이터 흐름 등장
+  var INTRO = .24;                                         // 전체 스크롤 중 도입이 차지하는 비율
+  var introEl = root.querySelector('.vcd-intro');
+  var word = root.querySelector('.vcd-word');
+  var mark = root.querySelector('.vcd-mark');
+  var glow = root.querySelector('.vcd-glow');
+  var body = root.querySelector('.vcd-body');
+  var mdx = 0, mdy = 0;
+  function measureMark(){
+    if(!mark) return;
+    mark.style.transform = '';
+    var st = stage.getBoundingClientRect(), m = mark.getBoundingClientRect();
+    mdx = (st.left + st.width / 2) - (m.left + m.width / 2);
+    mdy = (st.top + st.height / 2) - (m.top + m.height / 2);
+  }
+  function eio(x){ x = clamp01(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function intro(q){
+    if(!introEl) return;
+    var tOut = seg(q, .12, .38);
+    word.style.opacity = (1 - tOut).toFixed(3);
+    word.style.transform = 'translateX(' + (-24 * tOut).toFixed(1) + 'px)';
+    var mv = eio(seg(q, .2, .5));
+    var grow = 1 + 1.6 * eio(seg(q, .24, .52)) + 16 * Math.pow(seg(q, .52, .92), 1.6);
+    mark.style.transform = 'translate(' + (mdx * mv).toFixed(1) + 'px,' + (mdy * mv).toFixed(1) + 'px) scale(' + grow.toFixed(3) + ')';
+    mark.style.opacity = (1 - seg(q, .66, .9)).toFixed(3);
+    introEl.style.visibility = q >= .98 ? 'hidden' : '';
+    if(glow){
+      glow.style.setProperty('--o', (seg(q, .5, .78) * (1 - .35 * seg(q, .9, 1))).toFixed(3));   // 데이터 흐름 뒤에도 빛이 은은히 남게
+      glow.style.setProperty('--k', (.5 + 1.2 * eio(seg(q, .5, .95))).toFixed(3));
+    }
+    body.style.opacity = seg(q, .86, 1).toFixed(3);
+  }
   function update(){
     ticking = false;
     if(!root.offsetHeight) return;                         // 탭·페이지가 숨겨져 있음
     if(mode !== 'pin') return;
-    if(!built){ buildLines(); built = true; }
-    render(progress());
+    if(!built){ measureMark(); buildLines(); built = true; }
+    var p = progress();
+    intro(seg(p, 0, INTRO));
+    render(seg(p, INTRO, 1));
   }
   function request(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
 

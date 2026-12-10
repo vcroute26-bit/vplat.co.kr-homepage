@@ -93,3 +93,27 @@
 .ab-year[data-year="2022"] .ab-yvis b{font-size:clamp(1.8rem,3vw,2.6rem);white-space:nowrap}
 .ab-year[data-year="2022"] .ab-yvis{background:linear-gradient(160deg,#f1f5f9 0%,#cbd5e1 55%,#f8fafc 100%)}
 .ab-photos.is-empty{display:none}
+
+/* ===== Contact (About과 같은 .ab 형식) ===== */
+.ct-first{padding-top:clamp(48px,6vw,80px)}
+.ct-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ct-card{position:relative;display:flex;flex-direction:column;min-height:clamp(220px,19vw,260px);padding:28px 26px;border-radius:24px;
+  color:var(--ink);transition:transform .25s ease}
+.ct-card:hover{transform:translateY(-4px)}
+.ct-card:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.ct-card.c1{background:var(--brand);color:#fff}
+.ct-card.c2{background:linear-gradient(160deg,#dbeafe 0%,#bfdbfe 55%,#eff6ff 100%)}
+.ct-card.c3{background:#f5f6f8}
+.ct-card span{font-size:13px;font-weight:800;opacity:.75}
+.ct-card h3{margin-top:auto;font-size:clamp(1.2rem,1.7vw,1.5rem);font-weight:800;letter-spacing:-.035em}
+.ct-card p{margin-top:8px;font-size:14.5px;line-height:1.6;opacity:.85}
+.ct-card i{position:absolute;right:26px;top:24px;font-style:normal;font-size:22px;font-weight:700}
+.ct-map{margin-top:8px;box-shadow:none;border-radius:24px}
+.ct-big{font-size:clamp(1.2rem,1.7vw,1.55rem);font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.ct-big:hover{color:var(--brand)}
+.ct-socials{display:flex;justify-content:flex-start;gap:12px;margin:0}
+@media(max-width:860px){.ct-cards{grid-template-columns:1fr}}
+.ab-more{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:14px;font-weight:700;color:var(--brand)}
+.ab-more:hover{color:var(--brand-dark)}
+.ab-more span{transition:transform .2s}
+.ab-more:hover span{transform:translateX(3px)}

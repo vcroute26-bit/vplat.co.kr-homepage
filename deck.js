@@ -43,7 +43,8 @@
   function scrollToY(y, done){
     var from = window.pageYOffset, dist = y - from;
     if(Math.abs(dist) < 2){ if(done) done(); return; }
-    var dur = Math.min(720, Math.max(460, Math.abs(dist) * .32)), t0 = 0;
+    // 거리에 비례해 시간을 늘려 장면마다 체감 속도를 같게 (긴 4→5 이동이 혼자 두 배로 빨라 끊겨 보이던 문제)
+    var dur = Math.min(1000, Math.max(460, Math.abs(dist) * .6)), t0 = 0;
     cancelAnimationFrame(anim);
     busyUntil = Infinity;
     function step(now){

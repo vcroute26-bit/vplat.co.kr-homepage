@@ -3,7 +3,7 @@
    데스크톱: 스크롤하는 동안 화면에 고정된 채로 진행 / 휴대폰·움직임 줄이기: 고정 없이 완성 화면 */
 .vcd{position:relative;height:320vh;margin-top:clamp(32px,4vw,56px);word-break:keep-all}
 .vcd-stage{position:sticky;top:73px;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,5vh,56px);
-  height:calc(100vh - 73px);height:calc(100svh - 73px);overflow:hidden;background:#fff}
+  height:calc(100vh - 73px);height:calc(100svh - 73px);overflow:hidden;background:transparent}
 .vcd-cap,.vcd-flow{width:min(1112px,calc(100% - 48px));margin:0 auto}
 
 /* 위쪽 문구: 단계마다 바뀜 */
@@ -211,3 +211,23 @@
 @keyframes vxMail{0%,12%{transform:translateY(0)}88%,100%{transform:translateY(calc(-100% + 100cqh))}}
 @media(prefers-reduced-motion:reduce){.vx-mailpane.on .vx-mailframe img{animation:none}}
 .vx-cap p b{font-weight:800;color:var(--brand)}
+
+
+/* ===== 1섹션 도입 — "VCroute ◆" 글자 로고 → 아이콘이 커지며 파란 빛으로 녹음 → 데이터 흐름 (vc.js) ===== */
+.vcd{height:430vh}
+.vcd-stage{background:#f4f8ff}   /* 아주 옅은 파란 바탕 */
+.vcd-glow{position:absolute;left:50%;top:50%;width:min(820px,120vw);height:min(820px,120vw);pointer-events:none;
+  transform:translate(-50%,-50%) scale(var(--k,.5));opacity:var(--o,0)}
+.vcd-glow i{position:absolute;border-radius:50%;filter:blur(64px);opacity:.9;animation:vcdDrift 9s ease-in-out infinite alternate}
+.vcd-glow i:nth-child(1){left:10%;top:14%;width:56%;height:56%;background:#93c5fd}
+.vcd-glow i:nth-child(2){right:8%;top:26%;width:48%;height:48%;background:#a5f3fc;animation-delay:-3s}
+.vcd-glow i:nth-child(3){left:26%;bottom:6%;width:50%;height:50%;background:#bfdbfe;animation-delay:-6s}
+@keyframes vcdDrift{from{transform:translate(0,0)}to{transform:translate(6%,-5%)}}
+.vcd-intro{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:.28em;margin:0;transform:translate(-50%,-50%);
+  font-size:clamp(44px,6.6vw,96px);font-weight:800;line-height:1;letter-spacing:-.045em;color:var(--ink);white-space:nowrap;pointer-events:none}
+.vcd-mark{width:.9em;height:.9em;border-radius:.22em;transform-origin:50% 50%}
+.vcd-body{position:relative;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,5vh,56px);width:100%}
+.vcd.js .vcd-body{opacity:0}
+/* 고정 없는 모드(휴대폰·움직임 줄이기): 도입 없이 바로 데이터 흐름 */
+.vcd.static .vcd-intro,.vcd.static .vcd-glow{display:none}
+.vcd.static .vcd-body{opacity:1}
