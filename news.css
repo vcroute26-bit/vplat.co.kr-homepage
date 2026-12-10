@@ -1,0 +1,63 @@
+/* ===== News (news.js) — 토스·카카오뱅크 뉴스룸 형식 =====
+   언론보도: 대표 기사 1장 + 3열 카드 그리드(보도마다 카드 1장) + [더 보기]
+   특허·인증: 배지형 카드 / 협약: 로고 월 */
+.nw-panel{word-break:keep-all}
+.nw-meta{font-size:13px;font-weight:600;color:var(--muted)}
+
+/* 대표 기사 */
+.nw-feature{display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden;border-radius:28px;background:#f5f6f8;color:var(--ink);transition:transform .25s ease}
+.nw-feature:hover{transform:translateY(-3px)}
+.nw-feature-img{min-height:clamp(260px,26vw,360px);background:linear-gradient(135deg,#eff6ff 0%,#dbeafe 100%)}
+.nw-feature-img img{display:block;width:100%;height:100%;object-fit:cover}
+.nw-feature-txt{display:flex;flex-direction:column;padding:clamp(28px,3vw,44px)}
+.nw-badge{align-self:flex-start;margin-bottom:16px;padding:4px 10px;border-radius:8px;background:var(--brand);font-size:12.5px;font-weight:800;color:#fff}
+.nw-feature-txt h3{margin-top:8px;font-size:clamp(1.25rem,1.9vw,1.7rem);font-weight:800;line-height:1.4;letter-spacing:-.035em}
+.nw-ex{margin-top:14px;font-size:15px;line-height:1.7;color:var(--ink-2)}
+.nw-more{margin-top:auto;padding-top:20px;font-size:15px;font-weight:700;color:var(--brand)}
+
+/* 카드 그리드 */
+.nw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,3vw,40px) clamp(16px,2vw,24px);margin-top:clamp(36px,4vw,52px)}
+.nw-card[hidden]{display:none}
+.nw-link{display:block;color:var(--ink)}
+.nw-thumb{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:18px;background:#f1f3f6;border:1px solid var(--line)}
+.nw-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.nw-link:hover .nw-thumb img{transform:scale(1.03)}
+.nw-card .nw-meta{margin-top:14px}
+.nw-card h3{margin-top:6px;font-size:16.5px;font-weight:700;line-height:1.5;letter-spacing:-.02em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nw-link:hover h3{color:var(--brand)}
+.nw-count{position:absolute;left:12px;bottom:12px;padding:4px 10px;border-radius:8px;background:var(--brand);font-size:12.5px;font-weight:800;color:#fff}
+.nw-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.nw-chips a{padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink-2)}
+.nw-chips a:hover{border-color:var(--brand);color:var(--brand)}
+.nw-morebtn{display:flex;margin:44px auto 0;padding:13px 34px;border:1px solid var(--line);border-radius:999px;background:#fff;
+  font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
+.nw-morebtn:hover{border-color:var(--brand);color:var(--brand)}
+.nw-morebtn[hidden]{display:none}
+
+/* 특허 · 인증: 배지형 카드 */
+.nw-certs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.nw-cert{display:flex;flex-direction:column;padding:26px 24px;border-radius:24px;background:#f5f6f8}
+.nw-cert-ic{width:76px;height:76px;overflow:hidden;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.nw-cert-ic img{display:block;width:100%;height:100%;object-fit:contain;padding:8px!important}
+.nw-cert-tag{align-self:flex-start;margin-top:20px;padding:3px 9px;border-radius:7px;background:#e3edff;font-size:12.5px;font-weight:800;color:var(--brand)}
+.nw-cert h3{margin:10px 0 12px;font-size:16px;font-weight:800;line-height:1.5;letter-spacing:-.02em;color:var(--ink)}
+.nw-cert .nw-meta{margin-top:auto}
+
+/* 협약: 로고 월 */
+.nw-logos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.nw-logo{padding:24px 20px 22px;border-radius:20px;background:#fff;border:1px solid var(--line);text-align:center}
+.nw-logo-img{height:92px}
+.nw-logo-img img{display:block;width:100%;height:100%;object-fit:contain;padding:6px!important}
+.nw-logo h3{margin-top:14px;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.nw-logo .nw-meta{margin-top:4px;font-size:12.5px}
+
+@media(max-width:960px){
+  .nw-feature{grid-template-columns:1fr}
+  .nw-grid,.nw-certs{grid-template-columns:1fr 1fr}
+  .nw-logos{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:600px){
+  .nw-grid,.nw-certs{grid-template-columns:1fr}
+  .nw-logos{grid-template-columns:1fr 1fr}
+}

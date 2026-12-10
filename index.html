@@ -35,6 +35,7 @@
 <link rel="stylesheet" href="route.css">
 <link rel="stylesheet" href="vc.css">
 <link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="news.css">
 </head>
 <body>
 
@@ -688,339 +689,230 @@
         <button class="tab-btn" data-tab="agreement">협약</button>
       </div>
 
-      <!-- 언론보도 -->
-      <div class="news-list tab-panel" data-panel="press">
-
-        <a class="news-item" href="https://wowtale.net/2026/12/10/269349/" target="_blank" rel="noopener">
-          <div class="news-image"><img src="image/vplat-logo.svg" alt="벤처플랫폼 중진공 AX 스프린트Ⅱ 선정" style="object-fit:contain;padding:24px"></div>
-          <div class="news-content">
-            <div class="news-date">2026-12-10 · 와우테일</div>
-            <h3 class="news-title">AI 투자매칭 '브이씨루트' 운영사 벤처플랫폼, 중진공 'AX 스프린트Ⅱ' 선정</h3>
-            <p class="news-excerpt">공개 공시 데이터 기반 자체 AI 기술과 SaaS 사업모델을 인정받아 중진공 'AX 스프린트Ⅱ'에 선정. AI 매칭 엔진 고도화와 사업화에 속도를 냅니다.</p>
-            <div class="news-foot"><span class="btn-more">원문 보기 →</span><span class="news-author">출처 : 와우테일</span></div>
+      <!-- 언론보도: 대표 기사 1 + 카드 그리드 (보도 하나하나를 모두 카드로) · 9개 넘으면 [더 보기] (news.js) -->
+      <div class="tab-panel nw-panel" data-panel="press">
+        <a class="nw-feature" href="https://wowtale.net/2026/12/10/269349/" target="_blank" rel="noopener">
+          <div class="nw-feature-img"><img src="image/vplat-logo.svg" alt="벤처플랫폼 중진공 AX 스프린트Ⅱ 선정" style="object-fit:contain;padding:24px" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+          <div class="nw-feature-txt">
+            <span class="nw-badge">최신 소식</span>
+            <p class="nw-meta">2026-12-10 · 와우테일</p>
+            <h3>AI 투자매칭 '브이씨루트' 운영사 벤처플랫폼, 중진공 'AX 스프린트Ⅱ' 선정</h3>
+            <p class="nw-ex">공개 공시 데이터 기반 자체 AI 기술과 SaaS 사업모델을 인정받아 중진공 'AX 스프린트Ⅱ'에 선정. AI 매칭 엔진 고도화와 사업화에 속도를 냅니다.</p>
+            <span class="nw-more">원문 보기 &rarr;</span>
           </div>
         </a>
-
-        <a class="news-item" href="https://www.sanhaknews.kr/news/articleView.html?idxno=21863" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://cdn.sanhaknews.kr/news/thumbnail/202610/21863_22732_3323_v150.jpg" alt="브이씨루트 지역 펀드 매칭 159개" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2026-10-07 · 산학뉴스</div>
-            <h3 class="news-title">회사 주소가 투자 조건이었다…지역 스타트업 노리는 펀드 159개</h3>
-            <p class="news-excerpt">창업기업 소재지를 반영해 지역 투자 의무가 있는 펀드를 우선 추천하는 '지역 펀드 매칭'을 시작. 지방 스타트업이 159개 지역 펀드를 먼저 만나도록 합니다.</p>
-            <div class="news-foot"><span class="btn-more">원문 보기 →</span><span class="news-author">출처 : 산학뉴스</span></div>
-          </div>
-        </a>
-
-        <a class="news-item" href="https://www.kmnanews.com/news/articleView.html?idxno=10922" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://www.kmnanews.com/news/thumbnail/202610/10922_12358_543_v150.jpg" alt="벤처플랫폼 브이씨루트 지역 펀드 매칭" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2026-10-06 · 한국M&amp;A경제신문</div>
-            <h3 class="news-title">벤처플랫폼, '브이씨루트'에 소재지 기반 '지역 펀드 매칭' 적용</h3>
-            <p class="news-excerpt">브이씨루트가 창업자의 회사 소재지에 맞춰 지역 펀드를 우선 추천하는 기능을 적용. 지역 투자 의무 펀드를 지방 창업기업과 연결합니다.</p>
-            <div class="news-foot"><span class="btn-more">원문 보기 →</span><span class="news-author">출처 : 한국M&amp;A경제신문</span></div>
-          </div>
-        </a>
-
-        <a class="news-item" href="https://platum.kr/archives/295724" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://cdn.platum.kr/wp-content/uploads/2026/10/ji.png" alt="브이씨루트 지역 펀드 매칭" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2026-10-06 · 플래텀</div>
-            <h3 class="news-title">지방 창업자에 지역 펀드부터 추천…브이씨루트 '지역 펀드 매칭' 시작</h3>
-            <p class="news-excerpt">창업자의 회사 소재지를 반영해 지역 펀드를 먼저 추천하는 '지역 펀드 매칭'을 시작. 지방 창업기업이 지역 의무투자 펀드를 쉽게 찾도록 돕습니다.</p>
-            <div class="news-foot"><span class="btn-more">원문 보기 →</span><span class="news-author">출처 : 플래텀</span></div>
-          </div>
-        </a>
-
-        <a class="news-item" href="https://startuprecipe.co.kr/archives/5836217" target="_blank" rel="noopener">
-          <div class="news-image"><img src="image/news_region_fund.png" alt="지역 펀드는 정말 그 지역에 투자할까 — 전국 평균의 최대 42배" style="object-fit:contain;background:#fff"></div>
-          <div class="news-content">
-            <div class="news-date">2026-10-06 · 스타트업레시피</div>
-            <h3 class="news-title">브이씨루트, 소재지 기반 '지역 펀드 매칭' 도입…13개 시도 159개 펀드 연결</h3>
-            <p class="news-excerpt">창업자 소재지를 반영한 '지역 펀드 매칭'을 도입. 비수도권 13개 시도 159개 펀드를 연결해 지방 창업기업의 투자 기회를 넓힙니다.</p>
-            <div class="news-foot"><span class="btn-more">원문 보기 →</span><span class="news-author">출처 : 스타트업레시피</span></div>
-          </div>
-        </a>
-
-        <a class="news-item" href="https://wowtale.net/2026/10/06/265821/" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://cdn.wowtale.net/wp-content/uploads/2026/10/unnamed-file-2.png" alt="브이씨루트 지역 펀드 매칭 159개 펀드 2.3조원" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2026-10-06 · 와우테일</div>
-            <h3 class="news-title">브이씨루트, 13개 시도 159개 펀드·2.3조원 소재지 반영 '지역 펀드 매칭'</h3>
-            <p class="news-excerpt">소재지를 반영한 지역 펀드 매칭을 시작. 비수도권 13개 시도 159개 펀드·2.3조 원 규모의 투자 기회를 지방 창업기업과 잇습니다.</p>
-            <div class="news-foot"><span class="btn-more">원문 보기 →</span><span class="news-author">출처 : 와우테일</span></div>
-          </div>
-        </a>
-
-        <a class="news-item" href="https://www.venturesquare.net/1117858/" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://www.venturesquare.net/wp-content/uploads/2026/10/vc.png" alt="브이씨루트 지역 의무투자 펀드 매칭" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2026-10-05 · 벤처스퀘어</div>
-            <h3 class="news-title">브이씨루트, 지방 스타트업에 '지역 의무투자 펀드' 먼저 찾는다…159개·2.3조원 매칭</h3>
-            <p class="news-excerpt">기업 소재지를 반영해 투자 가능한 지역 펀드를 우선 추천하는 '지역 펀드 매칭'을 시작. 159개 펀드·2.3조 원 규모를 지방 스타트업에 연결합니다.</p>
-            <div class="news-foot"><span class="btn-more">원문 보기 →</span><span class="news-author">출처 : 벤처스퀘어</span></div>
-          </div>
-        </a>
-
-        <a class="news-item" href="https://www.startupdaily.kr/news/articleView.html?idxno=10823" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://cdn.startupdaily.kr/news/photo/202609/10823_7366_2633.png" alt="브이씨루트 홈페이지 리뉴얼 회사명 검색" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2026-09-16 · 스타트업데일리</div>
-            <h3 class="news-title">브이씨루트, '회사명 검색' 한 번으로 투자유치 가능한 벤처펀드 찾는다</h3>
-            <p class="news-excerpt">브이씨루트가 홈페이지를 리뉴얼. 회사명만 입력하면 지금 투자 여력이 있는 펀드와 투자자를 AI가 추천합니다.</p>
-            <div class="news-foot"><span class="btn-more">원문 보기 →</span><span class="news-author">출처 : 스타트업데일리</span></div>
-          </div>
-        </a>
-
-        <a class="news-item" href="https://wowtale.net/2026/09/11/264350/" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://cdn.wowtale.net/wp-content/uploads/2026/09/Venture-Platform-thumbnail.jpg" alt="브이씨루트 벤처펀드 매칭" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2026-09-11 · 와우테일</div>
-            <h3 class="news-title">韓 벤처펀드 8,000개 중 '지금 답할 투자자'만 매칭 '브이씨루트'</h3>
-            <p class="news-excerpt">VC-ROUTE가 8,000여 개 벤처펀드 데이터를 분석해 '지금 답할 여력 있는 투자자' 숏리스트를 제공, 투자 유치 병목을 해결합니다.</p>
-            <div class="news-foot"><span class="btn-more">원문 보기 →</span><span class="news-author">출처 : 와우테일</span></div>
-          </div>
-        </a>
-
-        <a class="news-item" href="https://www.e-news25.co.kr/news/view.php?idx=14426&amp;mcode=m247tk9" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://www.e-news25.co.kr/data/cheditor4/2609/3d7c7bd54aa059c106c795762bfbe0e804c3a35e.jpg" alt="브이씨루트 출자예정 펀드 410개" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2026-09-01 · e-뉴스25</div>
-            <h3 class="news-title">브이씨루트 집계, 출자 앞둔 벤처펀드 410개…하반기 출자 시즌 본격화</h3>
-            <p class="news-excerpt">VC-ROUTE 집계 결과 출자예정 펀드가 410개로 급증(8월 중순 235개). 지금 투자 여력이 있는 펀드를 파악하는 것이 창업가에게 중요합니다.</p>
-            <div class="news-foot"><span class="btn-more">원문 보기 →</span><span class="news-author">출처 : e-뉴스25</span></div>
-          </div>
-        </a>
-
-        <a class="news-item" href="https://www.venturesquare.net/1107230/" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://www.venturesquare.net/wp-content/uploads/2026/08/VC-789x311.jpg" alt="VC-ROUTE 시계열 매칭 특허 등록" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2026-08-20 · 벤처스퀘어</div>
-            <h3 class="news-title">투자 여력 있는 펀드를 찾는다…VC-ROUTE, 시계열 매칭 특허 등록</h3>
-            <p class="news-excerpt">플랫폼 활동 로그 기반 시계열 성향 정보를 반영한 매칭 특허를 등록. 펀드의 투자 여력과 타이밍을 함께 분석해 매칭 정확도를 높입니다.</p>
-            <div class="news-foot"><span class="btn-more">원문 보기 →</span><span class="news-author">출처 : 벤처스퀘어</span></div>
-          </div>
-        </a>
-
-        <a class="news-item" href="https://startuprecipe.co.kr/archives/5830204" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://i0.wp.com/startuprecipe.co.kr/wp-content/uploads/2026/08/260819_vplat.co_.kr-_50205025025235_slimpic.webp" alt="벤처플랫폼 VC-ROUTE 특허·경기 AI 멤버십" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2026-08-20 · 스타트업레시피</div>
-            <h3 class="news-title">벤처플랫폼, VC-ROUTE 펀드 타이밍 매칭 특허 등록·경기 AI 멤버십 선정</h3>
-            <p class="news-excerpt">'펀드 타이밍 레이어'를 핵심으로 한 투자자–스타트업 매칭 기술 특허를 등록하고, 경기도 AI 멤버십 기업에 선정됐습니다.</p>
-            <div class="news-foot"><span class="btn-more">원문 보기 →</span><span class="news-author">출처 : 스타트업레시피</span></div>
-          </div>
-        </a>
-
-        <a class="news-item" href="https://www.startupdaily.kr/news/articleView.html?idxno=10591" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://cdn.startupdaily.kr/news/photo/202608/10591_7209_4524.jpg" alt="브이씨루트 AI 매칭 특허 등록" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2026-08-13 · 스타트업데일리</div>
-            <h3 class="news-title">브이씨루트, 투자자–스타트업 AI 매칭 기술 특허 등록…펀드 매칭 서비스 정식 운영</h3>
-            <p class="news-excerpt">시계열 성향 정보를 반영한 투자자–스타트업 매칭 기술 특허를 등록하고, 이를 적용한 펀드 매칭 서비스를 정식 운영합니다.</p>
-            <div class="news-foot"><span class="btn-more">원문 보기 →</span><span class="news-author">출처 : 스타트업데일리</span></div>
-          </div>
-        </a>
-
-        <a class="news-item" href="https://www.businesskorea.co.kr/news/articleView.html?idxno=274794" target="_blank" rel="noopener">
-          <div class="news-image"><img src="image/news_sillok.png" alt="대한민국 경제실록 2026년 2분기" style="object-position:center 12%" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.objectPosition='center';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2026년 2분기 · 실록출판사</div>
-            <h3 class="news-title">「대한민국 경제실록」 박준호 대표 인터뷰 수록</h3>
-            <p class="news-excerpt">"위대한 아이디어가 자본의 장벽에 막히지 않게." 국가 경제 산업 연대기 「대한민국 경제실록」 2026년 2분기에 벤처플랫폼 박준호 대표의 창업 여정과 VC-ROUTE 이야기가 실렸습니다.</p>
-            <div class="news-foot"><span class="btn-more">원문 보기 → (pp.252–269)</span><span class="news-author">출처 : 실록출판사</span></div>
-          </div>
-        </a>
-
-        <a class="news-item" href="https://www.startupdaily.kr/news/articleView.html?idxno=9720" target="_blank" rel="noopener">
-          <div class="news-image"><img src="image/news_startupdaily2.jpg" alt="벤처플랫폼 vc루트 AI 투자 매칭" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2026-04-02 · 스타트업데일리</div>
-            <h3 class="news-title">벤처플랫폼, AI 투자 매칭 'vc루트'로 초기투자 약세 극복 나서</h3>
-            <p class="news-excerpt">AI 매칭 알고리즘과 클라우드 CRM을 접목해 투자자와 스타트업을 맞춤 연결. 초기 투자 시장의 정보 비대칭 해소에 나섭니다.</p>
-            <div class="news-foot"><span class="btn-more">원문 보기 →</span><span class="news-author">출처 : 스타트업데일리</span></div>
-          </div>
-        </a>
-
-        <a class="news-item" href="https://www.issuemaker.kr/news/articleView.html?idxno=51305" target="_blank" rel="noopener">
-          <div class="news-image"><img src="image/news_ceo.jpg" alt="스타트업 투자의 문법을 바꾸겠습니다" style="object-position:center 10%" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.objectPosition='center';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2026-02-02 · 이슈메이커</div>
-            <h3 class="news-title">"스타트업 투자의 문법을 바꾸겠습니다"</h3>
-            <p class="news-excerpt">벤처플랫폼 박준호 대표가 AI 기반 투자 매칭 플랫폼 'VC루트'로 스타트업과 투자자를 데이터로 연결하며 아날로그 투자 시장의 혁신을 이끕니다.</p>
-            <div class="news-foot"><span class="btn-more">원문 보기 →</span><span class="news-author">출처 : 이슈메이커</span></div>
-          </div>
-        </a>
-
-        <a class="news-item" href="https://www.e-news25.co.kr/m/view.php?idx=7149" target="_blank" rel="noopener">
-          <div class="news-image"><img src="image/news_enews25.png" alt="AI 알고리즘으로 스타트업과 투자자를 연결하는 벤처플랫폼" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2025-07-21 · e-뉴스25</div>
-            <h3 class="news-title">AI 알고리즘으로 스타트업과 투자자를 연결하는 '벤처플랫폼'</h3>
-            <p class="news-excerpt">주식회사 벤처플랫폼이 AI 기반 투자자–스타트업 매칭 플랫폼 특허 출원을 완료. 빅데이터 분석과 머신러닝으로 최적의 매칭을 제공합니다.</p>
-            <div class="news-foot"><span class="btn-more">원문 보기 →</span><span class="news-author">출처 : e-뉴스25</span></div>
-          </div>
-        </a>
-
-        <a class="news-item" href="http://fintley.com/news/view.php?idx=50050" target="_blank" rel="noopener">
-          <div class="news-image"><img src="image/news_fintley.jpg" alt="벤처플랫폼 AI 투자지원 플랫폼" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2025-07-19 · 파이낸셜 와이드</div>
-            <h3 class="news-title">벤처플랫폼, AI 기반 투자지원 플랫폼으로 스타트업 투자 새 지평</h3>
-            <p class="news-excerpt">사업 계획·재무 정보·팀 역량 등 핵심 데이터를 AI가 구조화해, 스타트업과 투자자 간 정보 비대칭 문제 해결에 나섭니다.</p>
-            <div class="news-foot"><span class="btn-more">원문 보기 →</span><span class="news-author">출처 : 파이낸셜 와이드</span></div>
-          </div>
-        </a>
-
-        <a class="news-item" href="https://www.startupdaily.kr/news/articleView.html?idxno=7265" target="_blank" rel="noopener">
-          <div class="news-image"><img src="https://cdn.startupdaily.kr/news/photo/202507/7265_5364_2413.png" alt="벤처플랫폼 AI 기반 투자 매칭 플랫폼" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2025-07-18 · 스타트업데일리</div>
-            <h3 class="news-title">주식회사 벤처플랫폼, AI 기반 투자 매칭 플랫폼으로 벤처투자 시장 혁신 선도</h3>
-            <p class="news-excerpt">빅데이터와 AI로 스타트업과 투자자를 효율적으로 연결. 정보 비대칭 해소와 투자 과정 간소화로 건강한 스타트업 생태계 조성에 기여합니다.</p>
-            <div class="news-foot"><span class="btn-more">원문 보기 →</span><span class="news-author">출처 : 스타트업데일리</span></div>
-          </div>
-        </a>
-
+        <div class="nw-grid">
+          <article class="nw-card">
+            <a class="nw-link" href="https://www.sanhaknews.kr/news/articleView.html?idxno=21863" target="_blank" rel="noopener">
+              <div class="nw-thumb"><img src="https://cdn.sanhaknews.kr/news/thumbnail/202610/21863_22732_3323_v150.jpg" alt="브이씨루트 지역 펀드 매칭 159개" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+              <p class="nw-meta">2026-10-07 · 산학뉴스</p>
+              <h3>회사 주소가 투자 조건이었다…지역 스타트업 노리는 펀드 159개</h3>
+            </a>
+          </article>
+          <article class="nw-card">
+            <a class="nw-link" href="https://www.kmnanews.com/news/articleView.html?idxno=10922" target="_blank" rel="noopener">
+              <div class="nw-thumb"><img src="https://www.kmnanews.com/news/thumbnail/202610/10922_12358_543_v150.jpg" alt="벤처플랫폼 브이씨루트 지역 펀드 매칭" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+              <p class="nw-meta">2026-10-06 · 한국M&amp;A경제신문</p>
+              <h3>벤처플랫폼, '브이씨루트'에 소재지 기반 '지역 펀드 매칭' 적용</h3>
+            </a>
+          </article>
+          <article class="nw-card">
+            <a class="nw-link" href="https://platum.kr/archives/295724" target="_blank" rel="noopener">
+              <div class="nw-thumb"><img src="https://cdn.platum.kr/wp-content/uploads/2026/10/ji.png" alt="브이씨루트 지역 펀드 매칭" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+              <p class="nw-meta">2026-10-06 · 플래텀</p>
+              <h3>지방 창업자에 지역 펀드부터 추천…브이씨루트 '지역 펀드 매칭' 시작</h3>
+            </a>
+          </article>
+          <article class="nw-card">
+            <a class="nw-link" href="https://startuprecipe.co.kr/archives/5836217" target="_blank" rel="noopener">
+              <div class="nw-thumb"><img src="image/news_region_fund.png" alt="지역 펀드는 정말 그 지역에 투자할까 — 전국 평균의 최대 42배" style="object-fit:contain;background:#fff" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+              <p class="nw-meta">2026-10-06 · 스타트업레시피</p>
+              <h3>브이씨루트, 소재지 기반 '지역 펀드 매칭' 도입…13개 시도 159개 펀드 연결</h3>
+            </a>
+          </article>
+          <article class="nw-card">
+            <a class="nw-link" href="https://wowtale.net/2026/10/06/265821/" target="_blank" rel="noopener">
+              <div class="nw-thumb"><img src="https://cdn.wowtale.net/wp-content/uploads/2026/10/unnamed-file-2.png" alt="브이씨루트 지역 펀드 매칭 159개 펀드 2.3조원" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+              <p class="nw-meta">2026-10-06 · 와우테일</p>
+              <h3>브이씨루트, 13개 시도 159개 펀드·2.3조원 소재지 반영 '지역 펀드 매칭'</h3>
+            </a>
+          </article>
+          <article class="nw-card">
+            <a class="nw-link" href="https://www.venturesquare.net/1117858/" target="_blank" rel="noopener">
+              <div class="nw-thumb"><img src="https://www.venturesquare.net/wp-content/uploads/2026/10/vc.png" alt="브이씨루트 지역 의무투자 펀드 매칭" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+              <p class="nw-meta">2026-10-05 · 벤처스퀘어</p>
+              <h3>브이씨루트, 지방 스타트업에 '지역 의무투자 펀드' 먼저 찾는다…159개·2.3조원 매칭</h3>
+            </a>
+          </article>
+          <article class="nw-card">
+            <a class="nw-link" href="https://www.startupdaily.kr/news/articleView.html?idxno=10823" target="_blank" rel="noopener">
+              <div class="nw-thumb"><img src="https://cdn.startupdaily.kr/news/photo/202609/10823_7366_2633.png" alt="브이씨루트 홈페이지 리뉴얼 회사명 검색" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+              <p class="nw-meta">2026-09-16 · 스타트업데일리</p>
+              <h3>브이씨루트, '회사명 검색' 한 번으로 투자유치 가능한 벤처펀드 찾는다</h3>
+            </a>
+          </article>
+          <article class="nw-card">
+            <a class="nw-link" href="https://wowtale.net/2026/09/11/264350/" target="_blank" rel="noopener">
+              <div class="nw-thumb"><img src="https://cdn.wowtale.net/wp-content/uploads/2026/09/Venture-Platform-thumbnail.jpg" alt="브이씨루트 벤처펀드 매칭" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+              <p class="nw-meta">2026-09-11 · 와우테일</p>
+              <h3>韓 벤처펀드 8,000개 중 '지금 답할 투자자'만 매칭 '브이씨루트'</h3>
+            </a>
+          </article>
+          <article class="nw-card">
+            <a class="nw-link" href="https://www.e-news25.co.kr/news/view.php?idx=14426&amp;mcode=m247tk9" target="_blank" rel="noopener">
+              <div class="nw-thumb"><img src="https://www.e-news25.co.kr/data/cheditor4/2609/3d7c7bd54aa059c106c795762bfbe0e804c3a35e.jpg" alt="브이씨루트 출자예정 펀드 410개" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+              <p class="nw-meta">2026-09-01 · e-뉴스25</p>
+              <h3>브이씨루트 집계, 출자 앞둔 벤처펀드 410개…하반기 출자 시즌 본격화</h3>
+            </a>
+          </article>
+          <article class="nw-card">
+            <a class="nw-link" href="https://www.venturesquare.net/1107230/" target="_blank" rel="noopener">
+              <div class="nw-thumb"><img src="https://www.venturesquare.net/wp-content/uploads/2026/08/VC-789x311.jpg" alt="VC-ROUTE 시계열 매칭 특허 등록" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+              <p class="nw-meta">2026-08-20 · 벤처스퀘어</p>
+              <h3>투자 여력 있는 펀드를 찾는다…VC-ROUTE, 시계열 매칭 특허 등록</h3>
+            </a>
+          </article>
+          <article class="nw-card">
+            <a class="nw-link" href="https://startuprecipe.co.kr/archives/5830204" target="_blank" rel="noopener">
+              <div class="nw-thumb"><img src="https://i0.wp.com/startuprecipe.co.kr/wp-content/uploads/2026/08/260819_vplat.co_.kr-_50205025025235_slimpic.webp" alt="벤처플랫폼 VC-ROUTE 특허·경기 AI 멤버십" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+              <p class="nw-meta">2026-08-20 · 스타트업레시피</p>
+              <h3>벤처플랫폼, VC-ROUTE 펀드 타이밍 매칭 특허 등록·경기 AI 멤버십 선정</h3>
+            </a>
+          </article>
+          <article class="nw-card">
+            <a class="nw-link" href="https://www.startupdaily.kr/news/articleView.html?idxno=10591" target="_blank" rel="noopener">
+              <div class="nw-thumb"><img src="https://cdn.startupdaily.kr/news/photo/202608/10591_7209_4524.jpg" alt="브이씨루트 AI 매칭 특허 등록" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+              <p class="nw-meta">2026-08-13 · 스타트업데일리</p>
+              <h3>브이씨루트, 투자자–스타트업 AI 매칭 기술 특허 등록…펀드 매칭 서비스 정식 운영</h3>
+            </a>
+          </article>
+          <article class="nw-card">
+            <a class="nw-link" href="https://www.businesskorea.co.kr/news/articleView.html?idxno=274794" target="_blank" rel="noopener">
+              <div class="nw-thumb"><img src="image/news_sillok.png" alt="대한민국 경제실록 2026년 2분기" style="object-position:center 12%" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+              <p class="nw-meta">2026년 2분기 · 실록출판사</p>
+              <h3>「대한민국 경제실록」 박준호 대표 인터뷰 수록</h3>
+            </a>
+          </article>
+          <article class="nw-card">
+            <a class="nw-link" href="https://www.startupdaily.kr/news/articleView.html?idxno=9720" target="_blank" rel="noopener">
+              <div class="nw-thumb"><img src="image/news_startupdaily2.jpg" style="object-position:50% 6%" alt="벤처플랫폼 vc루트 AI 투자 매칭" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+              <p class="nw-meta">2026-04-02 · 스타트업데일리</p>
+              <h3>벤처플랫폼, AI 투자 매칭 'vc루트'로 초기투자 약세 극복 나서</h3>
+            </a>
+          </article>
+          <article class="nw-card">
+            <a class="nw-link" href="https://www.issuemaker.kr/news/articleView.html?idxno=51305" target="_blank" rel="noopener">
+              <div class="nw-thumb"><img src="image/news_ceo.jpg" alt="스타트업 투자의 문법을 바꾸겠습니다" style="object-position:center 10%" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+              <p class="nw-meta">2026-02-02 · 이슈메이커</p>
+              <h3>"스타트업 투자의 문법을 바꾸겠습니다"</h3>
+            </a>
+          </article>
+          <article class="nw-card">
+            <a class="nw-link" href="https://www.e-news25.co.kr/m/view.php?idx=7149" target="_blank" rel="noopener">
+              <div class="nw-thumb"><img src="image/news_enews25.png" alt="AI 알고리즘으로 스타트업과 투자자를 연결하는 벤처플랫폼" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+              <p class="nw-meta">2025-07-21 · e-뉴스25</p>
+              <h3>AI 알고리즘으로 스타트업과 투자자를 연결하는 '벤처플랫폼'</h3>
+            </a>
+          </article>
+          <article class="nw-card">
+            <a class="nw-link" href="http://fintley.com/news/view.php?idx=50050" target="_blank" rel="noopener">
+              <div class="nw-thumb"><img src="image/news_fintley.jpg" style="object-position:50% 6%" alt="벤처플랫폼 AI 투자지원 플랫폼" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+              <p class="nw-meta">2025-07-19 · 파이낸셜 와이드</p>
+              <h3>벤처플랫폼, AI 기반 투자지원 플랫폼으로 스타트업 투자 새 지평</h3>
+            </a>
+          </article>
+          <article class="nw-card">
+            <a class="nw-link" href="https://www.startupdaily.kr/news/articleView.html?idxno=7265" target="_blank" rel="noopener">
+              <div class="nw-thumb"><img src="https://cdn.startupdaily.kr/news/photo/202507/7265_5364_2413.png" alt="벤처플랫폼 AI 기반 투자 매칭 플랫폼" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+              <p class="nw-meta">2025-07-18 · 스타트업데일리</p>
+              <h3>주식회사 벤처플랫폼, AI 기반 투자 매칭 플랫폼으로 벤처투자 시장 혁신 선도</h3>
+            </a>
+          </article>
+        </div>
+        <button type="button" class="nw-morebtn" hidden>더 보기</button>
       </div>
 
-      <!-- 특허 · 인증 -->
-      <div class="news-list tab-panel" data-panel="cert" hidden>
-
-        <div class="news-item">
-          <div class="news-image"><img src="image/news_copyright.png" alt="VCroute 저작권 등록증" style="object-fit:contain;padding:14px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2026-08-06 · 한국저작권위원회</div>
-            <h3 class="news-title">「vcroute」 프로그램 저작권 등록 (C-2026-038486)</h3>
-            <p class="news-excerpt">투자 매칭 플랫폼 'vcroute(브이씨루트)'가 컴퓨터프로그램 저작물로 정식 등록되었습니다. (창작 2026.05.14)</p>
-            <div class="news-foot"><span class="btn-more">저작권 등록</span><span class="news-author">주식회사 벤처플랫폼</span></div>
-          </div>
+      <!-- 특허 · 인증: 배지형 카드 -->
+      <div class="tab-panel nw-panel" data-panel="cert" hidden>
+        <div class="nw-certs">
+          <article class="nw-cert">
+            <div class="nw-cert-ic"><img src="image/news_copyright.png" alt="VCroute 저작권 등록증" style="object-fit:contain;padding:14px" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+            <span class="nw-cert-tag">저작권 등록</span>
+            <h3>「vcroute」 프로그램 저작권 등록 (C-2026-038486)</h3>
+            <p class="nw-meta">2026-08-06 · 한국저작권위원회</p>
+          </article>
+          <article class="nw-cert">
+            <div class="nw-cert-ic"><img src="image/patent_apply.png" alt="특허 출원 통지서" style="object-fit:contain;padding:14px" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+            <span class="nw-cert-tag">특허 출원</span>
+            <h3>특허 출원 — 「펀드 활성도 기반 투자 매칭 방법, 장치 및 컴퓨터 프로그램」</h3>
+            <p class="nw-meta">2026-07-27 · 특허청 출원</p>
+          </article>
+          <article class="nw-cert">
+            <div class="nw-cert-ic"><img src="image/news_patent_reg.png" alt="특허증 제10-2985658호" style="object-fit:contain;padding:14px" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+            <span class="nw-cert-tag">특허 등록</span>
+            <h3>특허 등록 — 「플랫폼 활동 로그 기반 시계열 성향 정보 반영 투자자-스타트업 매칭」 (제10-2985658호)</h3>
+            <p class="nw-meta">2026-06-29 · 특허청 등록</p>
+          </article>
+          <article class="nw-cert">
+            <div class="nw-cert-ic"><img src="image/gaix_logo.png" alt="경기 AI 멤버십 기업" style="object-fit:contain;padding:14px" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+            <span class="nw-cert-tag">AI 멤버십 기업 선정</span>
+            <h3>경기도 AI 멤버십(G-AIX) 기업 선정 (2026-AI-074호)</h3>
+            <p class="nw-meta">2026-05-15 · 경기도경제과학진흥원</p>
+          </article>
+          <article class="nw-cert">
+            <div class="nw-cert-ic"><img src="image/NEWS_4.png" alt="연구개발전담부서 인정서" style="object-fit:contain;padding:14px" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+            <span class="nw-cert-tag">연구전담부서 인정</span>
+            <h3>기업부설 연구개발전담부서 인정 (제2025157373호)</h3>
+            <p class="nw-meta">2025-12-23 · 한국산업기술진흥협회(KOITA)</p>
+          </article>
+          <article class="nw-cert">
+            <div class="nw-cert-ic"><img src="image/patent_apply.png" alt="특허 출원사실증명원" style="object-fit:contain;padding:14px" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+            <span class="nw-cert-tag">특허 출원</span>
+            <h3>특허 출원 — 「인공지능 및 데이터 분석 기반의 스타트업 기업을 위한 투자 유치 시스템」</h3>
+            <p class="nw-meta">2025-07-31 · 특허청 출원</p>
+          </article>
         </div>
-
-        <div class="news-item">
-          <div class="news-image"><img src="image/patent_apply.png" alt="특허 출원 통지서" style="object-fit:contain;padding:14px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2026-07-27 · 특허청 출원</div>
-            <h3 class="news-title">특허 출원 — 「펀드 활성도 기반 투자 매칭 방법, 장치 및 컴퓨터 프로그램」</h3>
-            <p class="news-excerpt">펀드 소진률·활성도 데이터를 기반으로 한 투자 매칭 기술을 특허 출원했습니다. (출원번호 10-2026-0138419)</p>
-            <div class="news-foot"><span class="btn-more">특허 출원</span><span class="news-author">주식회사 벤처플랫폼</span></div>
-          </div>
-        </div>
-
-        <div class="news-item">
-          <div class="news-image"><img src="image/news_patent_reg.png" alt="특허증 제10-2985658호" style="object-fit:contain;padding:14px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2026-06-29 · 특허청 등록</div>
-            <h3 class="news-title">특허 등록 — 「플랫폼 활동 로그 기반 시계열 성향 정보 반영 투자자-스타트업 매칭」 (제10-2985658호)</h3>
-            <p class="news-excerpt">사용자 활동 로그의 시계열 성향 분석을 반영한 투자자–스타트업 매칭 기술이 특허로 등록되었습니다.</p>
-            <div class="news-foot"><span class="btn-more">특허 등록</span><span class="news-author">주식회사 벤처플랫폼</span></div>
-          </div>
-        </div>
-
-        <div class="news-item">
-          <div class="news-image"><img src="image/gaix_logo.png" alt="경기 AI 멤버십 기업" style="object-fit:contain;padding:14px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2026-05-15 · 경기도경제과학진흥원</div>
-            <h3 class="news-title">경기도 AI 멤버십(G-AIX) 기업 선정 (2026-AI-074호)</h3>
-            <p class="news-excerpt">경기도와 경기도경제과학진흥원이 도내 AI 산업 생태계 구축과 기업 성장을 지원하는 인력·공간·사업화 연계 프로그램 'AI 멤버십 기업'으로 선정되었습니다.</p>
-            <div class="news-foot"><span class="btn-more">AI 멤버십 기업 선정</span><span class="news-author">주식회사 벤처플랫폼</span></div>
-          </div>
-        </div>
-
-        <div class="news-item">
-          <div class="news-image"><img src="image/NEWS_4.png" alt="연구개발전담부서 인정서" style="object-fit:contain;padding:14px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2025-12-23 · 한국산업기술진흥협회(KOITA)</div>
-            <h3 class="news-title">기업부설 연구개발전담부서 인정 (제2025157373호)</h3>
-            <p class="news-excerpt">한국산업기술진흥협회로부터 기업부설 연구개발전담부서로 공식 인정받았습니다. (신고 2025.12.03 · 인정 2025.12.23)</p>
-            <div class="news-foot"><span class="btn-more">연구전담부서 인정</span><span class="news-author">주식회사 벤처플랫폼</span></div>
-          </div>
-        </div>
-
-        <div class="news-item">
-          <div class="news-image"><img src="image/patent_apply.png" alt="특허 출원사실증명원" style="object-fit:contain;padding:14px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2025-07-31 · 특허청 출원</div>
-            <h3 class="news-title">특허 출원 — 「인공지능 및 데이터 분석 기반의 스타트업 기업을 위한 투자 유치 시스템」</h3>
-            <p class="news-excerpt">AI와 데이터 분석 기반의 스타트업 투자 유치 시스템을 특허 출원했습니다. (출원번호 10-2025-0104919)</p>
-            <div class="news-foot"><span class="btn-more">특허 출원</span><span class="news-author">주식회사 벤처플랫폼</span></div>
-          </div>
-        </div>
-
       </div>
 
-      <!-- 협약 -->
-      <div class="news-list tab-panel" data-panel="agreement" hidden>
-
-        <div class="news-item">
-          <div class="news-image"><img src="image/mou_skku.png" alt="성균관대학교" style="object-fit:contain;padding:22px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2026-09-29 · 가족기업</div>
-            <h3 class="news-title">성균관대학교 가족기업 협약 체결</h3>
-            <p class="news-excerpt">성균관대학교와 가족기업 협약을 체결했습니다.</p>
-            <div class="news-foot"><span class="btn-more">가족기업 협약</span><span class="news-author">주식회사 벤처플랫폼</span></div>
-          </div>
+      <!-- 협약: 로고 월 -->
+      <div class="tab-panel nw-panel" data-panel="agreement" hidden>
+        <div class="nw-logos">
+          <article class="nw-logo">
+            <div class="nw-logo-img"><img src="image/mou_skku.png" alt="성균관대학교" style="object-fit:contain;padding:22px" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+            <h3>성균관대학교</h3>
+            <p class="nw-meta">가족기업 협약 · 2026-09-29</p>
+          </article>
+          <article class="nw-logo">
+            <div class="nw-logo-img"><img src="image/mou_seoultech.png" alt="서울과학기술대학교" style="object-fit:contain;padding:22px" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+            <h3>서울과학기술대학교</h3>
+            <p class="nw-meta">산학협력 MOU · 2025-07-15</p>
+          </article>
+          <article class="nw-logo">
+            <div class="nw-logo-img"><img src="image/mou_yonsei.png" alt="연세대학교 미래캠퍼스" style="object-fit:contain;padding:22px" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+            <h3>연세대학교 미래캠퍼스</h3>
+            <p class="nw-meta">산학협력 MOU · 2025-07-11</p>
+          </article>
+          <article class="nw-logo">
+            <div class="nw-logo-img"><img src="image/mou_myongji.png" alt="명지대학교" style="object-fit:contain;padding:22px" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+            <h3>명지대학교</h3>
+            <p class="nw-meta">가족회사 협약 · 2025-07-03</p>
+          </article>
+          <article class="nw-logo">
+            <div class="nw-logo-img"><img src="image/mou_sangji.png" alt="상지대학교" style="object-fit:contain;padding:22px" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+            <h3>상지대학교</h3>
+            <p class="nw-meta">가족회사 협약 · 2025-07-03</p>
+          </article>
+          <article class="nw-logo">
+            <div class="nw-logo-img"><img src="image/mou_gachon.png" alt="가천대학교" style="object-fit:contain;padding:22px" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+            <h3>가천대학교</h3>
+            <p class="nw-meta">가족회사 협약 · 2025-06-23</p>
+          </article>
+          <article class="nw-logo">
+            <div class="nw-logo-img"><img src="image/mou_incheon.png" alt="인천대학교" style="object-fit:contain;padding:22px" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+            <h3>인천대학교</h3>
+            <p class="nw-meta">가족회사 협약 · 2025-06-21</p>
+          </article>
         </div>
-
-        <div class="news-item">
-          <div class="news-image"><img src="image/mou_seoultech.png" alt="서울과학기술대학교" style="object-fit:contain;padding:22px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2025-07-15 · 산학협력</div>
-            <h3 class="news-title">서울과학기술대학교 산학협력 협약 체결</h3>
-            <p class="news-excerpt">서울과학기술대학교와 산학협력 협약을 체결했습니다.</p>
-            <div class="news-foot"><span class="btn-more">산학협력 MOU</span><span class="news-author">주식회사 벤처플랫폼</span></div>
-          </div>
-        </div>
-
-        <div class="news-item">
-          <div class="news-image"><img src="image/mou_yonsei.png" alt="연세대학교 미래캠퍼스" style="object-fit:contain;padding:22px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2025-07-11 · 산학협력</div>
-            <h3 class="news-title">연세대학교 미래캠퍼스 산학협력 협약 체결</h3>
-            <p class="news-excerpt">연세대학교 미래캠퍼스와 산학협력 협약을 체결했습니다.</p>
-            <div class="news-foot"><span class="btn-more">산학협력 MOU</span><span class="news-author">주식회사 벤처플랫폼</span></div>
-          </div>
-        </div>
-
-        <div class="news-item">
-          <div class="news-image"><img src="image/mou_myongji.png" alt="명지대학교" style="object-fit:contain;padding:22px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2025-07-03 · 가족회사</div>
-            <h3 class="news-title">명지대학교 가족회사 협약 체결</h3>
-            <p class="news-excerpt">명지대학교와 가족회사 협약을 체결했습니다.</p>
-            <div class="news-foot"><span class="btn-more">가족회사 협약</span><span class="news-author">주식회사 벤처플랫폼</span></div>
-          </div>
-        </div>
-
-        <div class="news-item">
-          <div class="news-image"><img src="image/mou_sangji.png" alt="상지대학교" style="object-fit:contain;padding:22px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2025-07-03 · 가족회사</div>
-            <h3 class="news-title">상지대학교 가족회사 협약 체결</h3>
-            <p class="news-excerpt">상지대학교와 가족회사 협약을 체결했습니다.</p>
-            <div class="news-foot"><span class="btn-more">가족회사 협약</span><span class="news-author">주식회사 벤처플랫폼</span></div>
-          </div>
-        </div>
-
-        <div class="news-item">
-          <div class="news-image"><img src="image/mou_gachon.png" alt="가천대학교" style="object-fit:contain;padding:22px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2025-06-23 · 가족회사</div>
-            <h3 class="news-title">가천대학교 가족회사 협약 체결</h3>
-            <p class="news-excerpt">가천대학교와 가족회사 협약을 체결했습니다.</p>
-            <div class="news-foot"><span class="btn-more">가족회사 협약</span><span class="news-author">주식회사 벤처플랫폼</span></div>
-          </div>
-        </div>
-
-        <div class="news-item">
-          <div class="news-image"><img src="image/mou_incheon.png" alt="인천대학교" style="object-fit:contain;padding:22px" onerror="this.src='image/vplat-logo.svg';this.style.padding='24px'"></div>
-          <div class="news-content">
-            <div class="news-date">2025-06-21 · 가족회사</div>
-            <h3 class="news-title">인천대학교 가족회사 협약 체결</h3>
-            <p class="news-excerpt">인천대학교와 가족회사 협약을 체결했습니다.</p>
-            <div class="news-foot"><span class="btn-more">가족회사 협약</span><span class="news-author">주식회사 벤처플랫폼</span></div>
-          </div>
-        </div>
-
       </div>
     </div>
   </section>
@@ -1204,6 +1096,7 @@
 <script src="route.js"></script>
 <script src="vc.js"></script>
 <script src="about.js"></script>
+<script src="news.js"></script>
 <script>
 /* ===== 페이지 라우팅 (단일 파일, 페이지 분리) ===== */
 var PAGES = ['home','service','about','news','price','contact'];
@@ -1254,6 +1147,10 @@ function showPage(id){
 }
 function route(){
   var id=(location.hash||'').replace('#/','');
+  // 홈은 주소 뒤에 #/home을 붙이지 않고 깨끗한 주소(https://www.vplat.co.kr/)로 보이게
+  if(id==='home' && window.history && history.replaceState){
+    history.replaceState(null, '', location.pathname + location.search);
+  }
   showPage(id||'home');
 }
 window.addEventListener('hashchange', route);
