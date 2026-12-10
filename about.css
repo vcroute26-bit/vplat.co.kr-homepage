@@ -92,3 +92,4 @@
 @media(max-width:560px){.ab-photos{grid-template-columns:1fr 1fr}.ab-photo:nth-child(3){display:none}}
 .ab-year[data-year="2022"] .ab-yvis b{font-size:clamp(1.8rem,3vw,2.6rem);white-space:nowrap}
 .ab-year[data-year="2022"] .ab-yvis{background:linear-gradient(160deg,#f1f5f9 0%,#cbd5e1 55%,#f8fafc 100%)}
+.ab-photos.is-empty{display:none}
