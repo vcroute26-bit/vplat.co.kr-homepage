@@ -1,0 +1,94 @@
+/* ===== About (about.js) — 토스 회사소개 구성 참고 =====
+   1 브랜드 · 2 미션·비전 : 왼쪽 작은 라벨 | 오른쪽 굵은 제목 + 설명
+   3 연혁 : 연도 탭 + 왼쪽 인용 | 가운데 사건 목록 | 오른쪽 연도 카드
+   4 컬처 : 가운데 큰 문장 + 카드 6장
+   5 채용 : 지금 채용 중 / 상시 모집 카드 */
+.ab{word-break:keep-all}
+.ab-sec{padding:clamp(72px,9vw,128px) 0 0}
+.ab-last{padding-bottom:clamp(72px,9vw,128px)}
+
+.ab-label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.ab-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.ab-label.ab-center{justify-content:center}
+
+.ab-row{display:grid;grid-template-columns:minmax(140px,38%) 1fr;gap:20px 40px;padding:36px 0;border-top:1px solid var(--line)}
+.ab-row+.ab-row{margin-top:0}
+.ab-h3{font-size:clamp(1.2rem,1.7vw,1.55rem);font-weight:800;line-height:1.45;letter-spacing:-.035em;color:var(--ink)}
+.ab-p{margin-top:14px;max-width:620px;font-size:clamp(.96rem,1.1vw,1.05rem);line-height:1.8;color:var(--ink-2)}
+.ab-h2{margin:18px 0 clamp(32px,4vw,52px);font-size:clamp(1.6rem,2.7vw,2.5rem);font-weight:800;line-height:1.35;letter-spacing:-.04em;color:var(--ink)}
+
+/* 1. 로고 상자는 기존 .ci-box 사용 */
+.ab .ci-box{margin-top:8px}
+
+/* 3. 연혁 */
+.ab-hist{border-top:1px solid var(--line)}
+.ab-hist-bar{display:flex;align-items:center;justify-content:space-between;padding:18px 0 0}
+.ab-years{display:flex;gap:22px}
+.ab-years button{padding:0;border:0;background:none;cursor:pointer;font:inherit;font-size:clamp(1rem,1.3vw,1.2rem);font-weight:800;color:#c4cad3;transition:color .2s}
+.ab-years button[aria-selected="true"]{color:var(--ink)}
+.ab-years button:focus-visible,.ab-arrows button:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:4px}
+.ab-arrows{display:flex;gap:6px}
+.ab-arrows button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fff;cursor:pointer;font-size:16px;color:var(--ink-2)}
+.ab-arrows button:disabled{opacity:.35;cursor:default}
+.ab-year{display:none;grid-template-columns:1fr 1.3fr .9fr;gap:clamp(24px,4vw,56px);align-items:start;padding-top:clamp(28px,3vw,44px)}
+.ab-year.on{display:grid;animation:abIn .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes abIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ab-quote{font-size:clamp(1.05rem,1.4vw,1.25rem);font-weight:800;line-height:1.55;letter-spacing:-.03em;color:var(--ink)}
+.ab-quote span{display:block;margin-top:14px;font-size:14px;font-weight:500;line-height:1.65;color:var(--muted)}
+.ab-events{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.ab-events li{font-size:15px;font-weight:600;line-height:1.55;color:var(--ink)}
+.ab-events b{display:block;margin-bottom:2px;font-size:13px;font-weight:800;color:var(--brand)}
+.ab-yvis{display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:4/5;padding:26px;border-radius:28px;
+  background:linear-gradient(160deg,#dbeafe 0%,#93c5fd 55%,#eff6ff 100%)}
+.ab-yvis b{font-size:clamp(2.6rem,4.5vw,3.8rem);font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--ink)}
+.ab-yvis span{margin-top:10px;font-size:15px;font-weight:700;color:var(--ink-2)}
+.ab-year[data-year="2025"] .ab-yvis{background:linear-gradient(160deg,#ecfeff 0%,#a5f3fc 55%,#f0fdfa 100%)}
+
+/* 4. 컬처 */
+.ab-big{margin:18px 0 clamp(32px,4vw,52px);text-align:left;font-size:clamp(1.8rem,3.6vw,3.2rem);font-weight:800;line-height:1.3;letter-spacing:-.045em;color:var(--ink)}
+.ab-cults{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ab-cult{display:flex;flex-direction:column;min-height:clamp(240px,21vw,300px);padding:28px 26px;border-radius:24px;color:#fff;
+  background:linear-gradient(160deg,#1e3a8a 0%,#1d4ed8 60%,#2563eb 100%)}
+.ab-cult:nth-child(2),.ab-cult:nth-child(6){background:linear-gradient(160deg,#0f172a 0%,#1e293b 60%,#1e3a8a 100%)}
+.ab-cult:nth-child(3),.ab-cult:nth-child(4){background:linear-gradient(160deg,#1d4ed8 0%,#2563eb 55%,#0ea5e9 100%)}
+.ab-cult span{font-size:13px;font-weight:800;letter-spacing:.02em;color:#bfdbfe}
+.ab-cult h3{margin-top:auto;font-size:clamp(1.15rem,1.5vw,1.35rem);font-weight:800;line-height:1.4;letter-spacing:-.03em}
+.ab-cult p{margin-top:10px;font-size:14px;line-height:1.6;color:#dbeafe}
+
+/* 5. 채용 */
+.ab-jobs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+.ab-job{position:relative;display:flex;flex-direction:column;min-height:220px;padding:30px 28px;border-radius:24px;background:var(--brand);color:#fff;transition:transform .25s ease}
+.ab-job:hover{transform:translateY(-4px)}
+.ab-job-2{background:#f5f6f8;color:var(--ink)}
+.ab-job span{font-size:13px;font-weight:800;opacity:.8}
+.ab-job h3{margin-top:auto;font-size:clamp(1.3rem,1.9vw,1.7rem);font-weight:800;letter-spacing:-.035em}
+.ab-job p{margin-top:8px;font-size:14.5px;opacity:.85}
+.ab-job i{position:absolute;right:28px;top:26px;font-style:normal;font-size:22px;font-weight:700}
+.ab-job:focus-visible{outline:3px solid var(--brand-dark);outline-offset:3px}
+
+/* 화면에 들어오면 떠오름 (JS가 있을 때만) */
+.ab.js .ab-in{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.ab.js .ab-in.vis{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .ab-row{grid-template-columns:1fr}
+  .ab-year,.ab-year.on{grid-template-columns:1fr}
+  .ab-yvis{aspect-ratio:auto;min-height:160px}
+  .ab-cults{grid-template-columns:1fr 1fr}
+  .ab-jobs{grid-template-columns:1fr}
+}
+@media(max-width:560px){.ab-cults{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  .ab-year.on{animation:none}
+  .ab.js .ab-in{transition:none}
+}
+
+/* 미션·비전 아래 사진 3장 (토스처럼 둥근 사진) — 사진이 없으면 회색 자리 표시 */
+.ab-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,20px);margin-top:clamp(28px,3vw,44px)}
+.ab-photo{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:clamp(20px,2.4vw,32px);background:#f1f3f6;
+  display:flex;align-items:center;justify-content:center}
+.ab-photo span{font-size:14px;font-weight:700;color:#a3acb9}
+.ab-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:560px){.ab-photos{grid-template-columns:1fr 1fr}.ab-photo:nth-child(3){display:none}}
+.ab-year[data-year="2022"] .ab-yvis b{font-size:clamp(1.8rem,3vw,2.6rem);white-space:nowrap}
+.ab-year[data-year="2022"] .ab-yvis{background:linear-gradient(160deg,#f1f5f9 0%,#cbd5e1 55%,#f8fafc 100%)}
