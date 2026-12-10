@@ -231,3 +231,11 @@
 /* 고정 없는 모드(휴대폰·움직임 줄이기): 도입 없이 바로 데이터 흐름 */
 .vcd.static .vcd-intro,.vcd.static .vcd-glow{display:none}
 .vcd.static .vcd-body{opacity:1}
+/* 휴대폰: 가로로 긴 실제 화면이 작게 떠 보이던 것 — 칸 높이를 화면에 맞춰 줄이고 여백 축소 */
+@media(max-width:560px){
+  .vx-show-dg .vx-stage{height:250px}
+  .vx-show-dg .vx-pane{padding:12px}
+  .vx-show-dg .vx-mailpane{padding:12px 0}
+  .vx-menu{padding:24px 22px}
+  .vx-tabs button{font-size:1.05rem}
+}

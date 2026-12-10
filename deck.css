@@ -60,3 +60,9 @@
   .s4-parts{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto;gap:28px}
   .s4-part{height:420px}
 }
+/* 휴대폰: 3번 파트(루트 AI) 글 카드가 좁아 글이 끊기던 것 정리 */
+@media(max-width:560px){
+  .s4-p3 .s4-card{width:100%;height:56%}
+  .s4-p3 .s4-card p{max-width:none}
+  .s4-p3 .s4-img{width:66%;height:54%}
+}

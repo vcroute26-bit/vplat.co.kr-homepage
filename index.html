@@ -52,8 +52,20 @@
     </ul>
     <div class="nav-cta">
       <a href="https://www.vcroute.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">시작하기</a>
+      <!-- 휴대폰 메뉴 버튼 (860px 이하에서만 보임) -->
+      <button type="button" class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
     </div>
   </div>
+  <nav class="mnav" id="mnav" aria-label="모바일 메뉴" hidden>
+    <ul>
+      <li><a href="#/home">Home</a></li>
+      <li><a href="#/about">About</a></li>
+      <li><a href="#/service">Service</a></li>
+      <li><a href="#/news">News</a></li>
+      <li><a href="#/price">Price</a></li>
+      <li><a href="#/contact">Contact</a></li>
+    </ul>
+  </nav>
 </header>
 
 <main>
@@ -717,17 +729,17 @@
             </a>
           </article>
           <article class="nw-card">
-            <a class="nw-link" href="https://platum.kr/archives/295724" target="_blank" rel="noopener">
-              <div class="nw-thumb"><img src="https://cdn.platum.kr/wp-content/uploads/2026/10/ji.png" alt="브이씨루트 지역 펀드 매칭" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
-              <p class="nw-meta">2026-10-06 · 플래텀</p>
-              <h3>지방 창업자에 지역 펀드부터 추천…브이씨루트 '지역 펀드 매칭' 시작</h3>
-            </a>
-          </article>
-          <article class="nw-card">
             <a class="nw-link" href="https://startuprecipe.co.kr/archives/5836217" target="_blank" rel="noopener">
               <div class="nw-thumb"><img src="image/news_region_fund.png" alt="지역 펀드는 정말 그 지역에 투자할까 — 전국 평균의 최대 42배" style="object-fit:contain;background:#fff" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
               <p class="nw-meta">2026-10-06 · 스타트업레시피</p>
               <h3>브이씨루트, 소재지 기반 '지역 펀드 매칭' 도입…13개 시도 159개 펀드 연결</h3>
+            </a>
+          </article>
+          <article class="nw-card">
+            <a class="nw-link" href="https://platum.kr/archives/295724" target="_blank" rel="noopener">
+              <div class="nw-thumb"><img src="https://cdn.platum.kr/wp-content/uploads/2026/10/ji.png" alt="브이씨루트 지역 펀드 매칭" loading="lazy" onerror="this.src='image/vplat-logo.svg';this.style.objectFit='contain';this.style.padding='24px'"></div>
+              <p class="nw-meta">2026-10-06 · 플래텀</p>
+              <h3>지방 창업자에 지역 펀드부터 추천…브이씨루트 '지역 펀드 매칭' 시작</h3>
             </a>
           </article>
           <article class="nw-card">
@@ -1139,12 +1151,25 @@ function showPage(id){
     var el=document.getElementById(p);
     if(el) el.hidden = (p!==id);
   });
-  document.querySelectorAll('.nav-links a').forEach(function(a){
+  document.querySelectorAll('.nav-links a, .mnav a').forEach(function(a){
     a.classList.toggle('active', a.getAttribute('href')==='#/'+id);
   });
   window.scrollTo(0,0);
   if(id==='home') watchStats();
 }
+/* ===== 휴대폰 메뉴 열고 닫기 ===== */
+(function(){
+  var btn=document.querySelector('.nav-toggle'), menu=document.getElementById('mnav');
+  if(!btn||!menu) return;
+  function set(open){
+    menu.hidden=!open; btn.setAttribute('aria-expanded',String(open));
+    btn.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기'); document.body.classList.toggle('mnav-open',open);
+  }
+  btn.addEventListener('click',function(){ set(menu.hidden); });
+  menu.addEventListener('click',function(e){ if(e.target.closest('a')) set(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!menu.hidden){ set(false); btn.focus(); } });
+  window.addEventListener('resize',function(){ if(window.innerWidth>860) set(false); });
+})();
 function route(){
   var id=(location.hash||'').replace('#/','');
   // 홈은 주소 뒤에 #/home을 붙이지 않고 깨끗한 주소(https://www.vplat.co.kr/)로 보이게

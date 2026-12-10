@@ -463,3 +463,21 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:56px 0 40
 /* News 탭도 Service처럼 왼쪽 정렬 */
 .page-tabs{justify-content:flex-start}
 #news .svc-top+.section{padding-top:clamp(36px,4vw,56px)}   /* 상단 제목과 탭 사이를 Service와 비슷하게 */
+
+/* ===== 휴대폰 메뉴 (860px 이하) ===== */
+.nav-toggle{display:none;width:40px;height:40px;padding:0;border:0;background:none;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.nav-toggle span{display:block;width:20px;height:2px;border-radius:1px;background:var(--ink);transition:transform .25s ease,opacity .2s ease}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-toggle:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:8px}
+.mnav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line)}
+.mnav[hidden]{display:none}
+.mnav ul{list-style:none;margin:0;padding:8px 24px 20px}
+.mnav a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:700;color:var(--ink)}
+.mnav li:last-child a{border-bottom:0}
+.mnav a.active{color:var(--brand)}
+@media(max-width:860px){
+  .nav-toggle{display:flex}
+  .nav .logo img{height:30px}
+}
