@@ -32,6 +32,8 @@
 <link rel="stylesheet" href="intro.css">
 <link rel="stylesheet" href="tri.css">
 <link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="route.css">
+<link rel="stylesheet" href="vc.css">
 </head>
 <body>
 
@@ -164,23 +166,23 @@
           </div>
         </article>
 
-        <!-- 2. VCroute RAISE : 이미지 + 아래 글 상자 -->
+        <!-- 2. VCroute 초개인화 : 이미지 + 아래 글 상자 -->
         <article class="s4-part s4-p2">
-          <div class="s4-img s4-img-raise"><img src="image/home-raise.png" alt="VCroute RAISE에서 우리에게 맞는 펀드 TOP 5와 새로 결성된 펀드를 보여주는 화면" loading="lazy" width="460" height="590"></div>
+          <div class="s4-img s4-img-raise"><img src="image/home-raise.png" alt="VCroute 초개인화에서 우리에게 맞는 펀드 TOP 5와 새로 결성된 펀드를 보여주는 화면" loading="lazy" width="460" height="590"></div>
           <div class="s4-box">
-            <span class="s4-label">VCroute RAISE</span>
+            <span class="s4-label">VCroute 초개인화</span>
             <h3>초개인화 투자유치,<br>준비부터 투자 이후까지</h3>
           </div>
         </article>
 
-        <!-- 3. AI 심사역 루트 : 회색 글 카드 + 이미지 -->
+        <!-- 3. 루트 AI : 회색 글 카드 + 이미지 -->
         <article class="s4-part s4-p3">
           <div class="s4-card s4-card-gray">
-            <span class="s4-label">AI 심사역 루트</span>
-            <h3>나에게 맞는<br>투자 비서</h3>
-            <p>투자자의 눈으로 회사를 보고, 투자 이후에도 곁에서 챙깁니다.</p>
+            <span class="s4-label">루트 AI</span>
+            <h3>우리 회사<br>투자담당자</h3>
+            <p>투자 준비부터 투자 이후 관리까지, 우리 회사 데이터로 챙깁니다.</p>
           </div>
-          <div class="s4-img s4-img-route"><img src="image/home-route.png" alt="AI 심사역 루트에게 다음 라운드 시점을 묻자 런웨이와 신규 펀드 현황으로 답한 화면" loading="lazy" width="360" height="414"></div>
+          <div class="s4-img s4-img-route"><img src="image/home-route.png" alt="루트 AI에게 다음 라운드 시점을 묻자 런웨이와 신규 펀드 현황으로 답한 화면" loading="lazy" width="360" height="414"></div>
         </article>
       </div>
     </div>
@@ -189,353 +191,308 @@
 
 <!-- ==================================================== SERVICE ==================================================== -->
 <div class="page" id="service" hidden>
-  <section class="subhero">
-    <div class="container">
-      <span class="eyebrow"><span class="dot"></span>Service</span>
-      <h1>세 개의 ROUTE,<br><span class="accent">투자와 마케팅</span></h1>
-      <p>공공데이터를 기반으로 펀드 탐색(VC-ROUTE), 투자유치(VC-ROUTE RAISE), 콘텐츠 마케팅(MARKETING-ROUTE)을 실행합니다.</p>
-    </div>
-  </section>
-
   <div class="tabgroup">
-    <div class="container" style="padding-top:52px">
-      <div class="tabs" style="margin-bottom:0">
-        <button class="tab-btn active" data-tab="vcroute">VC-ROUTE</button>
-        <button class="tab-btn" data-tab="raise">VC-ROUTE RAISE</button>
-        <button class="tab-btn" data-tab="marketing">MARKETING-ROUTE</button>
+    <div class="container svc-top">
+      <div class="svc-head">
+        <div>
+          <p class="svc-label">Service</p>
+          <h1 class="svc-h">펀드 찾기부터 투자유치까지, VCroute<br>우리 회사 투자담당자, 루트 AI</h1>
+        </div>
+        <p class="svc-desc">VCroute는 공공데이터로 맞는 펀드를 찾고, 투자유치 전 과정을 관리해요.<br>루트 AI는 우리 회사 데이터로 투자 준비부터 투자 이후까지 챙겨요.</p>
+      </div>
+      <div class="tabs svc-tabs">
+        <button class="tab-btn active" data-tab="vcroute">VCroute</button>
+        <button class="tab-btn" data-tab="route">루트 AI</button>
       </div>
     </div>
 
-  <!-- ============ VC-ROUTE ============ -->
+  <!-- ============ VCroute ============ -->
   <div class="tab-panel" data-panel="vcroute">
-  <section class="section">
-    <div class="container">
-      <div class="sec-head">
-        <img src="image/vcroute-icon.svg" alt="VC-ROUTE" class="route-logo">
-        <span class="sec-eyebrow">How it works</span>
-        <h2>회사 이름을 검색하면,<br>지금 투자할 수 있는 펀드가 나옵니다</h2>
+
+  <!-- VCroute 1섹션: 수집 → 파생지표 → 시장 지도 (vc.js가 스크롤에 맞춰 진행) -->
+  <section class="vcd" id="vcd" aria-label="VCroute가 데이터를 만드는 과정">
+    <div class="vcd-stage">
+      <div class="vcd-cap" aria-live="off">
+        <p class="vcd-step"><b>01</b> 수집</p>
+        <h2 class="vcd-t on">흩어진 공공데이터와<br>투자 소식을 모으고</h2>
+        <h2 class="vcd-t" aria-hidden="true">투자 여력·활성도 같은<br>파생지표를 만들어</h2>
+        <h2 class="vcd-t" aria-hidden="true">VCroute는 벤처투자 시장을<br><em>데이터로 판단합니다</em></h2>
       </div>
-      <div class="cards cols-3">
-        <div class="card"><div class="ic">🔍</div><h3>회사명 검색</h3><p>기업 83,713곳 중에서 우리 회사를 찾습니다. 가입 없이 바로 검색하세요.</p></div>
-        <div class="card"><div class="ic">🎯</div><h3>맞는 펀드</h3><p>단계·분야가 맞고 아직 투자 여력이 남은 펀드만 골라 보여줍니다.</p></div>
-        <div class="card"><div class="ic">📞</div><h3>먼저 연락할 곳</h3><p>최근 1년 투자 이력으로 순위를 매겨, 지금 답할 확률이 높은 순으로.</p></div>
+
+      <div class="vcd-flow">
+        <svg class="vcd-lines" aria-hidden="true"></svg>
+        <div class="vcd-col vcd-src">
+          <p class="vcd-h">수집</p>
+          <div class="vcd-grp"><span class="vcd-badge">공공데이터</span>
+            <ul><li>벤처펀드 공시</li><li>정부 공개 데이터</li><li>기업 정보</li></ul></div>
+          <div class="vcd-grp"><span class="vcd-badge">크롤링</span>
+            <ul><li>투자 소식</li><li>펀드 결성 소식</li><li>공개모집 공고</li></ul></div>
+        </div>
+        <div class="vcd-col vcd-mid">
+          <p class="vcd-h">파생지표</p>
+          <ul><li>투자 여력</li><li>소진률</li><li>투자 활성도</li><li>남은 투자기간</li><li>핏 점수</li></ul>
+        </div>
+        <div class="vcd-col vcd-out">
+          <p class="vcd-h">시장 지도</p>
+          <div class="vcd-n"><span>스타트업</span><b data-n="83,713">83,713</b><i>곳</i></div>
+          <div class="vcd-n"><span>투자자</span><b data-n="4,857">4,857</b><i>곳</i></div>
+          <div class="vcd-n"><span>펀드</span><b data-n="8,630">8,630</b><i>개</i></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section soft">
-    <div class="container">
-      <div class="sec-head">
-        <span class="sec-eyebrow">함께 보는 것</span>
-        <h2>펀드 흐름을 한곳에서</h2>
+  <!-- 2. 검색 한 번으로 1차 추천 (무료) -->
+  <section class="vx-sec">
+    <div class="container vx-split">
+      <div class="vx-head vx-in">
+        <p class="vx-label"><b>02</b> 검색 한 번으로</p>
+        <h2 class="vx-h">회사 이름만 검색하면<br>추천 펀드가 나옵니다</h2>
+        <p class="vx-p">공공데이터에 있는 회사정보(업종·지역·업력)를 바탕으로, 지금 투자 여력이 남은 펀드를 1차로 추천합니다. 가입 없이 무료로 써 보세요.</p>
+        <ul class="vx-list"><li>기업 83,713곳 중에서 우리 회사 찾기</li><li>단계·분야가 맞고 여력이 남은 펀드만</li><li>최근 1년 투자 이력으로 먼저 연락할 순서까지</li></ul>
+        <a href="https://www.vcroute.com" target="_blank" rel="noopener" class="btn btn-primary vx-btn">무료로 검색해 보기</a>
       </div>
-      <div class="dash-grid">
-        <div class="dash-card"><div class="ic">📢</div><div><div class="menu">공개모집중</div><h3>지금 신청 가능한 공고 415건</h3><p>지금 지원할 수 있는 공개모집 공고를 실시간으로 모아 보여줍니다.</p><div class="chips"><span>실시간</span><span>마감 임박 표시</span></div></div></div>
-        <div class="dash-card"><div class="ic">🆕</div><div><div class="menu">펀드 결성소식</div><h3>새로 만들어진 자금</h3><p>새로 결성된 펀드를 가장 먼저 확인하세요. 자금이 갓 들어온 곳입니다.</p><div class="chips"><span>신규 결성</span><span>매일 갱신</span></div></div></div>
-        <div class="dash-card"><div class="ic">💸</div><div><div class="menu">투자 소식</div><h3>누가 어디에 투자했나 22,625건</h3><p>실제 투자 딜 데이터로 어떤 펀드가 어떤 회사에 투자하는지 파악합니다.</p><div class="chips"><span>투자 이력</span><span>포트폴리오</span></div></div></div>
-        <div class="dash-card"><div class="ic">📊</div><div><div class="menu">펀드 분석</div><h3>분야·활성도로 보기</h3><p>펀드를 분야·활성도로 분석해, 지금 여력이 남은 펀드를 한눈에 봅니다.</p><div class="chips"><span>분야별</span><span>소진률</span></div></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <!-- 핏 + 타이밍 -->
-      <div class="frow">
-        <div class="ftext">
-          <span class="ftag">Fit + Timing · 특허</span>
-          <h3>지금 투자 여력이 남은<br>펀드만 골라냅니다</h3>
-          <p>단순히 분야가 맞는 곳이 아니라, <b>펀드 소진률</b>을 분석해 아직 투자할 돈이 남은 펀드만 추립니다. 핏(단계·분야)과 타이밍(여력)을 동시에 보는 것이 VC-ROUTE의 특허 기술입니다.</p>
-          <ul class="flist">
-            <li>단계·분야가 맞는 펀드 (핏)</li>
-            <li>아직 소진되지 않아 여력이 남은 펀드 (타이밍)</li>
-            <li>최근 1년 투자 이력 기반 우선순위</li>
+      <!-- 검색 화면(뒤, 살짝 기울임) + 추천 펀드 카드(앞) : 홈 6번째 장면 1번 파트와 같은 형식 -->
+      <div class="vx-pair vx-in">
+        <div class="vx-pair-img"><img src="image/home-vcroute-search.png" alt="VCroute에서 회사 이름을 입력하자 회사 목록과 추천 펀드 수가 나온 화면" width="330" height="500" loading="lazy"></div>
+        <div class="vx-pair-card">
+          <span class="vx-pair-l">추천 펀드 · 1차</span>
+          <h3>지금 투자할 수 있는<br>펀드가 나와요</h3>
+          <ul>
+            <li><b>1</b><div><strong>AI 혁신 성장 펀드 1호</strong><span>Series A · AI/딥테크</span></div><em>여력 있음</em></li>
+            <li><b>2</b><div><strong>테크스타트업 투자조합</strong><span>Seed · SaaS</span></div><em>여력 있음</em></li>
+            <li><b>3</b><div><strong>초기기업 성장 모태펀드</strong><span>Pre-A · 플랫폼</span></div><em>여력 있음</em></li>
           </ul>
         </div>
-        <div style="display:flex;justify-content:center">
-          <div class="mockup" style="max-width:440px;width:100%">
-            <div class="mockup-top"><span class="title">회사명 검색 결과</span><span class="live">실시간</span></div>
-            <div class="match top"><div><div class="name">AI 혁신 성장 펀드 1호</div><div class="meta">Series A · AI/딥테크 · 여력 있음</div></div><div class="pct">1위</div></div>
-            <div class="match"><div><div class="name">테크스타트업 투자조합</div><div class="meta">Seed · SaaS · 여력 있음</div></div><div class="pct">2위</div></div>
-            <div class="match"><div><div class="name">초기기업 성장 모태펀드</div><div class="meta">Pre-A · 플랫폼 · 여력 있음</div></div><div class="pct">3위</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 자료 업로드 → 분석 → 진단 (초개인화) -->
+  <section class="vx-sec vx-soft">
+    <div class="container">
+      <div class="vx-head vx-wide vx-in">
+        <p class="vx-label"><b>03</b> 초개인화 진단</p>
+        <h2 class="vx-h">우리 회사 자료를 올리면<br>투자 준비도를 진단합니다</h2>
+        <p class="vx-p">IR 자료, 주주명부, 재무제표, 특허 자료를 올리면 회사정보·캡테이블·재무정보·기술력으로 나눠 분석하고, 지금 어떤 투자에 맞는지 진단합니다.</p>
+      </div>
+      <div class="vx-up vx-in" aria-label="자료를 올리면 네 가지로 분석해 진단하는 과정">
+        <ul class="vx-files">
+          <li><span class="ext pdf">PDF</span>IR 자료</li>
+          <li><span class="ext xls">XLS</span>주주명부</li>
+          <li><span class="ext pdf">PDF</span>재무제표</li>
+          <li><span class="ext pdf">PDF</span>특허·인증</li>
+        </ul>
+        <span class="vx-arrow" aria-hidden="true"></span>
+        <div class="vx-ana">
+          <div class="vx-a"><b>회사정보</b><span>업종 · 업력 · 팀 구성</span><i><em></em></i></div>
+          <div class="vx-a"><b>캡테이블</b><span>지분구조 · 희석</span><i><em></em></i></div>
+          <div class="vx-a"><b>재무정보</b><span>매출 · 런웨이</span><i><em></em></i></div>
+          <div class="vx-a"><b>기술력</b><span>특허 · 인증 · 기술 키워드</span><i><em></em></i></div>
+        </div>
+        <span class="vx-arrow" aria-hidden="true"></span>
+        <div class="vx-diag">
+          <p class="vx-diag-l">투자 준비도 <span>데모 회사</span></p>
+          <p class="vx-diag-s"><b>19</b> / 25</p>
+          <p class="vx-diag-t">지금은 <em>Seed 라운드</em>에 맞아요</p>
+          <p class="vx-diag-m">약점 · 재무 (런웨이 4.5개월)</p>
+        </div>
+      </div>
+
+      <!-- 분석 화면 (실제 VCroute 화면 · 데모 회사) -->
+      <div class="vx-show vx-show-dg vx-in">
+        <div class="vx-stage">
+          <div class="vx-pane on"><img src="image/dg-company.jpg" alt="회사정보 화면: 상호·대표·설립일·업종 등 기본 정보와 지식재산, 인증 목록" width="700" height="860" loading="lazy"></div>
+          <div class="vx-pane"><img src="image/dg-captable.jpg" alt="주주지분 화면: 발행주식·자본금·최대주주와 지분 구조 도넛 차트, 주주명부" width="1400" height="680" loading="lazy"></div>
+          <div class="vx-pane"><img src="image/dg-finance.jpg" alt="재무 화면: 매출·당기순손익·런웨이·차입금과 연도별 재무표" width="1400" height="720" loading="lazy"></div>
+          <div class="vx-pane"><img src="image/dg-tech.jpg" alt="인증·특허 화면: 인증·특허·MOU 건수와 만료·갱신 타임라인, 인증 목록" width="1400" height="820" loading="lazy"></div>
+          <div class="vx-pane"><img src="image/dg-result.jpg" alt="진단 화면: 투자 준비도 19/25점과 팀·시장·제품·트랙션·재무 다섯 칸 점수, 적정 단계·규모·밸류" width="1400" height="585" loading="lazy"></div>
+        </div>
+        <div class="vx-menu">
+          <p class="vx-menu-2l">올린 자료는 네 가지로 나눠<br>정리되고, 진단으로 이어져요.</p>
+          <div class="vx-tabs" role="tablist" aria-label="분석 화면">
+            <button type="button" role="tab" aria-selected="true">회사정보</button>
+            <button type="button" role="tab" aria-selected="false">캡테이블</button>
+            <button type="button" role="tab" aria-selected="false">재무정보</button>
+            <button type="button" role="tab" aria-selected="false">기술력</button>
+            <button type="button" role="tab" aria-selected="false">진단 결과</button>
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- 펀드 데이터 -->
-      <div class="frow reverse">
-        <div class="ftext">
-          <span class="ftag">Fund Data</span>
-          <h3>공시 데이터로 모은<br>8,630개 벤처펀드</h3>
-          <p>펀드 리스트와 분야별 탐색, 신규 결성 펀드, 공개모집 공고까지 한곳에서 확인하세요. 공시 데이터 기반으로 매일 자동 갱신됩니다.</p>
-          <ul class="flist">
-            <li>벤처펀드 8,630개 · 매일 갱신</li>
-            <li>분야별·활성도별 빠른 탐색</li>
-            <li>공개모집 공고 415건 실시간 반영</li>
-          </ul>
+  <!-- 4. 초개인화 추천: 펀드 요약 · 펀드 · 투자자 -->
+  <section class="vx-sec">
+    <div class="container">
+      <div class="vx-head vx-wide vx-in">
+        <p class="vx-label"><b>04</b> 초개인화 추천</p>
+        <h2 class="vx-h">진단한 우리 회사에 맞춰<br>펀드와 투자자를 추천합니다</h2>
+        <p class="vx-p">검색 때의 1차 추천에서 한 걸음 더, 우리 회사 자료로 단계·분야·지역·여력을 다시 맞춰 지금 담을 곳을 골라 줍니다.</p>
+      </div>
+      <div class="vx-show vx-show-dg vx-in">
+        <div class="vx-stage">
+          <div class="vx-pane on"><img src="image/mt-summary.jpg" alt="펀드 요약 화면: 지금 투자 가능·딱 맞는 펀드 수, 우리에게 맞는 펀드 TOP 5, 서둘러야 할 펀드" width="1400" height="845" loading="lazy"></div>
+          <div class="vx-pane"><img src="image/mt-funds.jpg" alt="펀드 화면: 2,760개 펀드를 우리 맞춤순으로 정렬하고 단계·분야·지역 맞음 표시와 매칭에 담기 버튼" width="1400" height="915" loading="lazy"></div>
+          <div class="vx-pane"><img src="image/mt-investors.jpg" alt="투자자 화면: 우리 분야 맞춤순 투자사 목록과 지역·투자 규모·단계·투자 분야" width="1400" height="925" loading="lazy"></div>
+          <div class="vx-pane"><img src="image/mt-board.jpg" alt="투자자 보드 화면: 후보·연락함·관심·미팅·실사 단계별 투자사 수 막대와 단계별 카드" width="1400" height="860" loading="lazy"></div>
         </div>
-        <div style="display:flex;justify-content:center">
-          <div class="appui">
-            <div class="appui-bar"><span class="dots"><i></i><i></i><i></i></span>펀드 리스트 · 신규 결성</div>
-            <div class="appui-body">
-              <div class="lrow"><div><div class="nm">AI 혁신 성장 펀드 1호</div><div class="sub">결성 2026-08 · AI/딥테크</div></div><span class="amt">500억</span></div>
-              <div class="lrow"><div><div class="nm">초기기업 모태 자펀드</div><div class="sub">결성 2026-07 · 전분야</div></div><span class="amt">300억</span></div>
-              <div class="lrow"><div><div class="nm">테크스타트업 투자조합</div><div class="sub">결성 2026-07 · SaaS</div></div><span class="amt">200억</span></div>
-              <div class="lrow"><div><div class="nm">콘텐츠 성장 펀드 2호</div><div class="sub">공개모집 · 접수중</div></div><span class="badge2">모집중</span></div>
+        <div class="vx-menu">
+          <div class="vx-caps">
+            <div class="vx-cap on">
+              <p>우리 회사 맞춤으로 네 가지 펀드를 각각 추천해요.</p>
+              <ul class="vx-cap-list"><li>우리에게 맞는 펀드</li><li>서둘러야 할 펀드</li><li>새로 결성된 펀드</li><li>결성 예정 펀드</li></ul>
             </div>
+            <div class="vx-cap"><p>2,760개 펀드를 단계·분야·지역·여력으로 걸러, 우리 회사와 맞는 순서로 정렬해요.</p></div>
+            <div class="vx-cap"><p>우리 분야에 맞는 투자사를 지역·투자 규모·단계와 함께 보여줘요.</p></div>
+            <div class="vx-cap"><p>후보부터 연락·미팅·실사까지, 투자사별 진행 단계를 한눈에 관리해요.</p></div>
           </div>
-        </div>
-      </div>
-
-      <!-- 투자자 데이터 -->
-      <div class="frow">
-        <div class="ftext">
-          <span class="ftag">Investor Data</span>
-          <h3>4,857곳의<br>투자자 데이터</h3>
-          <p>VC·액셀러레이터·정부기관 등 투자자를 분야별로 살펴보고, 실제 투자 이력으로 우리 회사와 맞는 상대를 찾으세요. 회사명 검색과 바로 연동됩니다.</p>
-          <ul class="flist">
-            <li>투자자 4,857곳</li>
-            <li>투자 딜 22,625건으로 검증된 이력</li>
-            <li>회사명 검색과 자동 연동</li>
-          </ul>
-        </div>
-        <div style="display:flex;justify-content:center">
-          <div class="appui">
-            <div class="appui-bar"><span class="dots"><i></i><i></i><i></i></span>투자자 · 분야별</div>
-            <div class="appui-body">
-              <div class="lrow"><div><div class="nm">A 벤처스</div><div class="sub">VC · AI/딥테크 · Seed~A</div></div><span class="badge2">활동중</span></div>
-              <div class="lrow"><div><div class="nm">B 액셀러레이터</div><div class="sub">AC · 플랫폼/SaaS · Pre-Seed</div></div><span class="badge2">활동중</span></div>
-              <div class="lrow"><div><div class="nm">C 엔젤클럽</div><div class="sub">엔젤 · 전분야 · Pre-Seed</div></div><span class="badge2">활동중</span></div>
-              <div class="lrow"><div><div class="nm">D 파트너스</div><div class="sub">VC · 콘텐츠/커머스 · A~B</div></div><span class="badge2">활동중</span></div>
-            </div>
+          <div class="vx-tabs" role="tablist" aria-label="추천 화면">
+            <button type="button" role="tab" aria-selected="true">펀드 요약</button>
+            <button type="button" role="tab" aria-selected="false">펀드</button>
+            <button type="button" role="tab" aria-selected="false">투자자</button>
+            <button type="button" role="tab" aria-selected="false">투자자 보드</button>
           </div>
         </div>
       </div>
     </div>
   </section>
-  </div><!-- /VC-ROUTE panel -->
 
-  <!-- ============ VC-ROUTE RAISE ============ -->
-  <div class="tab-panel" data-panel="raise" hidden>
-    <section class="section">
+  <!-- 5. 콜드메일: 재료 → 콜드메일 → 티저 메일 (실제 VCroute 화면 · 데모 회사) -->
+  <section class="vx-sec vx-soft">
+    <div class="container">
+      <div class="vx-head vx-wide vx-in">
+        <p class="vx-label"><b>05</b> 콜드메일</p>
+        <h2 class="vx-h">추천받은 투자자에게<br>보낼 메일까지</h2>
+        <p class="vx-p">회사 자료로 티저를 만들고, 투자자에 맞춰 콜드메일의 제목과 내용을 구성합니다. 현역 심사역과 함께 만든 티저·콜드메일 형식이에요.</p>
+      </div>
+      <div class="vx-show vx-show-dg vx-in">
+        <div class="vx-stage">
+          <div class="vx-pane on"><img src="image/cm-material.jpg" alt="재료 화면: 문제·해결·시장·고객 실적·주요 지표·팀 칸과 회사정보에서 자동으로 들어가는 항목" width="1400" height="710" loading="lazy"></div>
+          <div class="vx-pane"><img src="image/cm-send.jpg" alt="콜드메일 화면: 받는 투자사의 펀드 조건에 맞춰 고른 회사 프로필 태그와 메일 제목이 강조된 모습" width="910" height="450" loading="lazy"></div>
+          <div class="vx-pane vx-mailpane" data-dwell="10000"><div class="vx-mailframe"><img src="image/cm-received.png" alt="투자자가 받는 티저 메일: 인사말과 회사 소개, 핵심 지표, 투자 조건, 그리고 IR 자료 받기·미팅·거절 버튼" width="563" height="1252" loading="lazy"></div></div>
+        </div>
+        <div class="vx-menu">
+          <div class="vx-caps">
+            <div class="vx-cap on"><p>사업계획서·IR 자료 등 올린 자료를 바탕으로 문제·해결·시장·팀이 1차로 작성돼요.</p></div>
+            <div class="vx-cap"><p>펀드 조건에서 <b>매칭 포인트</b>를 뽑아 회사 프로필과 <b>메일 제목</b>에 담아요. 투자자는 제목만 보고도 우리 펀드와 맞는지 알 수 있어요.</p></div>
+            <div class="vx-cap"><p>메일을 따로 쓰지 않아도 티저가 HTML로 본문에 그대로 들어가요. <b>IR 자료 받기 · 미팅 일정 잡기 · 거절</b>까지, 버튼 하나로 다음 단계가 연결돼요.</p></div>
+          </div>
+          <div class="vx-tabs" role="tablist" aria-label="콜드메일 화면">
+            <button type="button" role="tab" aria-selected="true">재료</button>
+            <button type="button" role="tab" aria-selected="false">콜드메일</button>
+            <button type="button" role="tab" aria-selected="false">티저 메일</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 투자 이후까지: 알림 · 계산기 등 -->
+  <section class="vx-sec vx-last">
+    <div class="container">
+      <div class="vx-head vx-wide vx-in">
+        <p class="vx-label"><b>06</b> 투자 이후까지</p>
+        <h2 class="vx-h">투자를 받은 다음에도<br>놓치지 않게 챙깁니다</h2>
+      </div>
+      <div class="vx-cards">
+        <article class="vx-card c1 vx-in"><span>알림</span><h3>투자자 보고<br>마감 알림</h3><p>분기 보고 마감 전에 알려 드리고, 지난 형식으로 초안을 만들어요.</p></article>
+        <article class="vx-card c2 vx-in"><span>계산기</span><h3>지분 희석<br>계산기</h3><p>투자금과 기업가치를 넣으면 라운드 뒤 지분율을 바로 계산해요.</p></article>
+        <article class="vx-card c3 vx-in"><span>계약</span><h3>계약 의무<br>체크</h3><p>투자 계약서의 동의·통지 사항을 정리해 빠뜨리지 않게 해요.</p></article>
+        <article class="vx-card c3 vx-in"><span>일정</span><h3>주총·이사회<br>준비</h3><p>정기 주총과 이사회 일정, 필요한 서류를 미리 챙겨요.</p></article>
+        <article class="vx-card c1 vx-in"><span>지분</span><h3>캡테이블<br>관리</h3><p>스톡옵션까지 넣은 완전희석 기준으로 지분구조를 관리해요.</p></article>
+        <article class="vx-card c2 vx-in"><span>다음 라운드</span><h3>다음 라운드<br>시점 알림</h3><p>런웨이와 새 펀드 현황으로 다음 투자유치를 시작할 때를 알려요.</p></article>
+      </div>
+    </div>
+  </section>
+  </div><!-- /VCroute panel -->
+
+  <!-- ============ 루트 AI (카카오뱅크 회사소개 구성 참고: 심볼 → 소개 → 카드 3개 → 정보 카드) ============ -->
+  <div class="tab-panel" data-panel="route" hidden>
+  <div class="rt">
+    <!-- 1. 첫 화면: 루트 심볼과 번지는 색 -->
+    <section class="rt-hero" aria-label="VCroute 루트 AI">
+      <div class="rt-hero-stage">
+        <div class="rt-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="rt-word"><span class="rt-word-t">VCroute <b>루트 AI</b></span><svg class="rt-mark" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><linearGradient id="rtg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs>
+          <path d="M60 4C64 38 82 56 116 60C82 64 64 82 60 116C56 82 38 64 4 60C38 56 56 38 60 4Z" fill="url(#rtg)"/>
+          <path d="M47 71 70 48M58 48h12v12" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></p>
+        <h2 class="rt-msg"><span>VCroute 루트 AI는</span><span>우리 회사의 <em>투자담당자</em>입니다</span></h2>
+        <span class="rt-down" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- 2. 소개: 큰 화면 + 오른쪽 메뉴 카드 -->
+    <section class="rt-sec">
       <div class="container">
-      <div class="sec-head">
-        <span class="sec-eyebrow">RAISE 기능</span>
-        <h2>준비부터 투자 이후까지,<br>한 대시보드에서</h2>
-        <p>대시보드와 할 일에서 전 과정을 모으고, 준비 · 매칭 · 관리 세 모듈로 실행합니다.</p>
-      </div>
-      <div class="cards cols-3">
-        <div class="card"><div class="ic">📋</div><h3>준비</h3><p>투자 준비도를 점검하고 IR 자료를 갖춥니다.</p><div class="chips"><span>진단</span><span>회사정보</span><span>팀</span><span>인증·특허</span><span>언론보도</span><span>데이터룸</span><span>IR 진단</span></div></div>
-        <div class="card"><div class="ic">🎯</div><h3>매칭</h3><p>핏·타이밍 맞는 펀드·투자자를 찾아 먼저 연락합니다.</p><div class="chips"><span>펀드 요약</span><span>펀드</span><span>투자자</span><span>프로그램</span><span>티저·IM·콜드메일</span><span>투자자 보드</span><span>협상</span></div></div>
-        <div class="card"><div class="ic">🗂️</div><h3>관리</h3><p>투자 이후 보고·계약 의무·주총까지 챙깁니다.</p><div class="chips"><span>계약 의무</span><span>투자자 보고</span><span>주총·이사회</span></div></div>
-      </div>
-      <p class="diag-cap" style="margin-top:28px">대시보드 · 할 일 · 메모 · 파일 업로드로 준비–매칭–관리 전 과정을 한곳에서 관리합니다. 바꾸는 일은 카드로 보여주고, <b>[적용]</b>을 눌러야 저장됩니다.</p>
-
-      <!-- 매칭 · 펀드 요약 -->
-      <div class="frow" style="margin-top:72px">
-        <div class="ftext">
-          <span class="ftag">매칭 · 펀드 요약</span>
-          <h3>지금 담을 펀드를<br>한눈에 요약합니다</h3>
-          <p>남은 6,637개 펀드 중 우리 단계·분야·지역에 맞는 것만 추려, 지금 담을 펀드와 서둘러야 할 펀드를 함께 보여줍니다.</p>
-          <ul class="flist">
-            <li>지금 투자 가능 2,738개 · 딱 맞는 펀드 273개</li>
-            <li>우리에게 맞는 펀드 TOP 5 자동 선별</li>
-            <li>서둘러야 할 펀드 — 시정명령·경고·투자 공백 포착</li>
-            <li>새로 결성된 펀드 — 초반에 먼저 담기</li>
-          </ul>
-        </div>
-        <div style="display:flex;justify-content:center">
-          <div class="appui">
-            <div class="appui-bar"><span class="dots"><i></i><i></i><i></i></span>매칭 · 펀드 요약</div>
-            <div class="appui-body">
-              <div class="lrow"><div><div class="nm">지금 투자 가능</div><div class="sub">남은 여력 기준</div></div><span class="amt">2,738개</span></div>
-              <div class="lrow"><div><div class="nm">딱 맞는 펀드</div><div class="sub">단계·분야·지역 ✓</div></div><span class="amt">273개</span></div>
-              <div class="lrow"><div><div class="nm">서울 의무 펀드</div><div class="sub">지역 의무 투자</div></div><span class="amt">28개</span></div>
-              <div class="lrow"><div><div class="nm">투자기간 곧 끝</div><div class="sub">12개월 이하 · 서두를 것</div></div><span class="amt" style="color:#d97706">395개</span></div>
-            </div>
-            <div class="appui-note">⚠ 서둘러야 할 펀드 — 한결인베스트먼트 · 투자의무 비율 42% / 기준 60% (시정명령 2026-10-05)</div>
+        <h2 class="rt-h rt-in">어렵고 복잡한 투자유치,<br>우리 회사 투자담당자가 함께합니다</h2>
+        <div class="rt-show rt-in">
+          <div class="rt-stage">
+            <img class="on" src="image/route-report.png" alt="루트에게 이번 분기 투자자 보고서를 요청하자 매출·현금·고객사·제출 마감을 담은 보고서 초안을 만든 화면" width="372" height="398">
+            <img src="image/route-round.png" alt="루트에게 다음 라운드 시점을 묻자 런웨이와 신규 펀드 현황으로 시점을 제안한 화면" width="358" height="412" loading="lazy">
+            <img src="image/route-captable.png" alt="루트에게 지분구조를 묻자 완전희석 기준 캡테이블을 정리한 화면" width="360" height="470" loading="lazy">
           </div>
-        </div>
-      </div>
-
-      <!-- 매칭 · 펀드 -->
-      <div class="frow reverse">
-        <div class="ftext">
-          <span class="ftag">매칭 · 펀드</span>
-          <h3>2,760개 펀드를<br>우리 맞춤순으로</h3>
-          <p>공시 데이터 기반 전체 펀드를 단계·분야·지역·여력으로 걸러, 우리 회사와 맞는 순서로 정렬해 바로 '매칭에 담기' 합니다.</p>
-          <ul class="flist">
-            <li>2,760개 펀드 · 지금 투자 가능 2,738개</li>
-            <li>우리 맞춤순 / 활발순 / 투자기간 / 최근 결성순 정렬</li>
-            <li>여력·소진률·주목적·최근 투자까지 한 줄에</li>
-            <li>단계·분야·지역 ✓로 적합도 표시</li>
-          </ul>
-        </div>
-        <div style="display:flex;justify-content:center">
-          <div class="appui">
-            <div class="appui-bar"><span class="dots"><i></i><i></i><i></i></span>매칭 · 펀드 (2,760개)</div>
-            <div class="appui-body">
-              <div class="lrow"><div><div class="nm">스타트업코리아 IBK-스틱테크챔피언펀드</div><div class="sub">Seed·Pre-A · 여력 높음 · 소진 39.9%</div></div><span class="badge2">담기</span></div>
-              <div class="lrow"><div><div class="nm">카카오 코파일럿 펀드</div><div class="sub">Seed~Series A · 여력 높음 · ICT/AI</div></div><span class="badge2">담기</span></div>
-              <div class="lrow"><div><div class="nm">케이비 세컨더리 펀드</div><div class="sub">세컨더리 · 지역 의무 60%</div></div><span class="badge2">담기</span></div>
-              <div class="lrow"><div><div class="nm">IBKVC-FP 2024 펀드</div><div class="sub">반도체/부품 · 여력 보통 · 소진 58.2%</div></div><span class="badge2">담기</span></div>
-            </div>
-            <div class="appui-acts"><span>우리 맞춤순</span><span>최근 투자 활발순</span><span>투자기간 많이 남은 순</span><span>최근 결성순</span></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 매칭 · 티저·IM·콜드메일 -->
-      <div class="frow">
-        <div class="ftext">
-          <span class="ftag">매칭 · 티저·IM·콜드메일</span>
-          <h3>회사 정보로<br>티저·IM·콜드메일을 자동 생성</h3>
-          <p>회사정보와 재료를 바탕으로 AI가 투자자용 티저와 IM(투자 소개서), 콜드메일 초안을 만듭니다. 종이 위 글을 눌러 고치면 그대로 PDF에 반영됩니다.</p>
-          <ul class="flist">
-            <li>티저 · IM · 메일 초안 · 피치덱을 한곳에서</li>
-            <li>회사정보·재료로 자동 생성, 빈칸만 채우면 완성</li>
-            <li>IR 덱(PDF)을 올리면 AI가 읽어 채움</li>
-            <li>PDF로 저장 · 재료 기준으로 다시 만들기</li>
-          </ul>
-        </div>
-        <div style="display:flex;justify-content:center">
-          <div class="appui">
-            <div class="appui-bar"><span class="dots"><i></i><i></i><i></i></span>매칭 · IM 초안</div>
-            <div class="appui-body">
-              <div style="text-align:center;padding:2px 0 12px;border-bottom:1px solid var(--line);margin-bottom:10px">
-                <div style="font-size:10.5px;letter-spacing:.14em;color:var(--brand);font-weight:800">INFORMATION MEMORANDUM</div>
-                <div style="font-size:19px;font-weight:800;margin-top:6px">주식회사 데모랩</div>
-                <div style="font-size:12px;color:var(--muted);margin-top:4px">중소 제조사의 재고·발주를 AI로 예측 · Seed 검토 자료</div>
-              </div>
-              <div class="lrow"><div><div class="nm">업종</div><div class="sub">정보통신업 / 응용 SW 개발·공급</div></div></div>
-              <div class="lrow"><div><div class="nm">인원 · 설립</div><div class="sub">대표 포함 4명 · 2024-03</div></div></div>
-              <div class="lrow"><div><div class="nm">소재지</div><div class="sub">서울 강남구 테헤란로</div></div></div>
-            </div>
-            <div class="appui-acts"><span>재료</span><span>티저</span><span>IM</span><span>메일 초안</span><span>피치덱</span></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 매칭 · 투자자 지도는 VC-ROUTE 핏+타이밍과 연동 -->
-      <div class="frow reverse" style="margin-top:80px">
-        <div class="ftext">
-          <span class="ftag">VC-ROUTE RAISE · AI 심사역 루트</span>
-          <h3>펀드를 찾은 다음,<br>투자까지 함께 걷습니다</h3>
-          <p class="route-tag">우리 회사 편에 선 AI 심사역 — 회사 데이터 안에서만 답합니다.</p>
-          <p>VC-ROUTE가 맞는 펀드를 찾아준다면, RAISE는 그 펀드를 만나러 가는 길을 함께합니다. AI 심사역 루트가 투자자의 눈으로 회사를 보고, 투자 이후에는 대화형 투자 비서가 됩니다.</p>
-          <ul class="flist">
-            <li><b>투자 준비도 진단</b> — 지금 어느 단계의 투자에 맞는지, 무엇을 준비할지</li>
-            <li><b>펀드 우선순위와 투자자 메일 초안</b> — 핏·타이밍 매칭 결과를 바탕으로</li>
-            <li><b>미팅·계약 준비</b> — 투자자 브리핑, 텀싯 조항 해설, 지분 희석 계산</li>
-            <li><b>투자 이후 관리</b> — 투자자 보고서 초안, 계약상 동의 사항 확인, 다음 라운드 알림</li>
-          </ul>
-          <p class="disclaimer">AI 심사역 루트는 AI이며, 투자 결정이나 법률·세무 자문을 대신하지 않습니다. 스톡옵션·지분 관련 판단도 대신하지 않으며, 투자자 연락과 계약은 창업자가 직접 진행합니다.</p>
-          <a href="mailto:venture@vplat.co.kr" class="btn btn-primary" style="margin-top:18px">도입 문의 → venture@vplat.co.kr</a>
-        </div>
-        <div style="display:flex;justify-content:center">
-          <div class="appui">
-            <div class="appui-bar"><span class="dots"><i></i><i></i><i></i></span>AI 심사역 루트</div>
-            <div class="appui-body">
-              <div class="lrow"><div><div class="nm">"우리 지분구조 알려줘"</div><div class="sub">→ 전체 주주 캡테이블 (완전희석 기준) ↓</div></div></div>
-              <div class="lrow"><div><div class="nm">홍길동</div><div class="sub">보통주</div></div><span class="amt">58.2%</span></div>
-              <div class="lrow"><div><div class="nm">김민준</div><div class="sub">보통주</div></div><span class="amt">14.5%</span></div>
-              <div class="lrow"><div><div class="nm">(데모) 한빛벤처스</div><div class="sub">상환전환우선주</div></div><span class="amt">7.3%</span></div>
-              <div class="lrow"><div><div class="nm">스톡옵션</div><div class="sub">부여 (완료 + 예정)</div></div><span class="amt">5.0%</span></div>
-              <div class="lrow"><div><div class="nm">잔여 풀</div><div class="sub">아직 안 준 것</div></div><span class="amt">15.0%</span></div>
-              <div class="lrow"><div><div class="nm">합계 (68,750주)</div><div class="sub">완전희석</div></div><span class="amt">100%</span></div>
-            </div>
-            <div class="appui-note">발행주식 55,000주만 보면 홍길동 72.7% — 여기에 스톡옵션 풀 20.0%를 반영한 완전희석 기준 수치입니다.</div>
-            <div class="appui-acts"><span>투자 보고서</span><span>스톡옵션</span><span>다음 라운드</span><span>지분구조</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  </div><!-- /VC-ROUTE RAISE panel -->
-
-  <!-- ============ MARKETING-ROUTE ============ -->
-  <div class="tab-panel" data-panel="marketing" hidden>
-    <section class="section">
-      <div class="container">
-        <div class="sec-head">
-          <img src="image/mroute-icon.png" alt="MARKETING-ROUTE" class="route-logo">
-          <span class="sec-eyebrow">MARKETING-ROUTE</span>
-          <h2>글 하나로,<br>채널마다의 형태로 한 번에</h2>
-          <p>AI와 대화하며 긴 글을 쓰면, 채널마다의 형태로 바꿔 6개 채널에 한 번에 올립니다.</p>
-        </div>
-        <div style="text-align:center;margin-bottom:48px">
-          <span class="eyebrow" style="color:var(--brand)"><span class="dot"></span>Beta · 콘텐츠 제작 자동화</span>
-        </div>
-
-        <div class="cards cols-3">
-          <div class="card"><div class="ic">1️⃣</div><h3>AI와 대화하며 작성</h3><p>AI와 대화하듯 주고받으며 긴 글 한 편을 완성합니다. 브랜드 톤은 그대로 유지됩니다.</p></div>
-          <div class="card"><div class="ic">2️⃣</div><h3>채널 형식 자동 변환</h3><p>쓴 글을 블로그 글·카드뉴스·인사이트 글 등 채널 형식으로 자동 변환합니다.</p></div>
-          <div class="card"><div class="ic">3️⃣</div><h3>6개 채널 자동 발행</h3><p>변환된 콘텐츠를 6개 채널에 맞춰 한 번에 발행·예약합니다.</p></div>
-        </div>
-
-        <div class="frow" style="margin-top:80px">
-          <div class="ftext">
-            <span class="ftag">Automation Pipeline</span>
-            <h3>글 한 편으로<br>여러 채널을 한 번에</h3>
-            <p>AI와 대화하며 긴 글을 완성하면, 채널 형식으로 자동 변환해 6개 채널에 발행·예약합니다. 반복 작업 없이 콘텐츠를 일관되게 내보냅니다.</p>
-            <ul class="flist">
-              <li>블로그 글 · 카드뉴스 · 인사이트 글로 자동 변환</li>
-              <li>네이버 블로그 · 티스토리 · 워크스페이스 · 인스타 · 페북 · 링크드인</li>
-              <li>대기 → 발행 → 완료 상태 관리</li>
-            </ul>
-          </div>
-          <div style="display:flex;justify-content:center">
-            <div class="mockup" style="max-width:440px;width:100%">
-              <div class="mockup-top"><span class="title">⚡ 콘텐츠 파이프라인</span><span class="live">진행 중</span></div>
-              <div class="match top"><div><div class="name">AI와 대화하며 긴 글 작성</div><div class="meta">완료</div></div><div class="pct">✓</div></div>
-              <div class="match"><div><div class="name">채널 형식 자동 변환</div><div class="meta">진행 중</div></div><div class="pct">⋯</div></div>
-              <div class="match"><div><div class="name">카드뉴스 · 인사이트 글</div><div class="meta">대기</div></div></div>
-              <div class="match"><div><div class="name">6개 채널 발행</div><div class="meta">대기</div></div></div>
+          <div class="rt-menu">
+            <p>말로 물으면 회사 데이터 안에서 답하고,<br>바꾸는 일은 카드로 보여드려요.</p>
+            <div class="rt-tabs" role="tablist" aria-label="루트에게 물어볼 수 있는 것">
+              <button type="button" role="tab" aria-selected="true">투자자 보고서</button>
+              <button type="button" role="tab" aria-selected="false">다음 라운드</button>
+              <button type="button" role="tab" aria-selected="false">지분구조</button>
             </div>
           </div>
-        </div>
-
-        <div class="sec-head" style="margin-top:90px">
-          <span class="sec-eyebrow">Content Modules</span>
-          <h2>채널에 맞는 형태로</h2>
-        </div>
-        <div class="cards cols-3">
-          <div class="card"><div class="ic">📝</div><h3>블로그 글</h3><p>SEO에 맞춘 긴 아티클로 정리합니다.</p></div>
-          <div class="card"><div class="ic">📷</div><h3>카드뉴스</h3><p>인스타·페북용 이미지 카드뉴스로 만듭니다.</p></div>
-          <div class="card"><div class="ic">💬</div><h3>인사이트 글</h3><p>링크드인·워크스페이스용 짧은 인사이트 글로 변환합니다.</p></div>
-        </div>
-
-        <div class="sec-head" style="margin-top:90px;margin-bottom:32px">
-          <span class="sec-eyebrow">Channels</span>
-          <h2>이런 채널에 발행합니다</h2>
-        </div>
-        <div class="chips-row">
-          <span>네이버 블로그</span><span>티스토리</span><span>워크스페이스</span><span>Instagram</span><span>Facebook</span><span>LinkedIn</span>
         </div>
       </div>
     </section>
-  </div><!-- /MARKETING-ROUTE panel -->
+
+    <!-- 3. 카드 3개 -->
+    <section class="rt-sec">
+      <div class="container">
+        <h2 class="rt-h rt-in">투자 준비부터,<br>투자 이후 관리까지</h2>
+        <div class="rt-cards">
+          <article class="rt-card c1 rt-in"><span>준비</span><h3>투자 준비도 진단<br>지금 어느 단계의 투자에 맞는지</h3></article>
+          <article class="rt-card c2 rt-in"><span>매칭 · 협상</span><h3>펀드 우선순위와 메일 초안,<br>텀싯 조항 해설과 지분 희석 계산</h3></article>
+          <article class="rt-card c3 rt-in"><span>관리</span><h3>투자자 보고서 초안,<br>동의 사항 확인과 다음 라운드 알림</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 정보 카드 -->
+    <section class="rt-sec rt-last">
+      <div class="container">
+        <div class="rt-info rt-in">
+          <div class="rt-info-img"><img src="image/route-raise-app.jpg" alt="VCroute 초개인화 화면 오른쪽에 루트 AI 대화창이 열려 있는 모습" width="1060" height="1032" loading="lazy"></div>
+          <div class="rt-info-txt">
+            <p class="rt-info-name">우리 회사 투자담당자, 루트 AI</p>
+            <dl>
+              <div><dt>쓰는 곳</dt><dd>VCroute 초개인화 안에서</dd></div>
+              <div><dt>답하는 범위</dt><dd>우리 회사 데이터 안에서만</dd></div>
+              <div><dt>저장 방식</dt><dd>바꾸는 일은 카드로 보여주고, [적용]을 눌러야 저장</dd></div>
+              <div><dt>도입 문의</dt><dd><a href="mailto:venture@vplat.co.kr">venture@vplat.co.kr</a></dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="rt-note">루트 AI는 AI이며, 투자 결정이나 법률·세무 자문을 대신하지 않습니다. 스톡옵션·지분 관련 판단도 대신하지 않으며, 투자자 연락과 계약은 창업자가 직접 진행합니다.</p>
+      </div>
+    </section>
+  </div>
+  </div><!-- /루트 AI panel -->
 
   </div><!-- /tabgroup -->
-
-  <section class="cta">
-    <div class="container">
-      <div class="cta-inner">
-        <h2>지금 투자 파트너를 만나보세요</h2>        <a href="https://www.vcroute.com" target="_blank" rel="noopener" class="btn">VCroute 시작하기 →</a>
-      </div>
-    </div>
-  </section>
 </div>
 
 <!-- ==================================================== ABOUT ==================================================== -->
 <div class="page" id="about" hidden>
-  <section class="subhero">
-    <div class="container">
-      <span class="eyebrow"><span class="dot"></span>About Us</span>
-      <h1>혁신 성장을 돕는<br><span class="accent">최고의 파트너, 벤처플랫폼</span></h1>
-      <p>우리는 스타트업과 전문 투자자가 서로를 더 빠르게 발견하도록 돕습니다. 그 결과가 투자 매칭 플랫폼, VCroute입니다.</p>
+  <div class="container svc-top">
+    <div class="svc-head">
+      <div>
+        <p class="svc-label">About Us</p>
+        <h1 class="svc-h">혁신 성장을 돕는<br>최고의 파트너, 벤처플랫폼</h1>
+      </div>
+      <p class="svc-desc">우리는 스타트업과 전문 투자자가 서로를 더 빠르게 발견하도록 돕습니다.<br>그 결과가 투자 매칭 플랫폼, VCroute입니다.</p>
     </div>
-  </section>
+  </div>
 
   <section class="section" style="padding-top:48px">
     <div class="container">
@@ -572,7 +529,7 @@
       <div class="sec-head" style="margin-bottom:44px">
         <span class="sec-eyebrow">포인트 ①</span>
         <h2>펀드 중심 데이터로,<br>핏과 타이밍이 맞는 단 하나의 펀드를 연결합니다</h2>
-        <p>VC-ROUTE의 차별점은 세 가지입니다.</p>
+        <p>VCroute의 차별점은 세 가지입니다.</p>
       </div>
 
       <div class="cards cols-3">
@@ -589,7 +546,7 @@
         <div class="card">
           <span class="pt-num">3</span>
           <h3>비어 있던 '매칭'에서 시작</h3>
-          <p>준비는 넘치고 협상·투자는 투자자의 몫이지만, 그 사이 <b>'핏·타이밍 매칭'</b>은 비어 있었습니다. VC-ROUTE는 그 빈칸을 채우는 데서 시작해, RAISE로 투자유치 전 과정까지 잇습니다.</p>
+          <p>준비는 넘치고 협상·투자는 투자자의 몫이지만, 그 사이 <b>'핏·타이밍 매칭'</b>은 비어 있었습니다. VCroute는 그 빈칸을 채우는 데서 시작해, 초개인화로 투자유치 전 과정까지 잇습니다.</p>
         </div>
       </div>
 
@@ -597,44 +554,44 @@
       <div class="sec-head" style="margin-top:96px;margin-bottom:44px">
         <span class="sec-eyebrow">포인트 ②</span>
         <h2>매칭에서 시작해,<br>투자유치의 길 전체로</h2>
-        <p>무료 매칭에서 출발해, 준비·협상·투자 이후까지 RAISE가 함께합니다</p>
+        <p>무료 매칭에서 출발해, 준비·협상·투자 이후까지 VCroute 초개인화가 함께합니다</p>
       </div>
       <div class="journey">
         <div class="jstep">
           <h4>1. 투자 준비</h4>
           <p>IR·사업계획 준비</p>
-          <span class="jtag orange">VC-ROUTE RAISE</span>
+          <span class="jtag orange">VCroute 초개인화</span>
         </div>
         <span class="jarrow">→</span>
         <div class="jstep active">
           <span class="jbadge">무료 · 시작점</span>
           <h4>2. 매칭</h4>
           <p>핏·타이밍 맞는<br>펀드 매칭</p>
-          <span class="jtag blue">VC-ROUTE</span>
+          <span class="jtag blue">VCroute</span>
         </div>
         <span class="jarrow">→</span>
         <div class="jstep">
           <h4>3. 미팅·협상</h4>
           <p>투자자 미팅,<br>계약 검토</p>
-          <span class="jtag orange">VC-ROUTE RAISE</span>
+          <span class="jtag orange">VCroute 초개인화</span>
         </div>
         <span class="jarrow">→</span>
         <div class="jstep">
           <h4>4. 투자 이후</h4>
           <p>투자자 보고,<br>후속 관리</p>
-          <span class="jtag orange">VC-ROUTE RAISE</span>
+          <span class="jtag orange">VCroute 초개인화</span>
         </div>
       </div>
       <div class="jnote">
         <h4>무료 매칭에서 시작, 투자유치 전 과정으로</h4>
-        <p>VC-ROUTE(무료)가 길을 열고, RAISE가 끝까지 함께</p>
+        <p>VCroute(무료)가 길을 열고, VCroute 초개인화가 끝까지 함께</p>
       </div>
-      <p class="diag-cap">VC-ROUTE는 아무도 풀지 않던 '핏·타이밍' 매칭으로 시작했습니다. RAISE는 그 데이터를 바탕으로, 창업자가 혼자 걷던 준비·협상·투자 이후의 길에 AI 심사역 루트를 붙입니다. <b>판단과 결정은 언제나 창업자와 투자자의 몫</b>입니다.</p>
+      <p class="diag-cap">VCroute는 아무도 풀지 않던 '핏·타이밍' 매칭으로 시작했습니다. VCroute 초개인화는 그 데이터를 바탕으로, 창업자가 혼자 걷던 준비·협상·투자 이후의 길에 우리 회사 투자담당자 루트 AI를 붙입니다. <b>판단과 결정은 언제나 창업자와 투자자의 몫</b>입니다.</p>
 
       <!-- 포인트 ③: 정보의 벽 -->
       <div class="sec-head" style="margin-top:96px;margin-bottom:44px">
         <span class="sec-eyebrow">포인트 ③</span>
-        <h2>창업자에겐 보이지 않는<br>'정보의 벽'을 VC-ROUTE가 꿰뚫습니다</h2>
+        <h2>창업자에겐 보이지 않는<br>'정보의 벽'을 VCroute가 꿰뚫습니다</h2>
       </div>
       <div class="walldiag">
         <div class="wd-panel problem">
@@ -651,9 +608,9 @@
           </div>
         </div>
         <div class="wd-panel solution">
-          <span class="wd-label blue">해결 · VC-ROUTE</span>
+          <span class="wd-label blue">해결 · VCroute</span>
           <div class="wd-flow">
-            <div class="wd-actor blue"><span class="ava">🔍</span>VC-ROUTE</div>
+            <div class="wd-actor blue"><span class="ava">🔍</span>VCroute</div>
             <div class="wd-funds">
               <div class="wd-fund dim">펀드 A · 핏 맞음<span>여력없음</span></div>
               <div class="wd-fund pick">펀드 B · 핏 맞음<span>여력있음</span></div>
@@ -664,24 +621,26 @@
           </div>
         </div>
       </div>
-      <p class="diag-cap">핏은 고정값이 아니다 — VC-ROUTE는 '단계·섹터(핏)'와 '지금 써야 하는 때(타이밍)'를 <b>동시에</b> 본다</p>
+      <p class="diag-cap">핏은 고정값이 아니다 — VCroute는 '단계·섹터(핏)'와 '지금 써야 하는 때(타이밍)'를 <b>동시에</b> 본다</p>
     </div>
   </section>
 </div>
 
 <!-- ==================================================== NEWS ==================================================== -->
 <div class="page" id="news" hidden>
-  <section class="subhero">
-    <div class="container">
-      <span class="eyebrow"><span class="dot"></span>News</span>
-      <h1>벤처플랫폼의 <span class="accent">최신 소식</span></h1>
-      <p>VCroute와 주식회사 벤처플랫폼의 새로운 소식과 보도자료를 만나보세요.</p>
+  <div class="container svc-top">
+    <div class="svc-head">
+      <div>
+        <p class="svc-label">News</p>
+        <h1 class="svc-h">벤처플랫폼의 최신 소식</h1>
+      </div>
+      <p class="svc-desc">VCroute와 주식회사 벤처플랫폼의 새로운 소식과 보도자료를 만나보세요.</p>
     </div>
-  </section>
+  </div>
 
   <section class="section">
     <div class="container tabgroup">
-      <div class="tabs">
+      <div class="tabs page-tabs">
         <button class="tab-btn active" data-tab="press">언론보도</button>
         <button class="tab-btn" data-tab="cert">특허 · 인증</button>
         <button class="tab-btn" data-tab="agreement">협약</button>
@@ -1027,13 +986,15 @@
 
 <!-- ==================================================== CONTACT ==================================================== -->
 <div class="page" id="contact" hidden>
-  <section class="subhero">
-    <div class="container">
-      <span class="eyebrow"><span class="dot"></span>Contact</span>
-      <h1>궁금한 점이 있으신가요?</h1>
-      <p>비즈니스 파트너십, 서비스 도입, 제휴 문의를 기다립니다. 편하게 남겨주시면 빠르게 답변드리겠습니다.</p>
+  <div class="container svc-top">
+    <div class="svc-head">
+      <div>
+        <p class="svc-label">Contact</p>
+        <h1 class="svc-h">궁금한 점이 있으신가요?</h1>
+      </div>
+      <p class="svc-desc">비즈니스 파트너십, 서비스 도입, 제휴 문의를 기다립니다.<br>편하게 남겨주시면 빠르게 답변드리겠습니다.</p>
     </div>
-  </section>
+  </div>
 
   <section class="section">
     <div class="container">
@@ -1056,8 +1017,8 @@
           <a class="social-btn" href="https://www.instagram.com/vc_route/" target="_blank" rel="noopener" title="인스타그램" aria-label="Instagram">
             <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".45" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#ig)"/><rect x="11" y="11" width="18" height="18" rx="5.5" fill="none" stroke="#fff" stroke-width="2.3"/><circle cx="20" cy="20" r="4.6" fill="none" stroke="#fff" stroke-width="2.3"/><circle cx="25.6" cy="14.4" r="1.5" fill="#fff"/></svg>
           </a>
-          <a class="social-btn" href="https://www.facebook.com/profile.php?id=61590180470564" target="_blank" rel="noopener" title="페이스북" aria-label="Facebook">
-            <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="11" fill="#1877F2"/><path fill="#fff" d="M23.1 31V21.2h3.3l.5-3.9h-3.8v-2.4c0-1.1.3-1.9 1.9-1.9h2V9.5c-.4-.1-1.6-.2-3-.2-3 0-5 1.8-5 5.1v2.9h-3.3v3.9h3.3V31z"/></svg>
+          <a class="social-btn" href="https://www.threads.com/@vc_route" target="_blank" rel="noopener" title="스레드" aria-label="Threads">
+            <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="11" fill="#000"/><path fill="#fff" transform="translate(10.5 10) scale(.833)" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
           </a>
           <a class="social-btn" href="https://www.linkedin.com/showcase/117794072/" target="_blank" rel="noopener" title="링크드인" aria-label="LinkedIn">
             <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="11" fill="#0A66C2"/><path fill="#fff" d="M15.2 16.8h-3.3V29h3.3zM13.5 11.2a1.9 1.9 0 100 3.9 1.9 1.9 0 000-3.9zM29 29h-3.3v-6.4c0-1.6-.6-2.6-2-2.6-1.1 0-1.7.7-2 1.5-.1.2-.1.6-.1.9V29h-3.3s.04-11.1 0-12.2h3.3v1.7c.4-.7 1.2-1.7 3-1.7 2.2 0 3.7 1.4 3.7 4.5z"/></svg>
@@ -1082,8 +1043,8 @@
       <a class="social-btn" href="https://www.instagram.com/vc_route/" target="_blank" rel="noopener" title="인스타그램" aria-label="Instagram">
         <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="igf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".45" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#igf)"/><rect x="11" y="11" width="18" height="18" rx="5.5" fill="none" stroke="#fff" stroke-width="2.3"/><circle cx="20" cy="20" r="4.6" fill="none" stroke="#fff" stroke-width="2.3"/><circle cx="25.6" cy="14.4" r="1.5" fill="#fff"/></svg>
       </a>
-      <a class="social-btn" href="https://www.facebook.com/profile.php?id=61590180470564" target="_blank" rel="noopener" title="페이스북" aria-label="Facebook">
-        <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="11" fill="#1877F2"/><path fill="#fff" d="M23.1 31V21.2h3.3l.5-3.9h-3.8v-2.4c0-1.1.3-1.9 1.9-1.9h2V9.5c-.4-.1-1.6-.2-3-.2-3 0-5 1.8-5 5.1v2.9h-3.3v3.9h3.3V31z"/></svg>
+      <a class="social-btn" href="https://www.threads.com/@vc_route" target="_blank" rel="noopener" title="스레드" aria-label="Threads">
+        <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="11" fill="#000"/><path fill="#fff" transform="translate(10.5 10) scale(.833)" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
       </a>
       <a class="social-btn" href="https://www.linkedin.com/showcase/117794072/" target="_blank" rel="noopener" title="링크드인" aria-label="LinkedIn">
         <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="11" fill="#0A66C2"/><path fill="#fff" d="M15.2 16.8h-3.3V29h3.3zM13.5 11.2a1.9 1.9 0 100 3.9 1.9 1.9 0 000-3.9zM29 29h-3.3v-6.4c0-1.6-.6-2.6-2-2.6-1.1 0-1.7.7-2 1.5-.1.2-.1.6-.1.9V29h-3.3s.04-11.1 0-12.2h3.3v1.7c.4-.7 1.2-1.7 3-1.7 2.2 0 3.7 1.4 3.7 4.5z"/></svg>
@@ -1102,6 +1063,8 @@
 <script src="intro.js"></script>
 <script src="tri.js"></script>
 <script src="deck.js"></script>
+<script src="route.js"></script>
+<script src="vc.js"></script>
 <script>
 /* ===== 페이지 라우팅 (단일 파일, 페이지 분리) ===== */
 var PAGES = ['home','service','about','news','contact'];
@@ -1163,6 +1126,10 @@ document.querySelectorAll('.tab-btn').forEach(function(btn){
     var tab=btn.getAttribute('data-tab');
     group.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.toggle('active', b===btn); });
     group.querySelectorAll('.tab-panel').forEach(function(p){ p.hidden = (p.getAttribute('data-panel')!==tab); });
+    // 아래로 내려와서 탭을 바꿨다면, 새 탭을 처음부터 보도록 탭 버튼 위치로 올림
+    var bar=btn.closest('.tabs')||btn, hh=(document.querySelector('header')||{}).offsetHeight||0;
+    var top=bar.getBoundingClientRect().top+window.pageYOffset-hh-16;
+    if(window.pageYOffset>top) window.scrollTo({top:top,behavior:'instant'});
   });
 });
 

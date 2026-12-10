@@ -281,7 +281,7 @@ header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.82);
 .partner-item:hover img{filter:grayscale(0);opacity:1}
 
 /* ===== News ===== */
-.news-list{display:flex;flex-direction:column;gap:26px;max-width:960px;margin:0 auto}
+.news-list{display:flex;flex-direction:column;gap:26px;max-width:none;margin:0}
 .news-item{display:flex;gap:34px;padding:28px;background:#fff;border:1px solid var(--line);
   border-radius:var(--radius);transition:.28s;align-items:center}
 .news-item:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
@@ -450,3 +450,16 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:56px 0 40
 .foot-info span:last-child{border-right:none}
 .copyright{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
 @media(max-width:600px){.foot-info span{display:block;border-right:none;padding:0}}
+
+
+/* ===== Service 상단 (토스 소개 형식: 작은 라벨 + 큰 두 줄 제목 | 오른쪽 설명 두 줄) ===== */
+.svc-top{padding-top:clamp(56px,7vw,96px)}
+.svc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;word-break:keep-all}
+.svc-label{margin-bottom:18px;font-size:clamp(1rem,1.3vw,1.2rem);font-weight:700;color:var(--muted)}
+.svc-h{font-size:clamp(1.75rem,2.85vw,2.6rem);font-weight:800;line-height:1.35;letter-spacing:-.04em;color:var(--ink)}
+.svc-desc{padding-bottom:.45em;font-size:clamp(.95rem,1.1vw,1.05rem);line-height:1.75;color:var(--ink-2)}
+.svc-tabs{justify-content:flex-start;margin:clamp(36px,4vw,56px) 0 0}
+@media(max-width:760px){.svc-h{font-size:1.45rem}}
+/* News 탭도 Service처럼 왼쪽 정렬 */
+.page-tabs{justify-content:flex-start}
+#news .svc-top+.section{padding-top:clamp(36px,4vw,56px)}   /* 상단 제목과 탭 사이를 Service와 비슷하게 */

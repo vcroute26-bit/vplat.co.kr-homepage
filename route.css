@@ -1,0 +1,99 @@
+/* ===== Service · 루트 AI 탭 (route.js) =====
+   카카오뱅크 회사소개 구성 참고: 1 심볼 첫 화면 → 2 큰 화면 + 메뉴 카드 → 3 카드 3개 → 5 정보 카드 */
+.rt{word-break:keep-all}
+
+/* 1. 첫 화면 — 스크롤하는 동안 화면에 고정된 채로 진행 (route.js)
+   "VCroute 루트 AI ✦" → 글자가 빠지고 심볼만 가운데로 커짐 → 심볼이 색 번짐으로 녹음 → "…우리 회사의 투자담당자입니다" */
+.rt-hero{position:relative;height:300vh}
+.rt-hero-stage{position:sticky;top:73px;display:flex;align-items:center;justify-content:center;
+  height:calc(100vh - 73px);height:calc(100svh - 73px);overflow:hidden;background:#fff}
+.rt-glow{position:absolute;left:50%;top:50%;width:min(760px,110vw);height:min(760px,110vw);
+  transform:translate(-50%,-50%) scale(var(--k,1));opacity:var(--o,0);pointer-events:none}
+.rt-glow i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.8;animation:rtDrift 9s ease-in-out infinite alternate}
+.rt-glow i:nth-child(1){left:12%;top:16%;width:54%;height:54%;background:#93c5fd}
+.rt-glow i:nth-child(2){right:10%;top:28%;width:46%;height:46%;background:#a5f3fc;animation-delay:-3s}
+.rt-glow i:nth-child(3){left:28%;bottom:8%;width:48%;height:48%;background:#bfdbfe;animation-delay:-6s}
+@keyframes rtDrift{from{transform:translate(0,0)}to{transform:translate(6%,-5%)}}
+.rt-word{position:relative;display:flex;align-items:center;gap:.22em;margin:0;
+  font-size:clamp(40px,6.2vw,88px);font-weight:800;line-height:1;letter-spacing:-.045em;color:var(--ink);white-space:nowrap}
+.rt-word b{font-weight:800}
+.rt-mark{flex:none;width:.86em;height:.86em;transform-origin:50% 50%}
+.rt-msg{position:absolute;left:0;right:0;top:50%;margin:0;padding:0 24px;text-align:center;
+  font-size:clamp(28px,4.2vw,58px);font-weight:800;line-height:1.3;letter-spacing:-.04em;color:var(--ink);
+  opacity:0;transform:translateY(-50%)}
+.rt-msg span{display:block}
+.rt-msg em{font-style:normal;color:var(--brand)}
+.rt-down{position:absolute;left:50%;bottom:28px;width:10px;height:10px;margin-left:-5px;
+  border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg)}
+
+/* 움직임 줄이기·JS 없음: 고정 없이 마지막 문구만 */
+.rt:not(.js) .rt-hero,.rt.static .rt-hero{height:auto}
+.rt:not(.js) .rt-hero-stage,.rt.static .rt-hero-stage{position:relative;top:0;height:70vh;min-height:420px}
+.rt:not(.js) .rt-word,.rt.static .rt-word{display:none}
+.rt:not(.js) .rt-msg,.rt.static .rt-msg{opacity:1}
+.rt:not(.js) .rt-glow,.rt.static .rt-glow{opacity:.55}
+
+/* 공통 */
+.rt-sec{padding:clamp(72px,9vw,128px) 0 0}
+.rt-last{padding-bottom:clamp(72px,9vw,128px)}
+.rt-h{margin-bottom:clamp(28px,3vw,44px);font-size:clamp(1.6rem,2.5vw,2.3rem);font-weight:800;line-height:1.35;
+  letter-spacing:-.04em;color:var(--ink)}
+
+/* 2. 큰 화면 + 메뉴 카드 */
+.rt-show{display:grid;grid-template-columns:2.1fr 1fr;gap:18px;height:clamp(440px,44vw,600px)}
+.rt-stage{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(135deg,#eff6ff 0%,#dbeafe 55%,#e0f2fe 100%)}
+.rt-stage img{position:absolute;left:50%;top:50%;width:auto;max-width:72%;max-height:84%;border-radius:18px;
+  opacity:0;transform:translate(-50%,-46%);transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.rt-stage img.on{opacity:1;transform:translate(-50%,-50%)}
+.rt-menu{display:flex;flex-direction:column;justify-content:space-between;padding:32px 30px;border-radius:28px;background:#f5f6f8}
+.rt-menu p{font-size:14.5px;line-height:1.65;color:var(--muted)}
+.rt-tabs{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.rt-tabs button{position:relative;padding:4px 0 4px 0;border:0;background:none;cursor:pointer;
+  font:inherit;font-size:clamp(1.05rem,1.4vw,1.25rem);font-weight:700;letter-spacing:-.03em;color:#a3acb9;
+  transition:color .25s ease,padding .25s ease}
+.rt-tabs button:hover{color:var(--ink-2)}
+.rt-tabs button[aria-selected="true"]{padding-left:26px;color:var(--ink)}
+.rt-tabs button[aria-selected="true"]::before{content:"→";position:absolute;left:0;top:4px}
+.rt-tabs button:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:4px}
+
+/* 3. 카드 3개 */
+.rt-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rt-card{display:flex;flex-direction:column;justify-content:flex-end;height:clamp(240px,23vw,320px);padding:26px 24px;border-radius:24px}
+.rt-card span{margin-bottom:8px;font-size:13px;font-weight:700;color:var(--ink-2)}
+.rt-card h3{font-size:clamp(.98rem,1.2vw,1.1rem);font-weight:800;line-height:1.5;letter-spacing:-.03em;color:var(--ink)}
+.rt-card.c1{background:linear-gradient(160deg,#e0f2fe 0%,#bae6fd 45%,#f0f9ff 100%)}
+.rt-card.c2{background:linear-gradient(160deg,#dbeafe 0%,#93c5fd 50%,#eff6ff 100%)}
+.rt-card.c3{background:linear-gradient(160deg,#ecfeff 0%,#a5f3fc 50%,#f0fdfa 100%)}
+
+/* 5. 정보 카드 */
+.rt-info{display:grid;grid-template-columns:1.55fr 1fr;overflow:hidden;border-radius:28px;background:#f5f6f8}
+.rt-info-img{min-height:clamp(320px,32vw,440px);background:#0f1218}
+.rt-info-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:right top}
+.rt-info-txt{padding:clamp(28px,3vw,44px)}
+.rt-info-name{margin-bottom:28px;font-size:1.3rem;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.rt-info dl{display:flex;flex-direction:column;gap:18px;margin:0}
+.rt-info dt{font-size:13px;font-weight:600;color:var(--muted)}
+.rt-info dd{margin:3px 0 0;font-size:15px;font-weight:600;line-height:1.55;color:var(--ink)}
+.rt-info dd a{color:var(--brand)}
+.rt-note{margin-top:18px;font-size:13px;line-height:1.65;color:var(--faint)}
+
+/* 화면에 들어오면 아래에서 떠오름 (JS가 있을 때만) */
+.rt.js .rt-in{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.rt.js .rt-in.vis{opacity:1;transform:none}
+.rt.js .rt-cards .c2{transition-delay:.08s}
+.rt.js .rt-cards .c3{transition-delay:.16s}
+
+@media(max-width:860px){
+  .rt-show{grid-template-columns:1fr;height:auto}
+  .rt-stage{height:440px}
+  .rt-menu{gap:28px}
+  .rt-cards{grid-template-columns:1fr}
+  .rt-card{height:200px}
+  .rt-info{grid-template-columns:1fr}
+  .rt-info-img{min-height:260px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .rt-glow i{animation:none}
+  .rt-stage img,.rt.js .rt-in{transition:none}
+}
