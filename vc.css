@@ -186,11 +186,29 @@
 @media(max-width:560px){.vx-pair{height:480px}.vx-pair-img{width:64%}.vx-pair-card{width:78%}}
 
 /* 3번: 진단 흐름 아래 실제 분석 화면 */
-.vx-show-dg{margin-top:18px;grid-template-columns:1fr minmax(220px,260px);height:clamp(480px,46vw,640px)}
+/* --vx-stage-h: 칸 높이. 창 안 이미지의 높이 상한을 계산하는 데 쓰므로 높이를 바꾸는 곳마다 같이 바꾼다 */
+.vx-show-dg{--vx-stage-h:clamp(480px,46vw,640px);margin-top:18px;grid-template-columns:1fr minmax(220px,260px);height:var(--vx-stage-h)}
 .vx-soft .vx-menu{background:#fff}
 .vx-show-dg .vx-pane{padding:24px}
-.vx-show-dg .vx-pane img{max-width:100%;max-height:100%;border-radius:12px}
-@media(max-width:860px){.vx-show-dg{grid-template-columns:1fr;height:auto}.vx-show-dg .vx-stage{height:380px}}
+/* 화면이 배경에 그냥 얹힌 캡처처럼 보이던 것 — 브라우저 창에 담고 그림자로 띄운다.
+   이미지마다 크기가 달라 의사요소로는 바를 맞출 수 없어 래퍼(.vx-win)로 감쌌다.
+   흰 테두리 6px은 어두운 화면이 파란 배경에 직접 닿지 않게 하는 베젤 역할 */
+.vx-show-dg .vx-win{display:flex;flex-direction:column;min-height:0;max-width:100%;max-height:100%;
+  background:#fff;border:6px solid #fff;border-radius:18px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(15,23,42,.06),0 2px 6px rgba(15,23,42,.06),
+             0 14px 28px -10px rgba(15,23,42,.20),0 36px 64px -20px rgba(15,23,42,.22)}
+/* 높이 상한을 직접 계산해 준다(= 칸 높이 − 칸 안쪽 여백 24×2 − 상단 바 30).
+   이러면 이미지가 비율을 지키며 줄고 창도 내용에 딱 맞게 줄어든다.
+   (flex로 줄이면 이미지 요소 폭이 그대로라 세로로 긴 그림에서 좌우 흰 여백이 생긴다) */
+.vx-show-dg .vx-win img{display:block;flex:none;width:auto;height:auto;max-width:100%;
+  max-height:calc(var(--vx-stage-h) - 78px);border-radius:0}
+/* 창 상단 바: 왼쪽 신호등 3개(점 하나 + box-shadow 2개)와 가운데 주소 자리 */
+.vx-win-bar{position:relative;flex:none;display:flex;align-items:center;justify-content:center;
+  height:30px;background:#f8fafc;border-bottom:1px solid rgba(15,23,42,.07)}
+.vx-win-bar::before{content:"";position:absolute;left:12px;width:9px;height:9px;border-radius:50%;
+  background:#ff5f57;box-shadow:15px 0 0 #febc2e,30px 0 0 #28c840}
+.vx-win-bar::after{content:"";width:min(240px,42%);height:13px;border-radius:7px;background:#e8edf4}
+@media(max-width:860px){.vx-show-dg{--vx-stage-h:380px;grid-template-columns:1fr;height:auto}.vx-show-dg .vx-stage{height:var(--vx-stage-h)}}
 
 /* 4번: 메뉴마다 바뀌는 설명 */
 .vx-caps{position:relative}
@@ -205,7 +223,11 @@
 
 /* 5번: 받는 메일은 긴 메일이 천천히 위로 스크롤되며 보임 */
 .vx-mailpane{padding:24px 0}
-.vx-mailframe{height:100%;width:min(460px,86%);overflow:hidden;border-radius:14px;background:#fff;border:1px solid var(--line);container-type:size}
+/* 메일 프레임도 같은 카드 처리로 맞춤 (테두리가 8px이 되면 안쪽 높이가 16px 줄지만,
+   스크롤 애니메이션은 content box 기준인 100cqh를 쓰므로 그대로 맞는다) */
+.vx-mailframe{height:100%;width:min(460px,86%);overflow:hidden;border-radius:20px;background:#fff;border:8px solid #fff;container-type:size;
+  box-shadow:0 0 0 1px rgba(15,23,42,.06),0 2px 6px rgba(15,23,42,.06),
+             0 14px 28px -10px rgba(15,23,42,.20),0 36px 64px -20px rgba(15,23,42,.22)}
 .vx-show-dg .vx-mailframe img{display:block;width:100%;height:auto;max-width:none;max-height:none;border-radius:0}
 .vx-mailpane.on .vx-mailframe img{animation:vxMail 9s ease-in-out .6s infinite alternate}
 @keyframes vxMail{0%,12%{transform:translateY(0)}88%,100%{transform:translateY(calc(-100% + 100cqh))}}
@@ -233,9 +255,18 @@
 .vcd.static .vcd-body{opacity:1}
 /* 휴대폰: 가로로 긴 실제 화면이 작게 떠 보이던 것 — 칸 높이를 화면에 맞춰 줄이고 여백 축소 */
 @media(max-width:560px){
-  .vx-show-dg .vx-stage{height:250px}
+  .vx-show-dg{--vx-stage-h:250px}
+  .vx-show-dg .vx-stage{height:var(--vx-stage-h)}
   .vx-show-dg .vx-pane{padding:12px}
+  /* 여백 12×2 + 바 22 */
+  .vx-show-dg .vx-win img{max-height:calc(var(--vx-stage-h) - 46px)}
   .vx-show-dg .vx-mailpane{padding:12px 0}
   .vx-menu{padding:24px 22px}
   .vx-tabs button{font-size:1.05rem}
+  /* 좁은 칸에서 테두리와 상단 바가 화면을 너무 먹는다 — 같이 줄임 */
+  .vx-show-dg .vx-win,.vx-mailframe{border-width:4px;border-radius:13px;
+    box-shadow:0 0 0 1px rgba(15,23,42,.06),0 2px 6px rgba(15,23,42,.06),0 10px 20px -8px rgba(15,23,42,.18)}
+  .vx-win-bar{height:22px}
+  .vx-win-bar::before{left:9px;width:7px;height:7px;box-shadow:11px 0 0 #febc2e,22px 0 0 #28c840}
+  .vx-win-bar::after{height:10px}
 }
