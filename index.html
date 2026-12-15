@@ -320,13 +320,159 @@
       </div>
 
       <!-- 분석 화면 (실제 VCroute 화면 · 데모 회사) -->
-      <div class="vx-show vx-show-dg vx-in">
-        <div class="vx-stage">
-          <div class="vx-pane on"><div class="vx-win"><span class="vx-win-bar"></span><img src="image/dg-company.jpg" alt="회사정보 화면: 상호·대표·설립일·업종 등 기본 정보와 지식재산, 인증 목록" width="700" height="860" loading="lazy"></div></div>
-          <div class="vx-pane"><div class="vx-win"><span class="vx-win-bar"></span><img src="image/dg-captable.jpg" alt="주주지분 화면: 발행주식·자본금·최대주주와 지분 구조 도넛 차트, 주주명부" width="1400" height="680" loading="lazy"></div></div>
-          <div class="vx-pane"><div class="vx-win"><span class="vx-win-bar"></span><img src="image/dg-finance.jpg" alt="재무 화면: 매출·당기순손익·런웨이·차입금과 연도별 재무표" width="1400" height="720" loading="lazy"></div></div>
-          <div class="vx-pane"><div class="vx-win"><span class="vx-win-bar"></span><img src="image/dg-tech.jpg" alt="인증·특허 화면: 인증·특허·MOU 건수와 만료·갱신 타임라인, 인증 목록" width="1400" height="820" loading="lazy"></div></div>
-          <div class="vx-pane"><div class="vx-win"><span class="vx-win-bar"></span><img src="image/dg-result.jpg" alt="진단 화면: 투자 준비도 19/25점과 팀·시장·제품·트랙션·재무 다섯 칸 점수, 적정 단계·규모·밸류" width="1400" height="585" loading="lazy"></div></div>
+      <div class="vx-show vx-show-dg vx-show-app vx-in">
+        <!-- 앱 프레임 목업 (HTML/CSS). 스크린샷 대신 글자로 그려 가볍고 선명하다.
+             .vx-pane 5개를 프레임 안으로 옮겼을 뿐이라 vc.js의 탭 전환은 그대로 동작한다.
+             장식이므로 aria-hidden — 내용 전달은 왼쪽 제목·본문과 오른쪽 메뉴가 담당 -->
+        <div class="vx-stage vx-stage-app">
+          <div class="vx-win vx-win-app" aria-hidden="true">
+            <span class="vx-win-bar vx-win-bar-url"><em>vcroute.com</em></span>
+            <div class="vx-app">
+              <aside class="vx-app-side">
+                <p class="vx-app-logo">VCroute</p>
+                <ul class="vx-app-nav">
+                  <li>대시보드</li>
+                  <li class="on">기업 진단</li>
+                  <li>펀드 추천</li>
+                  <li>투자자</li>
+                  <li>콜드메일</li>
+                  <li>루트 AI</li>
+                </ul>
+              </aside>
+              <div class="vx-app-main">
+                <div class="vx-app-head">
+                  <p class="vx-app-title">기업 진단</p>
+                  <span class="vx-app-demo">데모 회사</span>
+                </div>
+                <div class="vx-app-body">
+
+                  <div class="vx-pane on">
+                    <div class="vx-ap-tabs"><span class="on">회사정보</span><span>캡테이블</span><span>재무정보</span><span>기술력</span><span>진단 결과</span></div>
+                    <div class="vx-ap-2">
+                      <div class="vx-ap-card">
+                        <p class="vx-ap-ct">기본 정보</p>
+                        <dl class="vx-ap-kv">
+                          <dt>상호</dt><dd>주식회사 데모앱</dd>
+                          <dt>대표</dt><dd>홍길동</dd>
+                          <dt>설립</dt><dd>2024-03-04</dd>
+                          <dt>업종</dt><dd>정보통신업 · 응용 소프트웨어</dd>
+                          <dt>자본금</dt><dd>5,500만원</dd>
+                          <dt>사업자번호</dt><dd>000-00-00000</dd>
+                          <dt>본점</dt><dd>경상북도 구미시 산호대로 000</dd>
+                          <dt>임직원</dt><dd>9명 (2025-12 기준)</dd>
+                        </dl>
+                        <p class="vx-ap-src">근거 문서 · <b>법인 등기사항전부증명서</b></p>
+                      </div>
+                      <div class="vx-ap-card">
+                        <p class="vx-ap-ct">지식재산 · 인증</p>
+                        <ul class="vx-ap-rows">
+                          <li><span class="vx-ap-chip ok">특허 등록</span><b>10-0000000</b><i>2026-05-20</i></li>
+                          <li><span class="vx-ap-chip">상표 출원</span><b>40-0000000</b><i>2025-07-14</i></li>
+                          <li><span class="vx-ap-chip ok">기업부설연구소</span><b>연구원 2명</b><i>2025-02</i></li>
+                          <li><span class="vx-ap-chip ok">벤처기업 확인</span><b>혁신성장유형</b><i>2025-08</i></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="vx-pane">
+                    <div class="vx-ap-tabs"><span>회사정보</span><span class="on">캡테이블</span><span>재무정보</span><span>기술력</span><span>진단 결과</span></div>
+                    <div class="vx-ap-kpi">
+                      <div class="vx-ap-k"><span>발행주식</span><b>55,000<i>주</i></b></div>
+                      <div class="vx-ap-k"><span>자본금</span><b>5,500<i>만원</i></b></div>
+                      <div class="vx-ap-k"><span>주주 수</span><b>3<i>명</i></b></div>
+                      <div class="vx-ap-k"><span>최대주주</span><b>72.7<i>%</i></b></div>
+                    </div>
+                    <div class="vx-ap-2 vx-ap-cap">
+                      <div class="vx-ap-card">
+                        <p class="vx-ap-ct">지분 구조</p>
+                        <div class="vx-ap-donut">
+                          <span class="vx-ap-ring"></span>
+                          <ul class="vx-ap-leg">
+                            <li><i class="c1"></i>홍길동 <b>72.7%</b></li>
+                            <li><i class="c2"></i>김민준 <b>18.2%</b></li>
+                            <li><i class="c3"></i>한빛벤처스 <b>9.1%</b></li>
+                          </ul>
+                        </div>
+                      </div>
+                      <div class="vx-ap-card">
+                        <p class="vx-ap-ct">주주명부</p>
+                        <table class="vx-ap-tb">
+                          <tr><th>주주</th><th>구분</th><th>주식수</th><th>지분</th></tr>
+                          <tr><td>홍길동</td><td>대표이사</td><td>40,000</td><td>72.73%</td></tr>
+                          <tr><td>김민준</td><td>공동창업자</td><td>10,000</td><td>18.18%</td></tr>
+                          <tr><td>한빛벤처스</td><td>투자자</td><td>5,000</td><td>9.09%</td></tr>
+                          <tr class="sum"><td>합계</td><td></td><td>55,000</td><td>100%</td></tr>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="vx-pane">
+                    <div class="vx-ap-tabs"><span>회사정보</span><span>캡테이블</span><span class="on">재무정보</span><span>기술력</span><span>진단 결과</span></div>
+                    <div class="vx-ap-kpi">
+                      <div class="vx-ap-k"><span>2025 매출</span><b>8,500<i>만원</i></b></div>
+                      <div class="vx-ap-k"><span>당기순손익</span><b class="neg">-1.2<i>억원</i></b></div>
+                      <div class="vx-ap-k warn"><span>런웨이</span><b>4.5<i>개월</i></b></div>
+                      <div class="vx-ap-k"><span>차입금</span><b>0<i>원</i></b></div>
+                    </div>
+                    <div class="vx-ap-card">
+                      <p class="vx-ap-ct">연도별 요약</p>
+                      <table class="vx-ap-tb">
+                        <tr><th>항목</th><th>2024</th><th>2025</th><th>증감</th></tr>
+                        <tr><td>매출</td><td>1,900만원</td><td>8,500만원</td><td class="up">+347%</td></tr>
+                        <tr><td>영업비용</td><td>8,100만원</td><td>2.0억원</td><td class="up">+147%</td></tr>
+                        <tr><td>당기순손익</td><td>-6,200만원</td><td>-1.2억원</td><td class="down">악화</td></tr>
+                        <tr><td>현금성자산</td><td>1.4억원</td><td>7,400만원</td><td class="down">-47%</td></tr>
+                      </table>
+                    </div>
+                  </div>
+
+                  <div class="vx-pane">
+                    <div class="vx-ap-tabs"><span>회사정보</span><span>캡테이블</span><span>재무정보</span><span class="on">기술력</span><span>진단 결과</span></div>
+                    <div class="vx-ap-kpi">
+                      <div class="vx-ap-k"><span>인증</span><b>3<i>건</i></b></div>
+                      <div class="vx-ap-k"><span>특허</span><b>2<i>건</i></b></div>
+                      <div class="vx-ap-k"><span>상표</span><b>1<i>건</i></b></div>
+                      <div class="vx-ap-k warn"><span>갱신 임박</span><b>1<i>건</i></b></div>
+                    </div>
+                    <div class="vx-ap-card">
+                      <p class="vx-ap-ct">만료 · 갱신 타임라인</p>
+                      <ul class="vx-ap-rows">
+                        <li><span class="vx-ap-chip ok">벤처기업 확인</span><b>혁신성장유형</b><i>2027-08 만료</i></li>
+                        <li><span class="vx-ap-chip warn">기업부설연구소</span><b>연구원 2명</b><i>2026-02 갱신</i></li>
+                        <li><span class="vx-ap-chip ok">특허 등록</span><b>재고 수요 예측 방법</b><i>2026-05 등록</i></li>
+                        <li><span class="vx-ap-chip">상표 출원</span><b>데모앱</b><i>심사 중</i></li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="vx-pane">
+                    <div class="vx-ap-tabs"><span>회사정보</span><span>캡테이블</span><span>재무정보</span><span>기술력</span><span class="on">진단 결과</span></div>
+                    <div class="vx-ap-2 vx-ap-res">
+                      <div class="vx-ap-score">
+                        <p class="vx-ap-sl">투자 준비도</p>
+                        <p class="vx-ap-sn"><b>19</b> / 25</p>
+                        <p class="vx-ap-st">지금은 <em>Seed 라운드</em>에 맞아요</p>
+                        <p class="vx-ap-sm">약점 · 재무 (런웨이 4.5개월)</p>
+                      </div>
+                      <div class="vx-ap-card">
+                        <p class="vx-ap-ct">항목별 점수</p>
+                        <ul class="vx-ap-bars">
+                          <li><span>팀</span><i style="--v:80%"><em></em></i><b>4</b></li>
+                          <li><span>시장</span><i style="--v:80%"><em></em></i><b>4</b></li>
+                          <li><span>제품</span><i style="--v:80%"><em></em></i><b>4</b></li>
+                          <li><span>트랙션</span><i style="--v:80%"><em></em></i><b>4</b></li>
+                          <li><span>재무</span><i class="low" style="--v:60%"><em></em></i><b>3</b></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="vx-menu">
           <p class="vx-menu-2l">올린 자료는 네 가지로 나눠<br>정리되고, 진단으로 이어져요.</p>
