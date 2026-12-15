@@ -372,32 +372,10 @@
 .vx-ap-bars b{color:var(--ink);font-weight:800;text-align:right}
 
 /* 태블릿: 칸을 조금 키우고 메뉴를 좁힌다 */
-@media(max-width:860px){
-  .vx-show-app{--vx-stage-h:430px}
-  .vx-app{grid-template-columns:124px 1fr}
-}
 /* 휴대폰: 왼쪽 메뉴를 프레임 위쪽 가로 스크롤 탭으로 바꾸고 2단을 1단으로 */
-@media(max-width:560px){
-  .vx-show-app{--vx-stage-h:460px}
-  .vx-app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-  .vx-app-side{flex-direction:row;align-items:center;gap:6px;padding:7px 10px;
-    border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
-  .vx-app-side::-webkit-scrollbar{display:none}
-  .vx-app-logo{display:none}
-  .vx-app-nav{flex-direction:row;gap:5px}
-  .vx-app-nav li{padding:5px 9px;font-size:11px;white-space:nowrap}
-  .vx-app-head{padding:9px 12px}
-  .vx-app-body .vx-pane{padding:11px 12px}
-  .vx-ap-2{grid-template-columns:1fr;gap:10px}
-  .vx-ap-res{grid-template-columns:1fr}
-  .vx-ap-kpi{grid-template-columns:repeat(2,1fr)}
-  .vx-ap-donut{gap:10px}
-  .vx-ap-ring{width:84px;height:84px}
-}
 
 /* --- 03 목업 보정 --- */
 /* 칸 높이를 내용에 맞게 낮춘다 (원래 값은 가로로 긴 스크린샷 기준이라 아래가 비었다) */
-.vx-show-app{--vx-stage-h:clamp(430px,37vw,540px)}
 /* 패널을 세로 flex로 바꿔 내용이 아래까지 차게 한다 */
 .vx-app-body .vx-pane{display:flex;flex-direction:column;gap:12px}
 .vx-app-body .vx-pane>.vx-ap-2,.vx-app-body .vx-pane>.vx-ap-card{flex:1;min-height:0}
@@ -411,10 +389,6 @@
 /* 근거 문서 줄 (실제 화면처럼 출처를 보여 준다) */
 .vx-ap-src{display:flex;align-items:center;gap:6px;margin:0;font-size:10.5px;color:var(--faint);font-weight:600}
 .vx-ap-src b{color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:2px}
-@media(max-width:560px){
-  .vx-ap-cap{grid-template-columns:1fr}
-  .vx-app-body .vx-pane{gap:10px}
-}
 /* 기존 .vx-pane의 align-items:center가 세로 flex에서는 가로 가운데 정렬이 된다 — 전체 폭을 쓰게 되돌림 */
 .vx-app-body .vx-pane{align-items:stretch;justify-content:flex-start}
 
@@ -425,43 +399,15 @@
 .vx-ap-tabs{overflow-x:auto;scrollbar-width:none}
 .vx-ap-tabs::-webkit-scrollbar{display:none}
 /* 2단이 유지되는 좁은 폭(≈900~1200)에서 37vw로는 높이가 모자라 내용이 잘렸다 */
-.vx-show-app{--vx-stage-h:clamp(500px,38vw,560px)}
-@media(max-width:860px){ .vx-show-app{--vx-stage-h:470px} }
-@media(max-width:560px){
-  .vx-show-app{--vx-stage-h:540px}
-  .vx-ap-kv{grid-template-columns:56px 1fr;gap:5px 8px;font-size:11px}
-  .vx-ap-card{padding:10px 12px}
-  .vx-ap-tabs span{padding:5px 8px 7px;font-size:11px}
-}
 /* 넘침이 상위에서도 연쇄로 생긴다 — 칸(stage) → 창 → 앱 → 본문까지 모두 줄어들 수 있게 한다 */
 .vx-show-dg>.vx-stage,.vx-stage-app,.vx-win-app,.vx-app,.vx-app-main,.vx-app-body,.vx-app-body .vx-pane{min-width:0}
 .vx-stage-app{overflow:hidden}
 
 /* --- 03 목업 보정 3: 폭별 미세 조정 --- */
 /* 2단이 유지되는 구간은 칸이 좁아 높이가 조금 더 필요하다 */
-.vx-show-app{--vx-stage-h:clamp(530px,38vw,560px)}
 /* 좁은 2단에서 도넛이 범례 자리를 다 먹어 글자가 잘리던 것 */
-@media(max-width:1200px){
-  .vx-ap-ring{width:78px;height:78px}
-  .vx-ap-leg{font-size:10.5px;gap:6px}
-  .vx-ap-kv{grid-template-columns:56px 1fr}
-}
 /* 휴대폰: 1단이라 세로가 길어진다. KPI는 네 칸 한 줄로 눌러 높이를 아낀다 */
-@media(max-width:560px){
-  .vx-show-app{--vx-stage-h:620px}
-  .vx-ap-kpi{grid-template-columns:repeat(4,1fr);gap:5px}
-  .vx-ap-k{padding:7px 7px}
-  .vx-ap-k span{font-size:9.5px}
-  .vx-ap-k b{font-size:13px}
-  .vx-ap-k b i{font-size:9.5px}
-  .vx-ap-ring{width:72px;height:72px}
-}
 /* 휴대폰 캡테이블: 합계 줄까지 들어가도록 표와 도넛을 조금 더 조인다 */
-@media(max-width:560px){
-  .vx-ap-tb th,.vx-ap-tb td{padding:4px 6px}
-  .vx-ap-ring{width:66px;height:66px}
-  .vx-ap-leg{gap:5px}
-}
 
 /* ===== 04 추천 화면용 컴포넌트 ===== */
 /* 이름 + 보조설명 + 적합도 막대 한 줄 */
@@ -493,26 +439,13 @@
 .vx-ap-mini{padding:7px 8px;border-radius:8px;background:#fff;border:1px solid var(--line);
   font-size:10px;font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-@media(max-width:1200px){
-  .vx-ap-fit{width:68px}
-  .vx-ap-board{gap:6px}
-  .vx-ap-col{padding:7px 6px}
-}
 /* 휴대폰: 보드 다섯 칸은 가로로 넘기게 한다 */
-@media(max-width:560px){
-  .vx-ap-board{grid-template-columns:repeat(5,minmax(104px,1fr));overflow-x:auto;scrollbar-width:none}
-  .vx-ap-board::-webkit-scrollbar{display:none}
-  .vx-ap-chips span{font-size:10px;padding:3px 8px}
-  .vx-ap-fit{width:60px}
-}
 /* 04 보정: TOP 5 다섯째 줄이 잘려서 줄 간격을 조이고, 보드는 아래까지 펴지게 한다 */
 .vx-app-body .vx-pane>.vx-ap-board{flex:1}
 .vx-ap-list{gap:7px}
 .vx-ap-ln span{margin-top:1px}
 .vx-ap-list li{min-height:0}
-@media(max-width:1200px){ .vx-ap-list{gap:6px} }
 /* 휴대폰: 요약 화면의 둘째 카드는 접는다 (같은 내용이 위 KPI "서둘러야 할"에 이미 있다) */
-@media(max-width:560px){ .vx-ap-sum>:nth-child(2){display:none} }
 /* TOP 5 다섯째 줄이 간신히 넘쳤다 — 칸을 조금 키우고 카드 안쪽 여백을 줄인다 */
 .vx-show-app{--vx-stage-h:clamp(540px,38vw,578px)}
 .vx-ap-ct{margin-bottom:8px}
@@ -573,32 +506,74 @@
 
 /* ===== 스크롤하며 펴지는 기울기 (vc.js가 --tilt를 0도까지 줄인다) ===== */
 .vx-tilt{transform:perspective(1400px) rotateX(var(--tilt,0deg));transform-origin:50% 100%}
-@media(prefers-reduced-motion:reduce){ .vx-tilt{transform:none} }
 
-@media(max-width:1200px){ .vx-ap-cm{grid-template-columns:1fr 1fr} }
-@media(max-width:560px){
-  .vx-ap-g6{grid-template-columns:1fr 1fr;gap:6px}
-  .vx-ap-box{padding:8px 9px}
-  .vx-ap-cm{grid-template-columns:1fr}
-  .vx-ap-m3{gap:5px}
-  .vx-ap-m3 div{padding:6px 7px}
-  .vx-ap-m3 b{font-size:11px}
-  .vx-ap-btns{padding:8px 10px;gap:5px}
-  .vx-ap-btns span{padding:5px 9px;font-size:10px}
-}
 /* 05 보정: 내용이 아래까지 차도록, 그리고 휴대폰에서는 05만 칸을 키운다
    (03·04는 지금 높이로 꽉 차므로 공통 높이를 올리면 그쪽이 비어 보인다) */
 .vx-app-body .vx-pane>.vx-ap-g6,.vx-app-body .vx-pane>.vx-ap-mail{flex:1}
-@media(max-width:560px){ .vx-show-cm{--vx-stage-h:700px} }
 /* 티저 메일 상단: 펀드 조건에 맞는 항목을 붙여 주는 부분이 이 메일의 핵심 */
 .vx-ap-mlb{font-size:9.5px!important;font-weight:800!important;color:var(--faint)!important}
 .vx-ap-mln{font-size:12px!important;font-weight:800!important;color:var(--ink)!important;line-height:1.5!important}
 .vx-ap-mtags{display:flex;flex-wrap:wrap;gap:5px}
 .vx-ap-mtags span{padding:4px 9px;border-radius:999px;border:1px solid #c7d8f5;background:var(--tint);
   color:var(--brand);font-size:9.5px;font-weight:700;white-space:nowrap}
-@media(max-width:560px){ .vx-ap-mtags span{font-size:9px;padding:3px 7px} }
 /* 태그가 들어가며 본문이 길어졌다 — 간격과 지표 칸을 조여 투자 조건 줄까지 들어가게 */
 .vx-ap-mb{gap:6px;padding:10px 13px}
 .vx-ap-m3 div{padding:6px 9px}
 .vx-ap-m3 b{font-size:12px}
 .vx-ap-mcond{padding:6px 9px;font-size:10px!important}
+/* ===== 화면 폭별 조정 — 기본 규칙 뒤에 모아 둔다 =====
+   기본 규칙을 파일 끝에 덧붙이면 여기 있는 값을 덮어쓴다. 새 규칙은 위쪽 기본 구역에 넣을 것 */
+@media(prefers-reduced-motion:reduce){ .vx-tilt{transform:none} }
+@media(max-width:1200px){
+  .vx-ap-ring{width:78px;height:78px}
+  .vx-ap-leg{font-size:10.5px;gap:6px}
+  .vx-ap-kv{grid-template-columns:56px 1fr}
+  .vx-ap-fit{width:68px}
+  .vx-ap-board{gap:6px}
+  .vx-ap-col{padding:7px 6px}
+  .vx-ap-list{gap:6px}
+  .vx-ap-cm{grid-template-columns:1fr 1fr}
+}
+@media(max-width:860px){
+  .vx-app{grid-template-columns:124px 1fr}
+}
+@media(max-width:560px){
+  .vx-app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .vx-app-side{flex-direction:row;align-items:center;gap:6px;padding:7px 10px;
+    border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .vx-app-side::-webkit-scrollbar{display:none}
+  .vx-app-logo{display:none}
+  .vx-app-nav{flex-direction:row;gap:5px}
+  .vx-app-nav li{padding:5px 9px;font-size:11px;white-space:nowrap}
+  .vx-app-head{padding:9px 12px}
+  .vx-app-body .vx-pane{padding:11px 12px}
+  .vx-ap-2{grid-template-columns:1fr;gap:10px}
+  .vx-ap-res{grid-template-columns:1fr}
+  .vx-ap-donut{gap:10px}
+  .vx-ap-cap{grid-template-columns:1fr}
+  .vx-app-body .vx-pane{gap:10px}
+  .vx-ap-kv{grid-template-columns:56px 1fr;gap:5px 8px;font-size:11px}
+  .vx-ap-tabs span{padding:5px 8px 7px;font-size:11px}
+  .vx-ap-kpi{grid-template-columns:repeat(4,1fr);gap:5px}
+  .vx-ap-k{padding:7px 7px}
+  .vx-ap-k span{font-size:9.5px}
+  .vx-ap-k b{font-size:13px}
+  .vx-ap-k b i{font-size:9.5px}
+  .vx-ap-ring{width:72px;height:72px}
+  .vx-ap-tb th,.vx-ap-tb td{padding:4px 6px}
+  .vx-ap-ring{width:66px;height:66px}
+  .vx-ap-leg{gap:5px}
+  .vx-ap-board{grid-template-columns:repeat(5,minmax(104px,1fr));overflow-x:auto;scrollbar-width:none}
+  .vx-ap-board::-webkit-scrollbar{display:none}
+  .vx-ap-chips span{font-size:10px;padding:3px 8px}
+  .vx-ap-fit{width:60px}
+  .vx-ap-sum>:nth-child(2){display:none}
+  .vx-ap-g6{grid-template-columns:1fr 1fr;gap:6px}
+  .vx-ap-box{padding:8px 9px}
+  .vx-ap-cm{grid-template-columns:1fr}
+  .vx-ap-m3{gap:5px}
+  .vx-ap-btns{padding:8px 10px;gap:5px}
+  .vx-ap-btns span{padding:5px 9px;font-size:10px}
+  .vx-show-cm{--vx-stage-h:700px}
+  .vx-ap-mtags span{font-size:9px;padding:3px 7px}
+}
