@@ -214,7 +214,7 @@
   .rt-info-app .vx-app-nav{flex-direction:row;gap:5px}
   .rt-info-app .vx-app-nav li{padding:4px 8px;font-size:10.5px;white-space:nowrap}
   .rt-info-app .vx-app-main{grid-column:1;grid-row:2;min-height:0;overflow:hidden}
-  .rtc-chat{width:min(60%,230px)}
+  .rtc-chat{width:min(46%,186px)}
   .rtc-chat-b{overflow:hidden;padding:9px 8px;gap:6px}
   .rt-main{overflow:hidden;padding:10px 11px;gap:8px}
 }
@@ -238,6 +238,9 @@
 .rt-info dd{margin-top:2px;font-size:13.5px;line-height:1.5}
 /* 대화창이 떠 있는 만큼 본문 오른쪽에 자리를 비워 표가 가려지지 않게 한다 */
 .rt-main{padding-right:calc(clamp(210px,30%,262px) + 16px)}
-@media(max-width:860px){ .rt-main{padding-right:calc(min(60%,230px) + 10px)} }
+@media(max-width:860px){ .rt-main{padding-right:calc(min(46%,186px) + 8px);padding-left:10px} }
 /* 제목을 섹션 밖으로 뺐으므로 설명 박스는 표만 남는다 — 세로 가운데로 맞춘다 */
 .rt-info-txt{display:flex;flex-direction:column;justify-content:center}
+/* 대화창을 프레임 전체가 아니라 본문 영역 기준으로 띄운다
+   (프레임 기준이면 휴대폰에서 위쪽 메뉴 띠까지 덮는다) */
+.rt-info-app .vx-app-main{position:relative}
