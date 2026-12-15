@@ -27,7 +27,7 @@ jobs:
           git config user.name "stats-bot"
           git config user.email "stats-bot@users.noreply.github.com"
           if [ -n "$(git status --porcelain)" ]; then
-            git add index.html data/stats.json
+            git add src/ index.html service.html about.html news.html price.html contact.html data/stats.json
             git commit -m "chore: vcroute 주간 수치 자동 갱신"
             git push
             echo "✅ 수치 갱신 커밋 완료"

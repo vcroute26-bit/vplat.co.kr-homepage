@@ -15,7 +15,12 @@ import fs from 'fs';
 const DRY = process.argv.includes('--dry');
 const BASE = 'https://www.vcroute.com';
 const STATS_PATH = 'data/stats.json';
-const HTML_PATH = 'index.html';
+/* 페이지가 분리되면서 수치가 두 곳에 흩어졌다.
+   - 콤마 표기 수치(2,575개 등) : src/pages/service.html
+   - countUp(s1~s5) 줄          : src/partials/footer.html (모든 페이지 공용)
+   원본만 고치고 node build.mjs 로 루트의 .html 들을 다시 만든다. */
+const SRC_NUM  = 'src/pages/service.html';
+const SRC_CNT  = 'src/partials/footer.html';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const fmt = (n) => n.toLocaleString('en-US');
 
@@ -68,23 +73,30 @@ async function main() {
   const cur = JSON.parse(fs.readFileSync(STATS_PATH, 'utf-8'));
   const next = { ...cur, ...live, updated: new Date().toISOString().slice(0, 10) };
 
-  let idx = fs.readFileSync(HTML_PATH, 'utf-8');
+  let numSrc = fs.readFileSync(SRC_NUM, 'utf-8');
+  let cntSrc = fs.readFileSync(SRC_CNT, 'utf-8');
 
   // (a) 콤마표기 수치 교체 — 대형 지표만 (소형 신규/예정은 오검출 위험으로 제외)
   for (const k of ['funds', 'investors', 'companies']) {
     if (live[k] != null && cur[k] && cur[k] !== live[k]) {
-      idx = idx.split(fmt(cur[k])).join(fmt(live[k]));
+      numSrc = numSrc.split(fmt(cur[k])).join(fmt(live[k]));
     }
   }
   // (b) 통계밴드 countUp 타깃 교체 (s1~s5)
   const countLine = `countUp('s1',${live.funds}); countUp('s2',${live.investors}); countUp('s3',${live.companies}); countUp('s4',${live.newFunds}); countUp('s5',${live.plannedFunds});`;
   const re = /countUp\('s1',\d+\);\s*countUp\('s2',\d+\);\s*countUp\('s3',\d+\);\s*countUp\('s4',\d+\);\s*countUp\('s5',\d+\);/;
-  if (!re.test(idx)) throw new Error('index.html 에서 countUp(s1~s5) 라인을 찾지 못함 (마크업 변경?)');
-  idx = idx.replace(re, countLine);
+  if (!re.test(cntSrc)) throw new Error(`${SRC_CNT} 에서 countUp(s1~s5) 라인을 찾지 못함 (마크업 변경?)`);
+  cntSrc = cntSrc.replace(re, countLine);
 
   if (DRY) { console.log('[DRY] 갱신될 stats.json:', next); return; }
-  fs.writeFileSync(HTML_PATH, idx);
+  fs.writeFileSync(SRC_NUM, numSrc);
+  fs.writeFileSync(SRC_CNT, cntSrc);
   fs.writeFileSync(STATS_PATH, JSON.stringify(next, null, 2) + '\n');
+
+  // 원본을 고쳤으니 루트의 .html 들을 다시 만든다
+  const { execFileSync } = await import('node:child_process');
+  execFileSync(process.execPath, ['build.mjs'], { stdio: 'inherit' });
+
   console.log('갱신 완료:', next);
 }
 
