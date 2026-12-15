@@ -8,7 +8,7 @@
 ## 주요 페이지
 
 - [홈](https://www.vplat.co.kr/): 회사 소개와 VCroute·루트 AI 요약
-- [서비스](https://www.vplat.co.kr/#/service): VCroute의 기업 진단, 펀드 추천, 투자자 관리, 콜드메일과 루트 AI
+- [서비스](https://www.vplat.co.kr/#/service): VCroute(https://www.vcroute.com/)의 기업 진단, 펀드 추천, 투자자 관리, 콜드메일과 루트 AI
 - [회사 소개](https://www.vplat.co.kr/#/about): 브랜드, 미션과 비전, 연혁, 조직 문화, 채용
 - [뉴스](https://www.vplat.co.kr/#/news): 언론 보도와 공지
 - [요금제](https://www.vplat.co.kr/#/price): Free·Pro·Max 요금제와 투자자·기관 플랜
@@ -29,6 +29,10 @@
 
 ## 공식 채널
 
-- [LinkedIn](https://www.linkedin.com/showcase/117794072/)
-- [Instagram](https://www.instagram.com/vc_route/)
-- [Threads](https://www.threads.com/@vc_route)
+주식회사 벤처플랫폼의 공식 사이트는 https://www.vplat.co.kr/ 이고,
+VCroute 서비스 사이트는 https://www.vcroute.com/ 입니다. 아래는 VCroute 채널입니다.
+
+- VCroute 블로그: https://blog.naver.com/vcroute
+- VCroute LinkedIn: https://www.linkedin.com/showcase/117794072/
+- VCroute Instagram: https://www.instagram.com/vc_route/
+- VCroute Threads: https://www.threads.com/@vc_route
