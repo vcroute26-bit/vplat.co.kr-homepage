@@ -23,6 +23,65 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
+
+<!-- 구조화 데이터: 이 사이트를 운영하는 회사가 누구인지 기계가 읽는 형식으로 선언한다.
+     @id로 조직을 한 번 정의하고 WebSite에서 그 id를 참조해 둘을 연결한다.
+     sameAs의 공식 채널이 이름이 비슷한 다른 회사와 구분해 준다. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.vplat.co.kr/#organization",
+      "name": "주식회사 벤처플랫폼",
+      "alternateName": ["벤처플랫폼", "VENTURE PLATFORM"],
+      "url": "https://www.vplat.co.kr/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.vplat.co.kr/image/vplat-logo.svg"
+      },
+      "image": "https://www.vplat.co.kr/image/og-image.png",
+      "description": "공공데이터로 스타트업의 투자와 마케팅을 자동화합니다. 회사명 검색으로 지금 투자 가능한 벤처펀드를 찾고, 투자 준비부터 투자 이후까지 관리합니다.",
+      "email": "venture@vplat.co.kr",
+      "telephone": "+82-502-1923-4562",
+      "taxID": "466-88-02318",
+      "founder": {
+        "@type": "Person",
+        "name": "박준호"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "동백5로 22, 215호 (동백문월드)",
+        "addressLocality": "용인시 기흥구",
+        "addressRegion": "경기도",
+        "addressCountry": "KR"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/showcase/117794072/",
+        "https://www.instagram.com/vc_route/",
+        "https://www.threads.com/@vc_route"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "venture@vplat.co.kr",
+        "telephone": "+82-502-1923-4562",
+        "areaServed": "KR",
+        "availableLanguage": "Korean"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.vplat.co.kr/#website",
+      "url": "https://www.vplat.co.kr/",
+      "name": "주식회사 벤처플랫폼",
+      "inLanguage": "ko-KR",
+      "publisher": { "@id": "https://www.vplat.co.kr/#organization" }
+    }
+  ]
+}
+</script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="image/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="image/apple-touch-icon.png">
@@ -83,12 +142,12 @@
   <section class="intro" id="intro" aria-label="VCroute 소개">
     <canvas class="intro-canvas" aria-hidden="true"></canvas>
     <p class="intro-word">VCroute</p>
-    <h2 class="intro-copy"><span>우리 회사에 맞는 펀드를</span><span class="accent">투자할 수 있는 타이밍에</span></h2>
+    <p class="intro-copy"><span>우리 회사에 맞는 펀드를</span><span class="accent">투자할 수 있는 타이밍에</span></p>
   </section>
 
   <section class="pro" id="pro" aria-label="투자 유치의 어려움과 VCroute">
     <div class="pro-stage">
-      <h2 class="pro-line pro-l1"><span class="dim">투자 유치,</span><span>아직도 데모데이와 인맥에<br class="pro-mbr"> 기대고 계신가요?</span></h2>
+      <p class="pro-line pro-l1"><span class="dim">투자 유치,</span><span>아직도 데모데이와 인맥에<br class="pro-mbr"> 기대고 계신가요?</span></p>
 
       <p class="pro-line pro-l2"><span class="dim">콜드메일을 보내도</span><span>오늘도 답장은 없습니다.</span></p>
       <ul class="pro-mails" aria-hidden="true">
@@ -211,7 +270,7 @@
       <div class="svc-head">
         <div>
           <p class="svc-label">Service</p>
-          <h1 class="svc-h">펀드 찾기부터 투자유치까지, VCroute<br>우리 회사 투자담당자, 루트 AI</h1>
+          <h2 class="svc-h">펀드 찾기부터 투자유치까지, VCroute<br>우리 회사 투자담당자, 루트 AI</h2>
         </div>
         <p class="svc-desc">VCroute는 공공데이터로 맞는 펀드를 찾고, 투자유치 전 과정을 관리해요.<br>루트 AI는 우리 회사 데이터로 투자 준비부터 투자 이후까지 챙겨요.</p>
       </div>
@@ -948,7 +1007,7 @@
     <div class="svc-head">
       <div>
         <p class="svc-label">About Us</p>
-        <h1 class="svc-h">혁신 성장을 돕는<br>최고의 파트너, 벤처플랫폼</h1>
+        <h2 class="svc-h">혁신 성장을 돕는<br>최고의 파트너, 벤처플랫폼</h2>
       </div>
       <p class="svc-desc">우리는 스타트업과 전문 투자자가 서로를 더 빠르게 발견하도록 돕습니다.<br>그 결과가 투자 매칭 플랫폼, VCroute입니다.</p>
     </div>
@@ -1098,7 +1157,7 @@
     <div class="svc-head">
       <div>
         <p class="svc-label">News</p>
-        <h1 class="svc-h">벤처플랫폼의 최신 소식</h1>
+        <h2 class="svc-h">벤처플랫폼의 최신 소식</h2>
       </div>
       <p class="svc-desc">VCroute와 주식회사 벤처플랫폼의 새로운 소식과 보도자료를 만나보세요.</p>
     </div>
@@ -1361,7 +1420,7 @@
     <div class="svc-head">
       <div>
         <p class="svc-label">Price</p>
-        <h1 class="svc-h">우리 회사에 맞는 요금제</h1>
+        <h2 class="svc-h">우리 회사에 맞는 요금제</h2>
       </div>
       <p class="svc-desc">검색과 1차 추천은 무료로 시작하고,<br>필요할 때 Pro · Max로 초개인화와 루트 AI를 더하세요.</p>
     </div>
@@ -1416,7 +1475,7 @@
     <div class="svc-head">
       <div>
         <p class="svc-label">Contact</p>
-        <h1 class="svc-h">궁금한 점이 있으신가요?</h1>
+        <h2 class="svc-h">궁금한 점이 있으신가요?</h2>
       </div>
       <p class="svc-desc">비즈니스 파트너십, 서비스 도입, 제휴 문의를 기다립니다.<br>편하게 남겨주시면 빠르게 답변드리겠습니다.</p>
     </div>
