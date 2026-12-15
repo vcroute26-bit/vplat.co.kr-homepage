@@ -865,7 +865,64 @@
     <section class="rt-sec rt-last">
       <div class="container">
         <div class="rt-info rt-in">
-          <div class="rt-info-img"><img src="image/route-raise-app.jpg" alt="VCroute 초개인화 화면 오른쪽에 루트 AI 대화창이 열려 있는 모습" width="1060" height="1032" loading="lazy"></div>
+          <!-- 앱 프레임 목업: 왼쪽 메뉴 + 캡테이블 + 오른쪽에 열린 루트 AI 대화창.
+               화면에 들어오면 한 번: 질문 → 타이핑 → 답변 → 변경 카드 → [적용] → 값 갱신 -->
+          <div class="rt-info-img rt-info-app">
+            <div class="vx-win vx-win-app vx-tilt rt-app" aria-hidden="true">
+              <span class="vx-win-bar vx-win-bar-url"><em>vcroute.com</em></span>
+              <div class="vx-app rt-grid">
+                <aside class="vx-app-side">
+                  <p class="vx-app-logo">VCroute</p>
+                  <ul class="vx-app-nav">
+                    <li>대시보드</li>
+                    <li>기업 진단</li>
+                    <li>펀드 추천</li>
+                    <li>투자자</li>
+                    <li>콜드메일</li>
+                    <li class="on">루트 AI</li>
+                  </ul>
+                </aside>
+                <div class="vx-app-main">
+                  <div class="vx-app-head">
+                    <p class="vx-app-title">캡테이블</p>
+                    <span class="vx-app-demo">데모 회사</span>
+                  </div>
+                  <div class="rt-main">
+                    <div class="vx-ap-kpi rt-kpi2">
+                      <div class="vx-ap-k"><span>발행주식</span><b>55,000<i>주</i></b></div>
+                      <div class="vx-ap-k"><span>스톡옵션 풀</span><b><span class="rt-sw"><em class="o">0</em><em class="n">5,500</em></span><i>주</i></b></div>
+                    </div>
+                    <div class="vx-ap-card">
+                      <p class="vx-ap-ct">지분 구조 · <span class="rt-sw rt-basis"><em class="o">발행주식 기준</em><em class="n">완전희석 기준</em></span></p>
+                      <table class="vx-ap-tb">
+                        <tr><th>주주</th><th>주식수</th><th>지분</th></tr>
+                        <tr><td>홍길동</td><td>40,000</td><td><span class="rt-sw"><em class="o">72.73%</em><em class="n">66.12%</em></span></td></tr>
+                        <tr><td>김민준</td><td>10,000</td><td><span class="rt-sw"><em class="o">18.18%</em><em class="n">16.53%</em></span></td></tr>
+                        <tr><td>한빛벤처스</td><td>5,000</td><td><span class="rt-sw"><em class="o">9.09%</em><em class="n">8.26%</em></span></td></tr>
+                        <tr class="rt-rownew"><td>스톡옵션 풀</td><td><span class="rt-sw"><em class="o">—</em><em class="n">5,500</em></span></td><td><span class="rt-sw"><em class="o">—</em><em class="n">9.09%</em></span></td></tr>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+                <aside class="rt-chat">
+                  <p class="rt-chat-h"><i></i>루트 AI</p>
+                  <div class="rt-chat-b">
+                    <p class="rt-q">스톡옵션 5,500주 만들면 지분이 어떻게 돼?</p>
+                    <p class="rt-typing"><i></i><i></i><i></i></p>
+                    <p class="rt-a">완전희석 기준으로 다시 계산했어요. 총 60,500주가 되어 대표님 지분이 <b>72.73% → 66.12%</b>가 됩니다.</p>
+                    <div class="rtc-card">
+                      <p class="rtc-card-t">캡테이블 변경</p>
+                      <ul>
+                        <li>스톡옵션 풀 <b>0 → 5,500주</b></li>
+                        <li>기준 <b>발행주식 → 완전희석</b></li>
+                      </ul>
+                      <div class="rtc-card-btn"><span class="go">적용</span><span>취소</span></div>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
           <div class="rt-info-txt">
             <p class="rt-info-name">우리 회사 투자담당자, 루트 AI</p>
             <dl>
