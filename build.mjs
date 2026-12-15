@@ -45,8 +45,14 @@ const PAGES = [
     title: '요금제 — Free · Pro · Max | 주식회사 벤처플랫폼',
     ogTitle: 'VCroute 요금제',
     desc: '검색과 1차 추천은 무료입니다. 초개인화 진단과 루트 AI가 필요하면 Pro·Max로, 투자자·기관은 별도 플랜으로 이용하세요.',
+  },
+  {
+    id: 'contact', out: 'contact.html', url: `${SITE}/contact`,
+    title: '문의 — 도입 상담과 연락처 | 주식회사 벤처플랫폼',
+    ogTitle: '주식회사 벤처플랫폼 문의',
+    desc: '서비스 도입과 제휴 문의를 받습니다. venture@vplat.co.kr · 0502-1923-4562',
     /* 화면의 FAQ와 같은 내용을 기계가 읽는 형식으로도 제공한다.
-       질문·답변 문구를 바꾸면 src/pages/price.html 과 여기를 함께 고칠 것 */
+       질문·답변 문구를 바꾸면 src/pages/contact.html 과 여기를 함께 고칠 것 */
     faq: [
       ['무료로 어디까지 쓸 수 있나요?',
        'Free 요금제로 회사명 검색과 1차 펀드 추천을 이용할 수 있습니다. 펀드·투자자 데이터 열람, 공개모집 공고와 결성 소식도 무료로 보실 수 있습니다. 초개인화 진단과 루트 AI는 Pro 이상에서 제공됩니다.'],
@@ -63,12 +69,6 @@ const PAGES = [
       ['투자자나 기관도 쓸 수 있나요?',
        '네. VC·액셀러레이터·공공기관·대학을 위한 별도 플랜이 있습니다. 투자 검토용 기업 숏리스트, 데모데이 참가 기업 추천, 딜소싱 데이터 연동을 제공합니다. 도입 문의는 venture@vplat.co.kr로 보내주세요.'],
     ],
-  },
-  {
-    id: 'contact', out: 'contact.html', url: `${SITE}/contact`,
-    title: '문의 — 도입 상담과 연락처 | 주식회사 벤처플랫폼',
-    ogTitle: '주식회사 벤처플랫폼 문의',
-    desc: '서비스 도입과 제휴 문의를 받습니다. venture@vplat.co.kr · 0502-1923-4562',
   },
 ];
 
