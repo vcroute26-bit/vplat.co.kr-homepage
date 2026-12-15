@@ -126,16 +126,18 @@
 /* ===== 루트 AI 정보 카드: 스크린샷 → 앱 프레임 목업 ===== */
 .rt-info-app{display:flex;align-items:center;padding:clamp(16px,2vw,26px);background:linear-gradient(135deg,#eff6ff 0%,#dbeafe 55%,#e0f2fe 100%)}
 .rt-app{flex:1;min-width:0;width:100%;height:clamp(300px,30vw,420px)}
-.rt-grid{grid-template-columns:118px 1fr 244px}
+.vx-app.rt-grid{grid-template-columns:118px 1fr;position:relative}
 .rt-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px 14px}
 .rt-kpi2{grid-template-columns:1fr 1fr;margin-bottom:0}
 
 /* 오른쪽 대화창 */
-.rt-chat{display:flex;flex-direction:column;min-width:0;border-left:1px solid var(--line);background:#fbfcfe}
-.rt-chat-h{display:flex;align-items:center;gap:6px;margin:0;padding:10px 12px;border-bottom:1px solid var(--line);
+.rtc-chat{position:absolute;top:0;right:0;z-index:2;width:clamp(210px,30%,262px);height:100%;
+  display:flex;flex-direction:column;min-width:0;border-left:1px solid var(--line);background:#fff;
+  box-shadow:-14px 0 34px -16px rgba(15,23,42,.26)}
+.rtc-chat-h{display:flex;align-items:center;gap:6px;margin:0;padding:10px 12px;border-bottom:1px solid var(--line);
   font-size:11.5px;font-weight:800;color:var(--ink)}
-.rt-chat-h i{width:7px;height:7px;border-radius:50%;background:#22c55e;flex:none}
-.rt-chat-b{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:11px 11px}
+.rtc-chat-h i{width:7px;height:7px;border-radius:50%;background:#22c55e;flex:none}
+.rtc-chat-b{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:11px 11px}
 .rt-q{align-self:flex-end;max-width:92%;margin:0;padding:7px 10px;border-radius:11px 11px 3px 11px;
   background:var(--brand);color:#fff;font-size:10.5px;font-weight:600;line-height:1.5}
 .rt-a{max-width:95%;margin:0;padding:7px 10px;border-radius:11px 11px 11px 3px;border:1px solid var(--line);
@@ -194,7 +196,7 @@
   .rt-js .rt-sw .n{opacity:1;animation:none}
 }
 
-@media(max-width:1100px){ .rt-grid{grid-template-columns:100px 1fr 196px} }
+@media(max-width:1100px){ .vx-app.rt-grid{grid-template-columns:100px 1fr} }
 /* 보정: 3단(메뉴+본문+대화) 구조라 기존 높이로는 변경 카드까지 안 들어갔다 */
 .rt-info-app{min-height:0}
 .rt-app{height:clamp(430px,33vw,500px)}
@@ -204,7 +206,7 @@
    대신 메뉴만 위쪽 가로 띠로 빼고, 본문과 대화를 2단으로 나란히 둔다 */
 @media(max-width:860px){
   .rt-app{height:clamp(380px,52vw,440px)}
-  .rt-grid{grid-template-columns:1fr minmax(152px,46%);grid-template-rows:auto minmax(0,1fr)}
+  .vx-app.rt-grid{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
   .rt-info-app .vx-app-side{grid-column:1/-1;flex-direction:row;align-items:center;gap:6px;
     padding:6px 9px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;min-width:0}
   .rt-info-app .vx-app-side::-webkit-scrollbar{display:none}
@@ -212,8 +214,8 @@
   .rt-info-app .vx-app-nav{flex-direction:row;gap:5px}
   .rt-info-app .vx-app-nav li{padding:4px 8px;font-size:10.5px;white-space:nowrap}
   .rt-info-app .vx-app-main{grid-column:1;grid-row:2;min-height:0;overflow:hidden}
-  .rt-chat{grid-column:2;grid-row:2;min-height:0;border-left:1px solid var(--line);border-top:0}
-  .rt-chat-b{overflow:hidden;padding:9px 8px;gap:6px}
+  .rtc-chat{width:min(60%,230px)}
+  .rtc-chat-b{overflow:hidden;padding:9px 8px;gap:6px}
   .rt-main{overflow:hidden;padding:10px 11px;gap:8px}
 }
 /* 아주 좁은 화면: 표의 '주식수' 칸을 접어 2단이 눌리지 않게 한다 */
@@ -234,3 +236,8 @@
 .rt-info dl{gap:14px}
 .rt-info dt{font-size:12px}
 .rt-info dd{margin-top:2px;font-size:13.5px;line-height:1.5}
+/* 대화창이 떠 있는 만큼 본문 오른쪽에 자리를 비워 표가 가려지지 않게 한다 */
+.rt-main{padding-right:calc(clamp(210px,30%,262px) + 16px)}
+@media(max-width:860px){ .rt-main{padding-right:calc(min(60%,230px) + 10px)} }
+/* 제목을 섹션 밖으로 뺐으므로 설명 박스는 표만 남는다 — 세로 가운데로 맞춘다 */
+.rt-info-txt{display:flex;flex-direction:column;justify-content:center}
