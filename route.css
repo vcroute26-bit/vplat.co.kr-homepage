@@ -200,17 +200,31 @@
 .rt-app{height:clamp(430px,33vw,500px)}
 /* KPI 숫자와 단위가 줄바꿈되던 것 */
 .rt-kpi2 .vx-ap-k b{display:flex;align-items:baseline;gap:2px;white-space:nowrap}
-/* 휴대폰 보정: 본문 칸이 넘쳐 대화창을 덮던 것 — 행 높이를 못 박고 넘침을 가둔다 */
+/* 휴대폰: 대화창을 아래로 내리면 프레임이 너무 길어진다 — 좁은 화면에서도 오른쪽에 붙인다.
+   대신 메뉴만 위쪽 가로 띠로 빼고, 본문과 대화를 2단으로 나란히 둔다 */
 @media(max-width:860px){
-  .rt-app{height:700px}
-  .rt-grid{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) 372px}
-  .rt-info-app .vx-app-side{flex-direction:row;align-items:center;gap:6px;padding:7px 10px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;min-width:0}
+  .rt-app{height:clamp(380px,52vw,440px)}
+  .rt-grid{grid-template-columns:1fr minmax(152px,46%);grid-template-rows:auto minmax(0,1fr)}
+  .rt-info-app .vx-app-side{grid-column:1/-1;flex-direction:row;align-items:center;gap:6px;
+    padding:6px 9px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;min-width:0}
   .rt-info-app .vx-app-side::-webkit-scrollbar{display:none}
   .rt-info-app .vx-app-logo{display:none}
   .rt-info-app .vx-app-nav{flex-direction:row;gap:5px}
-  .rt-info-app .vx-app-nav li{padding:5px 9px;font-size:11px;white-space:nowrap}
-  .rt-info-app .vx-app-main{min-height:0;overflow:hidden}
-  .rt-main{overflow:hidden}
-  .rt-chat{border-left:0;border-top:1px solid var(--line);max-height:none;min-height:0}
-  .rt-chat-b{overflow:hidden}
+  .rt-info-app .vx-app-nav li{padding:4px 8px;font-size:10.5px;white-space:nowrap}
+  .rt-info-app .vx-app-main{grid-column:1;grid-row:2;min-height:0;overflow:hidden}
+  .rt-chat{grid-column:2;grid-row:2;min-height:0;border-left:1px solid var(--line);border-top:0}
+  .rt-chat-b{overflow:hidden;padding:9px 8px;gap:6px}
+  .rt-main{overflow:hidden;padding:10px 11px;gap:8px}
 }
+/* 아주 좁은 화면: 표의 '주식수' 칸을 접어 2단이 눌리지 않게 한다 */
+@media(max-width:560px){
+  .rt-app{height:430px}
+  .rt-main .vx-ap-tb tr>*:nth-child(2){display:none}
+  .rt-kpi2{grid-template-columns:1fr}
+  .rt-kpi2 .vx-ap-k:nth-child(2){display:none}
+  .rt-q,.rt-a{font-size:9.5px}
+  .rtc-card li,.rtc-card-t{font-size:9px}
+  .rtc-card-btn span{padding:4px 8px;font-size:9px}
+}
+/* 좁은 화면에서는 대화 문장을 줄여 칸 안에 들어가게 한다 */
+@media(max-width:560px){ .rt-long{display:none} }
