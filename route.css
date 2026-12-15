@@ -66,7 +66,7 @@
 .rt-card.c3{background:linear-gradient(160deg,#ecfeff 0%,#a5f3fc 50%,#f0fdfa 100%)}
 
 /* 5. 정보 카드 */
-.rt-info{display:grid;grid-template-columns:1.55fr 1fr;overflow:hidden;border-radius:28px;background:#f5f6f8}
+.rt-info{display:grid;grid-template-columns:2.25fr 1fr;overflow:hidden;border-radius:28px;background:#f5f6f8}
 .rt-info-img{min-height:clamp(320px,32vw,440px);background:#0f1218}
 .rt-info-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:right top}
 .rt-info-txt{padding:clamp(28px,3vw,44px)}
@@ -126,7 +126,7 @@
 /* ===== 루트 AI 정보 카드: 스크린샷 → 앱 프레임 목업 ===== */
 .rt-info-app{display:flex;align-items:center;padding:clamp(16px,2vw,26px);background:linear-gradient(135deg,#eff6ff 0%,#dbeafe 55%,#e0f2fe 100%)}
 .rt-app{flex:1;min-width:0;width:100%;height:clamp(300px,30vw,420px)}
-.rt-grid{grid-template-columns:118px 1fr 218px}
+.rt-grid{grid-template-columns:118px 1fr 244px}
 .rt-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px 14px}
 .rt-kpi2{grid-template-columns:1fr 1fr;margin-bottom:0}
 
@@ -228,3 +228,9 @@
 }
 /* 좁은 화면에서는 대화 문장을 줄여 칸 안에 들어가게 한다 */
 @media(max-width:560px){ .rt-long{display:none} }
+/* 앱 프레임을 넓히고 오른쪽 설명 박스를 줄인다 (대화창이 더 오른쪽까지 오도록) */
+.rt-info-txt{padding:clamp(22px,2.3vw,32px)}
+.rt-info-name{margin-bottom:20px;font-size:1.12rem}
+.rt-info dl{gap:14px}
+.rt-info dt{font-size:12px}
+.rt-info dd{margin-top:2px;font-size:13.5px;line-height:1.5}
