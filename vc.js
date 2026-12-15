@@ -264,3 +264,38 @@
     }
   });
 })();
+
+/* ===== 앱 프레임이 뒤로 누워 있다가 스크롤하며 똑바로 서는 효과 =====
+   transform만 바꾸므로 스크롤이 버벅이지 않는다.
+   Service 페이지는 처음엔 hidden이라 위치를 못 재므로, 화면에 들어올 때(IntersectionObserver)와
+   주소가 바뀔 때(hashchange)도 다시 계산한다. 움직임 줄이기면 CSS에서 transform:none */
+(function(){
+  var els = Array.prototype.slice.call(document.querySelectorAll('.vx-tilt'));
+  if(!els.length) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var max = window.innerWidth <= 560 ? 9 : 20;   // 좁은 화면은 약하게 (글자가 찌그러진다)
+    for(var i = 0; i < els.length; i++){
+      var r = els[i].getBoundingClientRect();
+      if(!r.height){ continue; }                   // 아직 숨겨져 있으면 건드리지 않는다
+      var start = vh * 0.92, end = vh * 0.42;      // 아래에서 올라와 화면 가운데쯤에서 다 펴진다
+      var p = (start - r.top) / (start - end);
+      p = p < 0 ? 0 : (p > 1 ? 1 : p);
+      els[i].style.setProperty('--tilt', ((1 - p) * max).toFixed(2) + 'deg');
+    }
+  }
+  function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('hashchange', function(){ setTimeout(onScroll, 60); });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(onScroll, { threshold: [0, .15, .4, .7, 1] });
+    for(var j = 0; j < els.length; j++){ io.observe(els[j]); }
+  }
+  update();
+})();

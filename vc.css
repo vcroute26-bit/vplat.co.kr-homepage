@@ -270,3 +270,335 @@
   .vx-win-bar::before{left:9px;width:7px;height:7px;box-shadow:11px 0 0 #febc2e,22px 0 0 #28c840}
   .vx-win-bar::after{height:10px}
 }
+
+/* ===== 앱 프레임 목업 (스크린샷 대신 HTML로 그린 VCroute 화면) =====
+   기존 토큰(--brand/--tint/--ink/--line/--soft)만 쓴다. 새 색을 만들지 않는다.
+   03~05와 루트 AI가 같은 .vx-app 껍데기를 공유한다 */
+
+/* 앱이 들어가는 칸: 그라데이션이 창을 액자처럼 감싸도록 여백을 준다 */
+.vx-stage-app{display:flex;padding:clamp(16px,2vw,26px)}
+.vx-win-app{flex:1;min-width:0;width:100%;height:100%}
+/* 주소 표시줄에 글자를 넣는 변형 (기본 바는 회색 막대) */
+.vx-win-bar-url::after{content:none}
+.vx-win-bar-url em{font-style:normal;padding:3px 12px;border-radius:7px;background:#eef2f7;
+  color:var(--muted);font-size:11px;font-weight:600}
+
+/* 창 안: 왼쪽 메뉴 + 오른쪽 내용 */
+.vx-app{display:grid;grid-template-columns:148px 1fr;min-height:0;height:100%;background:#fff;text-align:left}
+.vx-app-side{display:flex;flex-direction:column;gap:14px;padding:16px 12px;border-right:1px solid var(--line);background:var(--soft)}
+.vx-app-logo{margin:0 0 2px 6px;font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--brand)}
+.vx-app-nav{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.vx-app-nav li{padding:7px 10px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.vx-app-nav li.on{background:var(--tint);color:var(--brand);font-weight:700}
+
+.vx-app-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.vx-app-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.vx-app-title{margin:0;font-size:13.5px;font-weight:800;color:var(--ink)}
+.vx-app-demo{padding:2px 7px;border-radius:5px;background:var(--tint);color:var(--brand);font-size:10.5px;font-weight:700}
+.vx-app-body{position:relative;flex:1;min-height:0}
+
+/* 패널: 기존 .vx-pane(가운데 정렬 flex)을 앱용 블록 배치로 되돌린다 */
+.vx-app-body .vx-pane{display:block;padding:14px 16px;overflow:hidden}
+.vx-show-dg .vx-app-body .vx-pane{padding:14px 16px}
+
+/* 하위 탭 — 패널마다 자기 것을 들고 있어 JS 없이 항상 활성 표시가 맞는다 */
+.vx-ap-tabs{display:flex;gap:4px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.vx-ap-tabs span{padding:6px 10px 8px;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.vx-ap-tabs span.on{color:var(--brand);font-weight:800;box-shadow:inset 0 -2px 0 var(--brand)}
+
+/* 카드와 묶음 */
+.vx-ap-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vx-ap-card{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.vx-ap-ct{margin:0 0 10px;font-size:11.5px;font-weight:800;color:var(--ink)}
+
+/* 키-값 목록 */
+.vx-ap-kv{display:grid;grid-template-columns:62px 1fr;gap:7px 10px;margin:0;font-size:11.5px}
+.vx-ap-kv dt{color:var(--faint);font-weight:600}
+.vx-ap-kv dd{margin:0;color:var(--ink-2);font-weight:600}
+
+/* 칩이 붙은 줄 목록 */
+.vx-ap-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.vx-ap-rows li{display:flex;align-items:center;gap:8px;font-size:11.5px}
+.vx-ap-rows b{flex:1;min-width:0;color:var(--ink-2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vx-ap-rows i{flex:none;font-style:normal;color:var(--faint);font-size:10.5px}
+.vx-ap-chip{flex:none;padding:3px 7px;border-radius:5px;background:#eef2f7;color:var(--muted);font-size:10px;font-weight:700}
+.vx-ap-chip.ok{background:#e9f7ef;color:#15803d}
+.vx-ap-chip.warn{background:#fef3c7;color:#b45309}
+
+/* KPI 카드 줄 */
+.vx-ap-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.vx-ap-k{padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.vx-ap-k span{display:block;font-size:10.5px;font-weight:600;color:var(--faint)}
+.vx-ap-k b{display:block;margin-top:3px;font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.vx-ap-k b i{margin-left:2px;font-style:normal;font-size:11px;font-weight:700;color:var(--muted)}
+.vx-ap-k b.neg{color:#dc2626}
+.vx-ap-k.warn{border-color:#fde68a;background:#fffbeb}
+.vx-ap-k.warn b{color:#b45309}
+
+/* 도넛 — conic-gradient 위에 흰 원을 얹어 고리를 만든다 */
+.vx-ap-donut{display:flex;align-items:center;gap:14px}
+.vx-ap-ring{position:relative;flex:none;width:104px;height:104px;border-radius:50%;
+  background:conic-gradient(var(--brand) 0 72.7%,#6366f1 72.7% 90.9%,#f59e0b 90.9% 100%)}
+.vx-ap-ring::after{content:"";position:absolute;inset:27%;border-radius:50%;background:#fff}
+.vx-ap-leg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:11.5px;color:var(--ink-2)}
+.vx-ap-leg li{display:flex;align-items:center;gap:7px;font-weight:600}
+.vx-ap-leg i{width:8px;height:8px;border-radius:50%;flex:none}
+.vx-ap-leg .c1{background:var(--brand)} .vx-ap-leg .c2{background:#6366f1} .vx-ap-leg .c3{background:#f59e0b}
+.vx-ap-leg b{color:var(--ink);font-weight:800}
+
+/* 표 */
+.vx-ap-tb{width:100%;border-collapse:collapse;font-size:11px}
+.vx-ap-tb th{padding:6px 8px;text-align:left;background:var(--soft);color:var(--faint);font-weight:700;font-size:10.5px}
+.vx-ap-tb td{padding:6px 8px;border-top:1px solid var(--line);color:var(--ink-2);font-weight:600}
+.vx-ap-tb tr.sum td{background:var(--soft);color:var(--ink);font-weight:800}
+.vx-ap-tb .up{color:#15803d;font-weight:800}
+.vx-ap-tb .down{color:#dc2626;font-weight:800}
+
+/* 진단 결과 */
+.vx-ap-res{grid-template-columns:1fr 1.25fr}
+.vx-ap-score{padding:16px 18px;border-radius:14px;background:var(--brand);color:#fff}
+.vx-ap-sl{margin:0;font-size:11.5px;font-weight:700;opacity:.9}
+.vx-ap-sn{margin:4px 0 0;font-size:13px;font-weight:700}
+.vx-ap-sn b{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.vx-ap-st{margin:8px 0 0;font-size:12.5px;font-weight:700}
+.vx-ap-st em{font-style:normal;color:#bfdbfe}
+.vx-ap-sm{margin:10px 0 0;padding-top:9px;border-top:1px solid rgba(255,255,255,.25);font-size:11px;opacity:.9}
+.vx-ap-bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.vx-ap-bars li{display:grid;grid-template-columns:44px 1fr 14px;align-items:center;gap:10px;font-size:11.5px}
+.vx-ap-bars span{color:var(--muted);font-weight:600}
+.vx-ap-bars i{display:block;height:6px;border-radius:3px;background:#e8ecf2}
+.vx-ap-bars em{display:block;height:100%;width:var(--v);border-radius:3px;background:var(--brand)}
+.vx-ap-bars i.low em{background:#f59e0b}
+.vx-ap-bars b{color:var(--ink);font-weight:800;text-align:right}
+
+/* 태블릿: 칸을 조금 키우고 메뉴를 좁힌다 */
+@media(max-width:860px){
+  .vx-show-app{--vx-stage-h:430px}
+  .vx-app{grid-template-columns:124px 1fr}
+}
+/* 휴대폰: 왼쪽 메뉴를 프레임 위쪽 가로 스크롤 탭으로 바꾸고 2단을 1단으로 */
+@media(max-width:560px){
+  .vx-show-app{--vx-stage-h:460px}
+  .vx-app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .vx-app-side{flex-direction:row;align-items:center;gap:6px;padding:7px 10px;
+    border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .vx-app-side::-webkit-scrollbar{display:none}
+  .vx-app-logo{display:none}
+  .vx-app-nav{flex-direction:row;gap:5px}
+  .vx-app-nav li{padding:5px 9px;font-size:11px;white-space:nowrap}
+  .vx-app-head{padding:9px 12px}
+  .vx-app-body .vx-pane{padding:11px 12px}
+  .vx-ap-2{grid-template-columns:1fr;gap:10px}
+  .vx-ap-res{grid-template-columns:1fr}
+  .vx-ap-kpi{grid-template-columns:repeat(2,1fr)}
+  .vx-ap-donut{gap:10px}
+  .vx-ap-ring{width:84px;height:84px}
+}
+
+/* --- 03 목업 보정 --- */
+/* 칸 높이를 내용에 맞게 낮춘다 (원래 값은 가로로 긴 스크린샷 기준이라 아래가 비었다) */
+.vx-show-app{--vx-stage-h:clamp(430px,37vw,540px)}
+/* 패널을 세로 flex로 바꿔 내용이 아래까지 차게 한다 */
+.vx-app-body .vx-pane{display:flex;flex-direction:column;gap:12px}
+.vx-app-body .vx-pane>.vx-ap-2,.vx-app-body .vx-pane>.vx-ap-card{flex:1;min-height:0}
+.vx-ap-2{margin:0}
+/* 그리드 자식의 기본 min-width:auto 때문에 표가 프레임 밖으로 삐져나가던 것 */
+.vx-ap-card,.vx-ap-2>*{min-width:0}
+.vx-ap-tb{table-layout:fixed}
+.vx-ap-tb th,.vx-ap-tb td{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 캡테이블: 도넛보다 표에 폭을 더 준다 */
+.vx-ap-cap{grid-template-columns:.82fr 1.18fr}
+/* 근거 문서 줄 (실제 화면처럼 출처를 보여 준다) */
+.vx-ap-src{display:flex;align-items:center;gap:6px;margin:0;font-size:10.5px;color:var(--faint);font-weight:600}
+.vx-ap-src b{color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:560px){
+  .vx-ap-cap{grid-template-columns:1fr}
+  .vx-app-body .vx-pane{gap:10px}
+}
+/* 기존 .vx-pane의 align-items:center가 세로 flex에서는 가로 가운데 정렬이 된다 — 전체 폭을 쓰게 되돌림 */
+.vx-app-body .vx-pane{align-items:stretch;justify-content:flex-start}
+
+/* --- 03 목업 보정 2 --- */
+/* 가로로 넘치던 원인: 그리드/플렉스 자식의 기본 min-width:auto 때문에
+   가로 스크롤(overflow-x:auto)이 먹지 않고 칸 자체가 내용만큼 벌어졌다 */
+.vx-app-side,.vx-app-body,.vx-ap-tabs,.vx-ap-kpi{min-width:0}
+.vx-ap-tabs{overflow-x:auto;scrollbar-width:none}
+.vx-ap-tabs::-webkit-scrollbar{display:none}
+/* 2단이 유지되는 좁은 폭(≈900~1200)에서 37vw로는 높이가 모자라 내용이 잘렸다 */
+.vx-show-app{--vx-stage-h:clamp(500px,38vw,560px)}
+@media(max-width:860px){ .vx-show-app{--vx-stage-h:470px} }
+@media(max-width:560px){
+  .vx-show-app{--vx-stage-h:540px}
+  .vx-ap-kv{grid-template-columns:56px 1fr;gap:5px 8px;font-size:11px}
+  .vx-ap-card{padding:10px 12px}
+  .vx-ap-tabs span{padding:5px 8px 7px;font-size:11px}
+}
+/* 넘침이 상위에서도 연쇄로 생긴다 — 칸(stage) → 창 → 앱 → 본문까지 모두 줄어들 수 있게 한다 */
+.vx-show-dg>.vx-stage,.vx-stage-app,.vx-win-app,.vx-app,.vx-app-main,.vx-app-body,.vx-app-body .vx-pane{min-width:0}
+.vx-stage-app{overflow:hidden}
+
+/* --- 03 목업 보정 3: 폭별 미세 조정 --- */
+/* 2단이 유지되는 구간은 칸이 좁아 높이가 조금 더 필요하다 */
+.vx-show-app{--vx-stage-h:clamp(530px,38vw,560px)}
+/* 좁은 2단에서 도넛이 범례 자리를 다 먹어 글자가 잘리던 것 */
+@media(max-width:1200px){
+  .vx-ap-ring{width:78px;height:78px}
+  .vx-ap-leg{font-size:10.5px;gap:6px}
+  .vx-ap-kv{grid-template-columns:56px 1fr}
+}
+/* 휴대폰: 1단이라 세로가 길어진다. KPI는 네 칸 한 줄로 눌러 높이를 아낀다 */
+@media(max-width:560px){
+  .vx-show-app{--vx-stage-h:620px}
+  .vx-ap-kpi{grid-template-columns:repeat(4,1fr);gap:5px}
+  .vx-ap-k{padding:7px 7px}
+  .vx-ap-k span{font-size:9.5px}
+  .vx-ap-k b{font-size:13px}
+  .vx-ap-k b i{font-size:9.5px}
+  .vx-ap-ring{width:72px;height:72px}
+}
+/* 휴대폰 캡테이블: 합계 줄까지 들어가도록 표와 도넛을 조금 더 조인다 */
+@media(max-width:560px){
+  .vx-ap-tb th,.vx-ap-tb td{padding:4px 6px}
+  .vx-ap-ring{width:66px;height:66px}
+  .vx-ap-leg{gap:5px}
+}
+
+/* ===== 04 추천 화면용 컴포넌트 ===== */
+/* 이름 + 보조설명 + 적합도 막대 한 줄 */
+.vx-ap-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.vx-ap-list li{display:flex;align-items:center;gap:10px;min-width:0}
+.vx-ap-ln{flex:1;min-width:0}
+.vx-ap-ln b{display:block;font-size:11.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vx-ap-ln span{display:block;margin-top:2px;font-size:10px;font-weight:600;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vx-ap-fit{flex:none;display:flex;align-items:center;gap:7px;width:82px}
+.vx-ap-fit i{flex:1;height:5px;border-radius:3px;background:#e8ecf2}
+.vx-ap-fit em{display:block;height:100%;width:var(--v);border-radius:3px;background:var(--brand)}
+.vx-ap-fit b{font-size:10.5px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+
+/* 걸러낸 조건 칩 */
+.vx-ap-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:2px}
+.vx-ap-chips span{padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.vx-ap-chips span.on{border-color:transparent;background:var(--tint);color:var(--brand);font-weight:700}
+
+/* 펀드 표: 이름 칸을 넓게 */
+.vx-ap-tb4 th:first-child,.vx-ap-tb4 td:first-child{width:44%}
+
+/* 투자자 보드(칸반) */
+.vx-ap-board{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;min-height:0}
+.vx-ap-col{display:flex;flex-direction:column;gap:6px;min-width:0;padding:9px 8px;border-radius:10px;background:var(--soft)}
+.vx-ap-colh{margin:0;display:flex;align-items:center;justify-content:space-between;gap:4px;
+  font-size:10px;font-weight:700;color:var(--muted)}
+.vx-ap-colh b{color:var(--ink);font-weight:800}
+.vx-ap-mini{padding:7px 8px;border-radius:8px;background:#fff;border:1px solid var(--line);
+  font-size:10px;font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+@media(max-width:1200px){
+  .vx-ap-fit{width:68px}
+  .vx-ap-board{gap:6px}
+  .vx-ap-col{padding:7px 6px}
+}
+/* 휴대폰: 보드 다섯 칸은 가로로 넘기게 한다 */
+@media(max-width:560px){
+  .vx-ap-board{grid-template-columns:repeat(5,minmax(104px,1fr));overflow-x:auto;scrollbar-width:none}
+  .vx-ap-board::-webkit-scrollbar{display:none}
+  .vx-ap-chips span{font-size:10px;padding:3px 8px}
+  .vx-ap-fit{width:60px}
+}
+/* 04 보정: TOP 5 다섯째 줄이 잘려서 줄 간격을 조이고, 보드는 아래까지 펴지게 한다 */
+.vx-app-body .vx-pane>.vx-ap-board{flex:1}
+.vx-ap-list{gap:7px}
+.vx-ap-ln span{margin-top:1px}
+.vx-ap-list li{min-height:0}
+@media(max-width:1200px){ .vx-ap-list{gap:6px} }
+/* 휴대폰: 요약 화면의 둘째 카드는 접는다 (같은 내용이 위 KPI "서둘러야 할"에 이미 있다) */
+@media(max-width:560px){ .vx-ap-sum>:nth-child(2){display:none} }
+/* TOP 5 다섯째 줄이 간신히 넘쳤다 — 칸을 조금 키우고 카드 안쪽 여백을 줄인다 */
+.vx-show-app{--vx-stage-h:clamp(540px,38vw,578px)}
+.vx-ap-ct{margin-bottom:8px}
+.vx-ap-card{padding:11px 13px}
+/* 요약 화면의 TOP 5만 국소적으로 조인다 (전체 높이를 더 키우면 03이 비어 보인다) */
+.vx-ap-sum .vx-ap-list{gap:5px}
+.vx-ap-sum .vx-ap-ln span{font-size:9.5px}
+.vx-ap-sum .vx-ap-ln b{font-size:11px}
+/* 요약 화면만 KPI 줄을 압축해 TOP 5 다섯 줄 자리를 만든다 */
+.vx-pane-sum .vx-ap-kpi{margin-bottom:0}
+.vx-pane-sum .vx-ap-k{padding:7px 10px}
+.vx-pane-sum .vx-ap-k b{font-size:15px}
+.vx-pane-sum .vx-ap-k span{font-size:10px}
+
+/* ===== 05 콜드메일 화면용 컴포넌트 ===== */
+/* 3단계 표시 */
+.vx-ap-steps{display:flex;align-items:center;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.vx-ap-steps::-webkit-scrollbar{display:none}
+.vx-ap-steps span{display:flex;align-items:center;gap:6px;padding:5px 10px 5px 6px;border-radius:999px;
+  background:var(--soft);font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.vx-ap-steps i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;flex:none;
+  background:#dfe5ee;color:#fff;font-style:normal;font-size:9.5px;font-weight:800}
+.vx-ap-steps span.on{background:var(--tint);color:var(--brand)}
+.vx-ap-steps span.on i{background:var(--brand)}
+.vx-ap-steps span.done i{background:#86a9e8}
+
+/* 재료 여섯 칸 */
+.vx-ap-g6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vx-ap-box{display:flex;flex-direction:column;gap:5px;min-width:0;padding:10px 11px;
+  border:1px solid var(--line);border-radius:10px;background:#fff}
+.vx-ap-box p{display:flex;align-items:center;gap:5px;margin:0;font-size:10px;font-weight:800;color:var(--faint)}
+.vx-ap-box b{font-size:10.5px;font-weight:600;line-height:1.5;color:var(--ink-2)}
+.vx-ap-auto{padding:1px 5px;border-radius:4px;background:var(--tint);color:var(--brand);font-size:8.5px;font-weight:800}
+
+/* 메일 제목 */
+.vx-ap-cm{grid-template-columns:1fr 1.05fr}
+.vx-ap-subj{margin:0;padding:9px 11px;border-radius:9px;background:var(--tint);
+  font-size:11px;font-weight:800;color:var(--brand);line-height:1.5}
+
+/* 투자자가 받는 메일 */
+.vx-ap-mail{display:flex;flex-direction:column;min-height:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.vx-ap-mh{padding:10px 13px;border-bottom:1px solid var(--line);background:var(--soft)}
+.vx-ap-mf{margin:0;font-size:10px;font-weight:600;color:var(--faint)}
+.vx-ap-ms{margin:3px 0 0;font-size:11.5px;font-weight:800;color:var(--ink)}
+.vx-ap-mb{flex:1;min-height:0;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.vx-ap-mb p{margin:0;font-size:10.5px;line-height:1.6;color:var(--ink-2);font-weight:600}
+.vx-ap-mb b{color:var(--ink);font-weight:800}
+.vx-ap-m3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.vx-ap-m3 div{padding:8px 10px;border-radius:9px;background:var(--soft)}
+.vx-ap-m3 span{display:block;font-size:9.5px;font-weight:700;color:var(--faint)}
+.vx-ap-m3 b{display:block;margin-top:2px;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.vx-ap-mcond{padding:7px 10px;border-radius:8px;background:var(--tint);color:var(--brand)!important;font-weight:700!important}
+.vx-ap-btns{display:flex;gap:6px;padding:10px 13px;border-top:1px solid var(--line);background:var(--soft)}
+.vx-ap-btns span{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;
+  font-size:10.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.vx-ap-btns .pri{border-color:transparent;background:var(--brand);color:#fff}
+.vx-ap-btns .ghost{color:var(--faint)}
+
+/* ===== 스크롤하며 펴지는 기울기 (vc.js가 --tilt를 0도까지 줄인다) ===== */
+.vx-tilt{transform:perspective(1400px) rotateX(var(--tilt,0deg));transform-origin:50% 100%}
+@media(prefers-reduced-motion:reduce){ .vx-tilt{transform:none} }
+
+@media(max-width:1200px){ .vx-ap-cm{grid-template-columns:1fr 1fr} }
+@media(max-width:560px){
+  .vx-ap-g6{grid-template-columns:1fr 1fr;gap:6px}
+  .vx-ap-box{padding:8px 9px}
+  .vx-ap-cm{grid-template-columns:1fr}
+  .vx-ap-m3{gap:5px}
+  .vx-ap-m3 div{padding:6px 7px}
+  .vx-ap-m3 b{font-size:11px}
+  .vx-ap-btns{padding:8px 10px;gap:5px}
+  .vx-ap-btns span{padding:5px 9px;font-size:10px}
+}
+/* 05 보정: 내용이 아래까지 차도록, 그리고 휴대폰에서는 05만 칸을 키운다
+   (03·04는 지금 높이로 꽉 차므로 공통 높이를 올리면 그쪽이 비어 보인다) */
+.vx-app-body .vx-pane>.vx-ap-g6,.vx-app-body .vx-pane>.vx-ap-mail{flex:1}
+@media(max-width:560px){ .vx-show-cm{--vx-stage-h:700px} }
+/* 티저 메일 상단: 펀드 조건에 맞는 항목을 붙여 주는 부분이 이 메일의 핵심 */
+.vx-ap-mlb{font-size:9.5px!important;font-weight:800!important;color:var(--faint)!important}
+.vx-ap-mln{font-size:12px!important;font-weight:800!important;color:var(--ink)!important;line-height:1.5!important}
+.vx-ap-mtags{display:flex;flex-wrap:wrap;gap:5px}
+.vx-ap-mtags span{padding:4px 9px;border-radius:999px;border:1px solid #c7d8f5;background:var(--tint);
+  color:var(--brand);font-size:9.5px;font-weight:700;white-space:nowrap}
+@media(max-width:560px){ .vx-ap-mtags span{font-size:9px;padding:3px 7px} }
+/* 태그가 들어가며 본문이 길어졌다 — 간격과 지표 칸을 조여 투자 조건 줄까지 들어가게 */
+.vx-ap-mb{gap:6px;padding:10px 13px}
+.vx-ap-m3 div{padding:6px 9px}
+.vx-ap-m3 b{font-size:12px}
+.vx-ap-mcond{padding:6px 9px;font-size:10px!important}

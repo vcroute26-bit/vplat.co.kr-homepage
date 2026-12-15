@@ -113,3 +113,17 @@
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
   relayout();
 })();
+
+/* ===== 루트 AI 정보 카드: 화면에 들어오면 한 번만 재생 =====
+   질문 → 타이핑 → 답변 → 변경 카드 → [적용] 강조 → 값 갱신
+   JS가 돌 때만 .rt-js를 붙인다(안 돌면 '적용 전' 상태가 그대로 보인다) */
+(function(){
+  var app = document.querySelector('.rt-app');
+  if(!app) return;
+  app.classList.add('rt-js');
+  if(!('IntersectionObserver' in window)){ app.classList.add('play'); return; }
+  var io = new IntersectionObserver(function(entries){
+    if(entries[0].isIntersecting){ app.classList.add('play'); io.disconnect(); }
+  }, { threshold: .35 });
+  io.observe(app);
+})();
