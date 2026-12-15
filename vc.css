@@ -590,3 +590,15 @@
    (03·04는 지금 높이로 꽉 차므로 공통 높이를 올리면 그쪽이 비어 보인다) */
 .vx-app-body .vx-pane>.vx-ap-g6,.vx-app-body .vx-pane>.vx-ap-mail{flex:1}
 @media(max-width:560px){ .vx-show-cm{--vx-stage-h:700px} }
+/* 티저 메일 상단: 펀드 조건에 맞는 항목을 붙여 주는 부분이 이 메일의 핵심 */
+.vx-ap-mlb{font-size:9.5px!important;font-weight:800!important;color:var(--faint)!important}
+.vx-ap-mln{font-size:12px!important;font-weight:800!important;color:var(--ink)!important;line-height:1.5!important}
+.vx-ap-mtags{display:flex;flex-wrap:wrap;gap:5px}
+.vx-ap-mtags span{padding:4px 9px;border-radius:999px;border:1px solid #c7d8f5;background:var(--tint);
+  color:var(--brand);font-size:9.5px;font-weight:700;white-space:nowrap}
+@media(max-width:560px){ .vx-ap-mtags span{font-size:9px;padding:3px 7px} }
+/* 태그가 들어가며 본문이 길어졌다 — 간격과 지표 칸을 조여 투자 조건 줄까지 들어가게 */
+.vx-ap-mb{gap:6px;padding:10px 13px}
+.vx-ap-m3 div{padding:6px 9px}
+.vx-ap-m3 b{font-size:12px}
+.vx-ap-mcond{padding:6px 9px;font-size:10px!important}
