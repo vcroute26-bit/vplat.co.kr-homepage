@@ -496,12 +496,126 @@
         <h2 class="vx-h">진단한 우리 회사에 맞춰<br>펀드와 투자자를 추천합니다</h2>
         <p class="vx-p">검색 때의 1차 추천에서 한 걸음 더, 우리 회사 자료로 단계·분야·지역·여력을 다시 맞춰 지금 담을 곳을 골라 줍니다.</p>
       </div>
-      <div class="vx-show vx-show-dg vx-in">
-        <div class="vx-stage">
-          <div class="vx-pane on"><div class="vx-win"><span class="vx-win-bar"></span><img src="image/mt-summary.jpg" alt="펀드 요약 화면: 지금 투자 가능·딱 맞는 펀드 수, 우리에게 맞는 펀드 TOP 5, 서둘러야 할 펀드" width="1400" height="845" loading="lazy"></div></div>
-          <div class="vx-pane"><div class="vx-win"><span class="vx-win-bar"></span><img src="image/mt-funds.jpg" alt="펀드 화면: 2,760개 펀드를 우리 맞춤순으로 정렬하고 단계·분야·지역 맞음 표시와 매칭에 담기 버튼" width="1400" height="915" loading="lazy"></div></div>
-          <div class="vx-pane"><div class="vx-win"><span class="vx-win-bar"></span><img src="image/mt-investors.jpg" alt="투자자 화면: 우리 분야 맞춤순 투자사 목록과 지역·투자 규모·단계·투자 분야" width="1400" height="925" loading="lazy"></div></div>
-          <div class="vx-pane"><div class="vx-win"><span class="vx-win-bar"></span><img src="image/mt-board.jpg" alt="투자자 보드 화면: 후보·연락함·관심·미팅·실사 단계별 투자사 수 막대와 단계별 카드" width="1400" height="860" loading="lazy"></div></div>
+      <div class="vx-show vx-show-dg vx-show-app vx-in">
+        <!-- 앱 프레임 목업 — 03과 같은 .vx-app 껍데기를 재사용한다 -->
+        <div class="vx-stage vx-stage-app">
+          <div class="vx-win vx-win-app" aria-hidden="true">
+            <span class="vx-win-bar vx-win-bar-url"><em>vcroute.com</em></span>
+            <div class="vx-app">
+              <aside class="vx-app-side">
+                <p class="vx-app-logo">VCroute</p>
+                <ul class="vx-app-nav">
+                  <li>대시보드</li>
+                  <li>기업 진단</li>
+                  <li class="on">펀드 추천</li>
+                  <li>투자자</li>
+                  <li>콜드메일</li>
+                  <li>루트 AI</li>
+                </ul>
+              </aside>
+              <div class="vx-app-main">
+                <div class="vx-app-head">
+                  <p class="vx-app-title">펀드 추천</p>
+                  <span class="vx-app-demo">데모 회사</span>
+                </div>
+                <div class="vx-app-body">
+
+                  <div class="vx-pane on vx-pane-sum">
+                    <div class="vx-ap-tabs"><span class="on">펀드 요약</span><span>펀드</span><span>투자자</span><span>투자자 보드</span></div>
+                    <div class="vx-ap-kpi">
+                      <div class="vx-ap-k"><span>전체 펀드</span><b>2,760<i>개</i></b></div>
+                      <div class="vx-ap-k"><span>우리에게 맞는</span><b>314<i>개</i></b></div>
+                      <div class="vx-ap-k warn"><span>서둘러야 할</span><b>83<i>개</i></b></div>
+                      <div class="vx-ap-k"><span>결성 예정</span><b>38<i>개</i></b></div>
+                    </div>
+                    <div class="vx-ap-2 vx-ap-sum">
+                      <div class="vx-ap-card">
+                        <p class="vx-ap-ct">우리에게 맞는 펀드 TOP 5</p>
+                        <ul class="vx-ap-list">
+                          <li><div class="vx-ap-ln"><b>한빛 스케일업 2026 펀드</b><span>Seed · ICT · 경북 · 결성 420억</span></div><div class="vx-ap-fit"><i style="--v:92%"><em></em></i><b>92%</b></div></li>
+                          <li><div class="vx-ap-ln"><b>새길 초기투자 1호</b><span>Seed · 전분야 · 전국 · 결성 300억</span></div><div class="vx-ap-fit"><i style="--v:88%"><em></em></i><b>88%</b></div></li>
+                          <li><div class="vx-ap-ln"><b>두루 ICT 혁신펀드</b><span>Pre-A · ICT · 수도권 · 결성 550억</span></div><div class="vx-ap-fit"><i style="--v:81%"><em></em></i><b>81%</b></div></li>
+                          <li><div class="vx-ap-ln"><b>온길 소부장 2호</b><span>Seed · 제조 · 영남 · 결성 260억</span></div><div class="vx-ap-fit"><i style="--v:76%"><em></em></i><b>76%</b></div></li>
+                          <li><div class="vx-ap-ln"><b>바른 지역혁신 3호</b><span>Seed · 전분야 · 경북 · 결성 180억</span></div><div class="vx-ap-fit"><i style="--v:71%"><em></em></i><b>71%</b></div></li>
+                        </ul>
+                      </div>
+                      <div class="vx-ap-card">
+                        <p class="vx-ap-ct">서둘러야 할 펀드</p>
+                        <ul class="vx-ap-rows">
+                          <li><span class="vx-ap-chip warn">D-18</span><b>한빛 스케일업 2026</b><i>잔액 84억</i></li>
+                          <li><span class="vx-ap-chip warn">D-31</span><b>온길 소부장 2호</b><i>잔액 41억</i></li>
+                          <li><span class="vx-ap-chip">D-55</span><b>바른 지역혁신 3호</b><i>잔액 62억</i></li>
+                        </ul>
+                        <p class="vx-ap-src">소진율 80% 이상이거나 <b>만기 6개월 이내</b></p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="vx-pane">
+                    <div class="vx-ap-tabs"><span>펀드 요약</span><span class="on">펀드</span><span>투자자</span><span>투자자 보드</span></div>
+                    <div class="vx-ap-chips"><span class="on">단계 Seed</span><span class="on">분야 ICT</span><span class="on">지역 경북</span><span>투자 여력 있음</span><span>결성 예정 포함</span></div>
+                    <div class="vx-ap-card">
+                      <p class="vx-ap-ct">맞춤순 314개</p>
+                      <table class="vx-ap-tb vx-ap-tb4">
+                        <tr><th>펀드</th><th>소진율</th><th>투자 가능 잔액</th><th>적합도</th></tr>
+                        <tr><td>한빛 스케일업 2026 펀드</td><td>80%</td><td>84억</td><td class="up">92%</td></tr>
+                        <tr><td>새길 초기투자 1호</td><td>62%</td><td>114억</td><td class="up">88%</td></tr>
+                        <tr><td>두루 ICT 혁신펀드</td><td>45%</td><td>302억</td><td class="up">81%</td></tr>
+                        <tr><td>온길 소부장 2호</td><td>84%</td><td>41억</td><td class="up">76%</td></tr>
+                        <tr><td>바른 지역혁신 3호</td><td>66%</td><td>62억</td><td class="up">71%</td></tr>
+                      </table>
+                    </div>
+                  </div>
+
+                  <div class="vx-pane">
+                    <div class="vx-ap-tabs"><span>펀드 요약</span><span>펀드</span><span class="on">투자자</span><span>투자자 보드</span></div>
+                    <div class="vx-ap-chips"><span class="on">우리 분야 맞춤순</span><span>지역 경북·대구</span><span>Seed 집행</span></div>
+                    <div class="vx-ap-card">
+                      <p class="vx-ap-ct">투자사 47곳</p>
+                      <ul class="vx-ap-list">
+                        <li><div class="vx-ap-ln"><b>한빛벤처스</b><span>서울 · 5~20억 · Seed~Pre-A · ICT·제조</span></div><div class="vx-ap-fit"><i style="--v:90%"><em></em></i><b>90%</b></div></li>
+                        <li><div class="vx-ap-ln"><b>새길파트너스</b><span>대구 · 3~10억 · Seed · 전분야</span></div><div class="vx-ap-fit"><i style="--v:85%"><em></em></i><b>85%</b></div></li>
+                        <li><div class="vx-ap-ln"><b>두루인베스트먼트</b><span>서울 · 10~50억 · Pre-A~A · ICT</span></div><div class="vx-ap-fit"><i style="--v:78%"><em></em></i><b>78%</b></div></li>
+                        <li><div class="vx-ap-ln"><b>온길캐피탈</b><span>경북 · 2~8억 · Seed · 제조·소부장</span></div><div class="vx-ap-fit"><i style="--v:74%"><em></em></i><b>74%</b></div></li>
+                        <li><div class="vx-ap-ln"><b>바른벤처투자</b><span>부산 · 5~15억 · Seed~Pre-A · 전분야</span></div><div class="vx-ap-fit"><i style="--v:69%"><em></em></i><b>69%</b></div></li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="vx-pane">
+                    <div class="vx-ap-tabs"><span>펀드 요약</span><span>펀드</span><span>투자자</span><span class="on">투자자 보드</span></div>
+                    <div class="vx-ap-board">
+                      <div class="vx-ap-col">
+                        <p class="vx-ap-colh">후보 <b>12</b></p>
+                        <span class="vx-ap-mini">두루인베스트먼트</span>
+                        <span class="vx-ap-mini">바른벤처투자</span>
+                        <span class="vx-ap-mini">가온파트너스</span>
+                      </div>
+                      <div class="vx-ap-col">
+                        <p class="vx-ap-colh">연락함 <b>7</b></p>
+                        <span class="vx-ap-mini">새길파트너스</span>
+                        <span class="vx-ap-mini">온길캐피탈</span>
+                      </div>
+                      <div class="vx-ap-col">
+                        <p class="vx-ap-colh">관심 <b>4</b></p>
+                        <span class="vx-ap-mini">한빛벤처스</span>
+                        <span class="vx-ap-mini">누리벤처스</span>
+                      </div>
+                      <div class="vx-ap-col">
+                        <p class="vx-ap-colh">미팅 <b>3</b></p>
+                        <span class="vx-ap-mini">한빛벤처스</span>
+                      </div>
+                      <div class="vx-ap-col">
+                        <p class="vx-ap-colh">실사 <b>1</b></p>
+                        <span class="vx-ap-mini">새길파트너스</span>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="vx-menu">
           <div class="vx-caps">
