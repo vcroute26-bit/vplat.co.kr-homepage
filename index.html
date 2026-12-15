@@ -646,11 +646,97 @@
         <h2 class="vx-h">추천받은 투자자에게<br>보낼 메일까지</h2>
         <p class="vx-p">회사 자료로 티저를 만들고, 투자자에 맞춰 콜드메일의 제목과 내용을 구성합니다. 현역 심사역과 함께 만든 티저·콜드메일 형식이에요.</p>
       </div>
-      <div class="vx-show vx-show-dg vx-in">
-        <div class="vx-stage">
-          <div class="vx-pane on"><div class="vx-win"><span class="vx-win-bar"></span><img src="image/cm-material.jpg" alt="재료 화면: 문제·해결·시장·고객 실적·주요 지표·팀 칸과 회사정보에서 자동으로 들어가는 항목" width="1400" height="710" loading="lazy"></div></div>
-          <div class="vx-pane"><div class="vx-win"><span class="vx-win-bar"></span><img src="image/cm-send.jpg" alt="콜드메일 화면: 받는 투자사의 펀드 조건에 맞춰 고른 회사 프로필 태그와 메일 제목이 강조된 모습" width="910" height="450" loading="lazy"></div></div>
-          <div class="vx-pane vx-mailpane" data-dwell="10000"><div class="vx-mailframe"><img src="image/cm-received.png" alt="투자자가 받는 티저 메일: 인사말과 회사 소개, 핵심 지표, 투자 조건, 그리고 IR 자료 받기·미팅·거절 버튼" width="563" height="1252" loading="lazy"></div></div>
+      <div class="vx-show vx-show-dg vx-show-app vx-show-cm vx-in">
+        <!-- 앱 프레임 목업 — 03·04와 같은 껍데기. .vx-tilt는 스크롤하며 펴지는 효과 -->
+        <div class="vx-stage vx-stage-app">
+          <div class="vx-win vx-win-app vx-tilt" aria-hidden="true">
+            <span class="vx-win-bar vx-win-bar-url"><em>vcroute.com</em></span>
+            <div class="vx-app">
+              <aside class="vx-app-side">
+                <p class="vx-app-logo">VCroute</p>
+                <ul class="vx-app-nav">
+                  <li>대시보드</li>
+                  <li>기업 진단</li>
+                  <li>펀드 추천</li>
+                  <li>투자자</li>
+                  <li class="on">콜드메일</li>
+                  <li>루트 AI</li>
+                </ul>
+              </aside>
+              <div class="vx-app-main">
+                <div class="vx-app-head">
+                  <p class="vx-app-title">콜드메일</p>
+                  <span class="vx-app-demo">데모 회사</span>
+                </div>
+                <div class="vx-app-body">
+
+                  <div class="vx-pane on">
+                    <div class="vx-ap-steps"><span class="on"><i>1</i>재료 정리</span><span><i>2</i>메일 작성</span><span><i>3</i>투자자 수신</span></div>
+                    <div class="vx-ap-g6">
+                      <div class="vx-ap-box"><p>문제<span class="vx-ap-auto">자동</span></p><b>중소 제조사는 재고·발주를 엑셀로 관리해 결품과 과잉이 반복된다</b></div>
+                      <div class="vx-ap-box"><p>해결<span class="vx-ap-auto">자동</span></p><b>입출고 기록으로 수요를 예측해 발주 시점과 수량을 추천</b></div>
+                      <div class="vx-ap-box"><p>시장</p><b>국내 제조 SCM SaaS · 연 1.2조원 · 디지털 전환 지원 확대</b></div>
+                      <div class="vx-ap-box"><p>고객·실적<span class="vx-ap-auto">자동</span></p><b>유료 고객 12곳 · 재구매율 83% · 2025 매출 8,500만원</b></div>
+                      <div class="vx-ap-box"><p>주요 지표</p><b>MRR 1,180만원 · 전월 대비 +14% · 이탈률 2.1%</b></div>
+                      <div class="vx-ap-box"><p>팀<span class="vx-ap-auto">자동</span></p><b>대표 홍길동(제조 SCM 10년) 외 8명 · 연구원 2명</b></div>
+                    </div>
+                    <p class="vx-ap-src"><b>회사정보·재무·기술력</b>에서 가져온 항목은 자동으로 채워집니다</p>
+                  </div>
+
+                  <div class="vx-pane">
+                    <div class="vx-ap-steps"><span class="done"><i>1</i>재료 정리</span><span class="on"><i>2</i>메일 작성</span><span><i>3</i>투자자 수신</span></div>
+                    <div class="vx-ap-2 vx-ap-cm">
+                      <div class="vx-ap-card">
+                        <p class="vx-ap-ct">받는 투자사</p>
+                        <ul class="vx-ap-rows">
+                          <li><span class="vx-ap-chip ok">1순위</span><b>한빛벤처스</b><i>적합도 90%</i></li>
+                        </ul>
+                        <p class="vx-ap-ct" style="margin-top:12px">펀드 조건에서 뽑은 매칭 포인트</p>
+                        <div class="vx-ap-chips">
+                          <span class="on">단계 Seed 일치</span>
+                          <span class="on">지역 경북 의무투자</span>
+                          <span class="on">분야 ICT·제조</span>
+                          <span>잔액 84억 · 소진 D-18</span>
+                        </div>
+                      </div>
+                      <div class="vx-ap-card">
+                        <p class="vx-ap-ct">메일 제목</p>
+                        <p class="vx-ap-subj">경북 ICT 제조 SaaS · 재구매율 83% · Seed 3억 유치 중</p>
+                        <p class="vx-ap-ct" style="margin-top:12px">본문에 들어가는 프로필</p>
+                        <ul class="vx-ap-rows">
+                          <li><span class="vx-ap-chip">지표</span><b>MRR 1,180만원 · +14%</b><i>자동</i></li>
+                          <li><span class="vx-ap-chip">고객</span><b>유료 12곳 · 재구매 83%</b><i>자동</i></li>
+                          <li><span class="vx-ap-chip">조건</span><b>Seed 3억 · 밸류 30억</b><i>입력</i></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="vx-pane" data-dwell="7000">
+                    <div class="vx-ap-steps"><span class="done"><i>1</i>재료 정리</span><span class="done"><i>2</i>메일 작성</span><span class="on"><i>3</i>투자자 수신</span></div>
+                    <div class="vx-ap-mail">
+                      <div class="vx-ap-mh">
+                        <p class="vx-ap-mf">데모앱 홍길동 &lt;hello@demolab.example&gt;</p>
+                        <p class="vx-ap-ms">경북 ICT 제조 SaaS · 재구매율 83% · Seed 3억 유치 중</p>
+                      </div>
+                      <div class="vx-ap-mb">
+                        <p>한빛벤처스 심사역님, 안녕하세요.</p>
+                        <p>중소 제조사의 재고·발주를 AI로 예측하는 SaaS를 만드는 <b>주식회사 데모앱</b>입니다. 한빛 스케일업 2026 펀드의 경북·ICT 조건에 맞아 먼저 연락드립니다.</p>
+                        <div class="vx-ap-m3">
+                          <div><span>MRR</span><b>1,180만원</b></div>
+                          <div><span>재구매율</span><b>83%</b></div>
+                          <div><span>유료 고객</span><b>12곳</b></div>
+                        </div>
+                        <p class="vx-ap-mcond">투자 조건 · <b>Seed 3억원</b> · 밸류 30억원 · 리드 희망</p>
+                      </div>
+                      <div class="vx-ap-btns"><span class="pri">IR 자료 받기</span><span>미팅 잡기</span><span class="ghost">관심 없음</span></div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="vx-menu">
           <div class="vx-caps">

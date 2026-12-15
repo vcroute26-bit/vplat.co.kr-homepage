@@ -526,3 +526,67 @@
 .vx-pane-sum .vx-ap-k{padding:7px 10px}
 .vx-pane-sum .vx-ap-k b{font-size:15px}
 .vx-pane-sum .vx-ap-k span{font-size:10px}
+
+/* ===== 05 콜드메일 화면용 컴포넌트 ===== */
+/* 3단계 표시 */
+.vx-ap-steps{display:flex;align-items:center;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.vx-ap-steps::-webkit-scrollbar{display:none}
+.vx-ap-steps span{display:flex;align-items:center;gap:6px;padding:5px 10px 5px 6px;border-radius:999px;
+  background:var(--soft);font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.vx-ap-steps i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;flex:none;
+  background:#dfe5ee;color:#fff;font-style:normal;font-size:9.5px;font-weight:800}
+.vx-ap-steps span.on{background:var(--tint);color:var(--brand)}
+.vx-ap-steps span.on i{background:var(--brand)}
+.vx-ap-steps span.done i{background:#86a9e8}
+
+/* 재료 여섯 칸 */
+.vx-ap-g6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vx-ap-box{display:flex;flex-direction:column;gap:5px;min-width:0;padding:10px 11px;
+  border:1px solid var(--line);border-radius:10px;background:#fff}
+.vx-ap-box p{display:flex;align-items:center;gap:5px;margin:0;font-size:10px;font-weight:800;color:var(--faint)}
+.vx-ap-box b{font-size:10.5px;font-weight:600;line-height:1.5;color:var(--ink-2)}
+.vx-ap-auto{padding:1px 5px;border-radius:4px;background:var(--tint);color:var(--brand);font-size:8.5px;font-weight:800}
+
+/* 메일 제목 */
+.vx-ap-cm{grid-template-columns:1fr 1.05fr}
+.vx-ap-subj{margin:0;padding:9px 11px;border-radius:9px;background:var(--tint);
+  font-size:11px;font-weight:800;color:var(--brand);line-height:1.5}
+
+/* 투자자가 받는 메일 */
+.vx-ap-mail{display:flex;flex-direction:column;min-height:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.vx-ap-mh{padding:10px 13px;border-bottom:1px solid var(--line);background:var(--soft)}
+.vx-ap-mf{margin:0;font-size:10px;font-weight:600;color:var(--faint)}
+.vx-ap-ms{margin:3px 0 0;font-size:11.5px;font-weight:800;color:var(--ink)}
+.vx-ap-mb{flex:1;min-height:0;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.vx-ap-mb p{margin:0;font-size:10.5px;line-height:1.6;color:var(--ink-2);font-weight:600}
+.vx-ap-mb b{color:var(--ink);font-weight:800}
+.vx-ap-m3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.vx-ap-m3 div{padding:8px 10px;border-radius:9px;background:var(--soft)}
+.vx-ap-m3 span{display:block;font-size:9.5px;font-weight:700;color:var(--faint)}
+.vx-ap-m3 b{display:block;margin-top:2px;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.vx-ap-mcond{padding:7px 10px;border-radius:8px;background:var(--tint);color:var(--brand)!important;font-weight:700!important}
+.vx-ap-btns{display:flex;gap:6px;padding:10px 13px;border-top:1px solid var(--line);background:var(--soft)}
+.vx-ap-btns span{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;
+  font-size:10.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.vx-ap-btns .pri{border-color:transparent;background:var(--brand);color:#fff}
+.vx-ap-btns .ghost{color:var(--faint)}
+
+/* ===== 스크롤하며 펴지는 기울기 (vc.js가 --tilt를 0도까지 줄인다) ===== */
+.vx-tilt{transform:perspective(1400px) rotateX(var(--tilt,0deg));transform-origin:50% 100%}
+@media(prefers-reduced-motion:reduce){ .vx-tilt{transform:none} }
+
+@media(max-width:1200px){ .vx-ap-cm{grid-template-columns:1fr 1fr} }
+@media(max-width:560px){
+  .vx-ap-g6{grid-template-columns:1fr 1fr;gap:6px}
+  .vx-ap-box{padding:8px 9px}
+  .vx-ap-cm{grid-template-columns:1fr}
+  .vx-ap-m3{gap:5px}
+  .vx-ap-m3 div{padding:6px 7px}
+  .vx-ap-m3 b{font-size:11px}
+  .vx-ap-btns{padding:8px 10px;gap:5px}
+  .vx-ap-btns span{padding:5px 9px;font-size:10px}
+}
+/* 05 보정: 내용이 아래까지 차도록, 그리고 휴대폰에서는 05만 칸을 키운다
+   (03·04는 지금 높이로 꽉 차므로 공통 높이를 올리면 그쪽이 비어 보인다) */
+.vx-app-body .vx-pane>.vx-ap-g6,.vx-app-body .vx-pane>.vx-ap-mail{flex:1}
+@media(max-width:560px){ .vx-show-cm{--vx-stage-h:700px} }
